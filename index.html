@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BookItLah Booking Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a shipped multi-business SaaS, two products in one demo
+   IDEA the customer app (directory + booking + my tickets) and the owner portal (one business only)
+   PICTURE the live booking flow; the owner's day schedule and smart tools
+   COLOUR white ground, royal blue #2F5BEA as the one working colour, deep blue #16297A for walk-in/full, cyan #12C2E9 for now
+   TYPE Urbanist (Zylax brand) display + Inter text
+   LAYOUT top bar with portals; app: flow left, summary right; owner: sidebar + content; phones stack */
+:root{color-scheme:light dark;--bg:light-dark(#F4F6FB,#070E24);--card:light-dark(#FFFFFF,#0E1838);--ink:light-dark(#0A1433,#E8EDFB);--muted:light-dark(#5A6584,#9AA6C8);--line:light-dark(#DDE3F0,#22305A);--navy:#0A2463;--blue:light-dark(#2F5BEA,#6E8FFF);--blue-soft:light-dark(#E8EEFE,#16244F);--cyan:#12C2E9;--ok:light-dark(#0F8A5F,#3DD69B);--ok-soft:light-dark(#E3F6EE,#0F2E25);--warn:light-dark(#B45309,#F5B34A);--warn-soft:light-dark(#FDF1E2,#33240E);--full:light-dark(#EEF0F5,#141E3D)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:Urbanist,Inter,system-ui,sans-serif;letter-spacing:-.02em;margin:0;line-height:1.08}
+button{font:inherit;color:inherit;cursor:pointer}
+input,select{font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.top{background:var(--navy);color:#fff;padding:0 max(4vw,16px)}
+.topin{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand b{font-family:Urbanist,Inter,system-ui,sans-serif;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.brand b i{font-style:normal;color:var(--cyan)}
+.brand span{font-size:12px;color:#AFC0EE;border-left:1px solid #2C4383;padding-left:10px}
+.views{display:flex;gap:4px;background:#13306F;border-radius:12px;padding:4px}
+.views a{color:#C9D5F7;text-decoration:none;padding:8px 14px;border-radius:9px;font-weight:600;font-size:14px;min-height:36px;display:flex;align-items:center}
+.views a[aria-current=page]{background:#fff;color:var(--navy)}
+.bizbar{background:var(--card);border-bottom:1px solid var(--line);padding:0 max(4vw,16px)}
+.bizin{max-width:1240px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.bizin button{flex:none;border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;display:flex;gap:8px;align-items:center;min-height:40px}
+.bizin button small{font-weight:500;color:var(--muted)}
+.bizin button[aria-pressed=true]{background:var(--blue-soft);border-color:var(--blue);color:var(--blue)}
+.bizin button[aria-pressed=true] small{color:var(--blue)}
+.bizin .note{margin-left:auto;flex:none;align-self:center;font-size:12px;color:var(--muted);padding-left:12px}
+main{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 96px}
+.view{display:none}
+.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.hero{display:flex;gap:16px;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}
+.logo{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;color:#fff;font-family:Urbanist,Inter,system-ui,sans-serif;font-weight:800;font-size:20px;flex:none}
+.hero h1{font-size:clamp(24px,3vw,32px)}
+.hero p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.steps{display:flex;gap:6px;padding:14px 22px 0;flex-wrap:wrap}
+.steps span{font-size:13px;font-weight:600;color:var(--muted);padding:6px 10px;border-radius:8px;background:var(--full)}
+.steps span.on{background:var(--blue);color:#fff}
+.steps span.done{background:var(--blue-soft);color:var(--blue)}
+.pane{padding:20px 22px 24px}
+.pane h2{font-size:20px;margin-bottom:12px}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.item{text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:14px;display:grid;gap:4px;min-height:96px}
+.item b{font-family:Urbanist,Inter,system-ui,sans-serif;font-size:17px}
+.item small{color:var(--muted);font-size:13px}
+.item em{font-style:normal;font-weight:600;color:var(--blue);font-variant-numeric:tabular-nums}
+.item[aria-pressed=true]{border-color:var(--blue);background:var(--blue-soft)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.lbl{font-size:13px;font-weight:600;color:var(--muted);margin:18px 0 8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font-weight:600;font-size:14px;min-height:42px}
+.chip[aria-pressed=true]{border-color:var(--blue);background:var(--blue-soft);color:var(--blue)}
+.dates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.date{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:8px 4px;text-align:center;min-height:62px}
+.date small{display:block;font-size:12px;color:var(--muted)}
+.date b{font-family:Urbanist,Inter,system-ui,sans-serif;font-size:20px}
+.date[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.date[aria-pressed=true] small{color:#BFD0FF}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.slot{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:7px 6px;text-align:center;min-height:52px}
+.slot b{display:block;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.slot small{font-size:11.5px;color:var(--ok);font-weight:600}
+.slot.low small{color:var(--warn)}
+.slot:disabled{background:var(--full);color:var(--muted);cursor:not-allowed;border-color:transparent}
+.slot:disabled small{color:var(--muted)}
+.slot[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:#fff}
+.slot[aria-pressed=true] small{color:#DCE6FF}
+.stepper{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.stepper button{width:44px;height:44px;border:0;background:var(--full);font-size:20px;font-weight:600}
+.stepper output{min-width:56px;text-align:center;font-family:Urbanist,Inter,system-ui,sans-serif;font-weight:700;font-size:20px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--muted)}
+.form .full{grid-column:1/-1}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink);font-weight:500}
+.check input{width:20px;height:20px;margin:1px 0 0;flex:none}
+.pay{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.btn{border:0;border-radius:12px;padding:12px 20px;font-weight:700;min-height:46px;background:var(--blue);color:#fff}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.err{color:#D9304F;font-size:13px;margin-top:8px;min-height:18px}
+.sum{position:sticky;top:16px;padding:20px}
+.sum h3{font-size:18px;margin-bottom:12px}
+.sum dl{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;margin:0;font-size:14px}
+.sum dt{color:var(--muted)}
+.sum dd{margin:0;text-align:right;font-weight:600}
+.tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed var(--line);margin-top:14px;padding-top:14px}
+.tot b{font-family:Urbanist,Inter,system-ui,sans-serif;font-size:30px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sum p{font-size:12.5px;color:var(--muted);margin:12px 0 0}
+.ticket{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:20px;align-items:center;border:1.5px dashed var(--line);border-radius:16px;padding:18px}
+.ticket .qr{background:#fff;border-radius:12px;padding:10px;display:grid;place-items:center}
+.ticket .qr svg{width:100%;height:auto;display:block}
+.ticket h3{font-size:26px}
+.ticket code{font:600 15px/1 ui-monospace,Menlo,monospace;color:var(--blue)}
+.wa{margin-top:16px;background:light-dark(#E7F7EE,#0F2A1E);border-radius:14px;padding:14px;font-size:14px}
+.wa .bub{background:light-dark(#fff,#16382A);border-radius:12px 12px 12px 4px;padding:10px 12px;max-width:440px;white-space:pre-line;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.wa small{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpi{padding:16px}
+.kpi small{color:var(--muted);font-size:13px;font-weight:600}
+.kpi b{display:block;font-family:Urbanist,Inter,system-ui,sans-serif;font-size:clamp(26px,3vw,34px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi span{font-size:12.5px;color:var(--muted)}
+.dhead{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:16px}
+.dhead h1{font-size:clamp(26px,3vw,36px)}
+.dhead>div:first-child{flex:1}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 10px;background:var(--blue-soft);color:var(--blue)}
+.tl{padding:16px 18px 18px;margin-bottom:16px}
+.tl h2{font-size:18px}
+.tlhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap}
+.tlscroll{overflow-x:auto}
+.tlgrid{min-width:760px}
+.hours{display:grid;margin-left:96px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.lane{display:grid;grid-template-columns:96px 1fr;align-items:center;border-top:1px solid var(--line);min-height:54px}
+.lane>b{font-size:13px}
+.track{position:relative;height:54px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(var(--hw) - 1px),var(--line) calc(var(--hw) - 1px),var(--line) var(--hw))}
+.blk{position:absolute;top:7px;bottom:7px;border-radius:8px;background:var(--blue);color:#fff;font-size:12px;padding:4px 7px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;line-height:1.25;border:1px solid var(--card)}
+.blk.in{background:var(--ok)}
+.blk.walk{background:var(--navy)}
+.fill{position:absolute;bottom:6px;border-radius:5px 5px 2px 2px;background:var(--blue)}
+.fill span{position:absolute;top:-17px;left:0;right:0;text-align:center;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.now{position:absolute;top:0;bottom:0;width:2px;background:var(--cyan)}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+.tbl{padding:6px 0 0}
+.tbl h2{font-size:18px;padding:12px 18px 6px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12.5px;color:var(--muted);font-weight:600;padding:8px 12px;border-bottom:1px solid var(--line)}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.t{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.st{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.st.Paid{background:var(--blue-soft);color:var(--blue)}
+.st.In{background:var(--ok-soft);color:var(--ok)}
+.st.Walk{background:var(--full);color:var(--ink)}
+.st.Dep{background:var(--warn-soft);color:var(--warn)}
+.mini{border:1.5px solid var(--line);background:var(--card);border-radius:9px;padding:6px 10px;font-size:13px;font-weight:600;min-height:36px}
+.side{display:grid;gap:16px}
+.side .card{padding:16px}
+.side h2{font-size:17px;margin-bottom:10px}
+.side p{font-size:13px;color:var(--muted);margin:0 0 10px}
+.msg{font-size:13px;margin-top:8px;min-height:20px;font-weight:600}
+.msg.ok{color:var(--ok)}
+.msg.bad{color:#D9304F}
+.plans-head{display:flex;flex-wrap:wrap;gap:16px;align-items:end;margin-bottom:20px}
+.plans-head h1{font-size:clamp(30px,4vw,46px);margin-right:auto;max-width:640px}
+.plans-head p{margin:8px 0 0;color:var(--muted);max-width:620px}
+.toggle{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
+.toggle button{border:0;background:transparent;border-radius:9px;padding:8px 14px;font-weight:600;min-height:40px}
+.toggle button[aria-pressed=true]{background:var(--navy);color:#fff}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.plan{padding:22px;display:flex;flex-direction:column;gap:12px}
+.plan.pop{border:2px solid var(--blue);position:relative}
+.plan.pop::before{content:"Most popular";position:absolute;top:-12px;left:20px;background:var(--blue);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.plan h2{font-size:24px}
+.plan .for{color:var(--muted);font-size:14px;margin:0}
+.price{font-family:Urbanist,Inter,system-ui,sans-serif;font-weight:800;font-size:44px;letter-spacing:-.03em;white-space:nowrap}
+.price small{font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0}
+.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
+.plan li{display:flex;gap:9px}
+.plan li::before{content:"";flex:none;width:16px;height:16px;margin-top:2px;border-radius:50%;background:var(--blue-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.9' fill='none' stroke='%232F5BEA' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.plan .btn{margin-top:auto}
+.cmp{margin-top:20px;padding:6px 0}
+.cmp h2{font-size:18px;padding:12px 18px 4px}
+.cmp td:not(:first-child),.cmp th:not(:first-child){text-align:center}
+.yes{color:var(--blue);font-weight:700}
+.foot{font-size:12.5px;color:var(--muted);margin-top:14px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;font-weight:600;transition:transform .25s;z-index:20;max-width:calc(100% - 32px)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.mbar{display:none}
+.show-s{display:none}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+@media (max-width:960px){.grid2,.dgrid{grid-template-columns:1fr}.sum{position:static}.plans{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){
+ .brand span{display:none}
+ .views{width:100%}.views a{flex:1;justify-content:center;padding:8px 6px}
+ .bizin .note{display:none}
+ main{padding-top:16px}
+ .hero,.pane{padding-left:16px;padding-right:16px}.steps{padding-left:16px;padding-right:16px}
+ .form{grid-template-columns:1fr}
+ .dates{grid-template-columns:repeat(7,64px);overflow-x:auto}
+ .ticket{grid-template-columns:1fr}.ticket .qr{max-width:200px}
+ .sum.desk{display:none}
+ .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:1px solid var(--line);padding:10px 16px;align-items:center;justify-content:space-between;gap:10px}
+ .mbar b{font-family:Urbanist,Inter,system-ui,sans-serif;font-size:22px}
+ .mbar small{display:block;color:var(--muted);font-size:12px}
+ table{font-size:13px}th,td{padding:8px 6px}
+ .hide-s{display:none}
+ .show-s{display:inline}
+}
+
+/* ---- v2 additions: two portals ---- */
+.portal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:24px}
+.pcard{padding:24px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;border-radius:18px}
+.pcard.dark{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pcard.dark p{color:#C9D5F7}
+.pcard h2{font-size:26px}
+.pcard p{margin:0;color:var(--muted)}
+.pcard .btn{align-self:flex-start;margin-top:6px;text-decoration:none;display:inline-flex;align-items:center}
+.pcard.dark .btn{background:#fff;color:var(--navy)}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.why div{padding:16px}
+.why b{display:block;font-family:Urbanist,Inter,system-ui,sans-serif;font-size:16px;margin-bottom:4px}
+.why span{font-size:13.5px;color:var(--muted)}
+.sec{font-size:22px;margin:28px 0 12px}
+.lang{display:flex;gap:4px;background:#13306F;border-radius:10px;padding:3px}
+.lang button{border:0;background:transparent;color:#C9D5F7;font-weight:700;font-size:13px;padding:6px 9px;border-radius:7px;min-height:32px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.search{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.search input{max-width:420px}
+.dir{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.biz{padding:16px;display:grid;gap:10px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.biz .top2{display:flex;gap:12px;align-items:center}
+.biz h3{font-size:18px}
+.biz small{color:var(--muted);font-size:13px}
+.biz .meta{display:flex;justify-content:space-between;font-size:13.5px;align-items:center;gap:8px;flex-wrap:wrap}
+.biz .meta b{color:var(--blue)}
+.newtag{font-size:11.5px;font-weight:700;background:var(--ok-soft);color:var(--ok);border-radius:999px;padding:2px 8px}
+.backl{border:0;background:transparent;color:var(--blue);font-weight:700;padding:0;margin-bottom:12px;min-height:36px}
+.slot.wl{background:var(--full);border:1.5px dashed var(--line)}
+.slot.wl small{color:var(--muted)}
+.wlbox{margin-top:14px;border:1.5px dashed var(--blue);border-radius:14px;padding:14px;background:var(--blue-soft);display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.splitbox{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:14px}
+.splitbox .row{justify-content:space-between}
+.share{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.mine{display:grid;gap:12px}
+.mb{padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:16px;align-items:center}
+.mb .qr{background:#fff;border-radius:10px;padding:6px}
+.mb .qr svg{width:100%;height:auto;display:block}
+.mb h3{font-size:18px}
+.mb p{margin:2px 0;font-size:14px;color:var(--muted)}
+.stamps{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+.stamps i{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--blue)}
+.stamps i.f{background:var(--blue)}
+.st.Can{background:var(--full);color:var(--muted)}
+.st.NS{background:#FDE7EC;color:#C0264A}
+.st.Split{background:var(--warn-soft);color:var(--warn)}
+/* owner portal */
+.signin{max-width:520px;margin:10px auto;padding:26px}
+.signin h1{font-size:30px;margin-bottom:6px}
+.signin p{color:var(--muted);margin:0 0 16px}
+.demoacc{display:grid;gap:8px;margin-top:16px}
+.demoacc button{display:flex;justify-content:space-between;align-items:center;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;min-height:56px}
+.demoacc small{color:var(--muted)}
+.shell{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;align-items:start}
+.side2{position:sticky;top:16px;padding:12px;display:grid;gap:4px}
+.side2 .who{display:flex;gap:10px;align-items:center;padding:6px 6px 12px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.side2 .who b{font-size:14px;line-height:1.2;display:block}
+.side2 .who small{font-size:12px;color:var(--muted)}
+.side2 .logo{width:40px;height:40px;font-size:15px;border-radius:11px}
+.side2 button.tab{border:0;background:transparent;text-align:left;padding:10px 12px;border-radius:10px;font-weight:600;font-size:14px;min-height:42px;display:flex;justify-content:space-between;align-items:center}
+.side2 button.tab[aria-current=page]{background:var(--blue-soft);color:var(--blue)}
+.side2 button.tab i{font-style:normal;font-size:11.5px;font-weight:700;background:var(--blue);color:#fff;border-radius:999px;padding:1px 7px}
+.iso{font-size:12px;color:var(--muted);padding:10px 6px 2px;border-top:1px solid var(--line);margin-top:6px}
+.ohead{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:16px}
+.ohead h1{font-size:clamp(26px,3vw,34px)}
+.ohead p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.alerts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.alert{padding:14px 16px;border-left:4px solid var(--blue)}
+.alert b{font-family:Urbanist,Inter,system-ui,sans-serif;font-size:22px;display:block}
+.alert span{font-size:13px;color:var(--muted)}
+.alert.w{border-left-color:var(--warn)}
+.alert.g{border-left-color:var(--ok)}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tool{padding:16px;display:grid;gap:8px;align-content:start}
+.tool .th{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tool h3{font-size:16.5px}
+.tool p{margin:0;font-size:13.5px;color:var(--muted)}
+.tool .stat{font-size:13px;font-weight:600;color:var(--blue)}
+.tool.locked{opacity:.72}
+.lock{font-size:12px;font-weight:700;color:var(--warn);background:var(--warn-soft);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.sw{position:relative;width:46px;height:26px;flex:none;border-radius:999px;border:0;background:var(--line);padding:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
+.sw[aria-checked=true]{background:var(--blue)}
+.sw[aria-checked=true]::after{left:23px}
+.sw:disabled{cursor:not-allowed}
+.svc td input{max-width:110px;padding:8px 10px}
+.meter{height:10px;border-radius:999px;background:var(--full);overflow:hidden;margin:8px 0}
+.meter i{display:block;height:100%;background:var(--blue)}
+.linkcard{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:14px;align-items:center}
+.linkcard code{font:600 14px ui-monospace,Menlo,monospace;color:var(--blue);overflow-wrap:anywhere}
+.linkcard .qr{background:#fff;border-radius:10px;padding:6px}
+.linkcard .qr svg{width:100%;height:auto;display:block}
+.wiz{max-width:620px;margin:0 auto;padding:24px}
+.wiz h1{font-size:28px;margin-bottom:4px}
+.wiz p{color:var(--muted);margin:0 0 16px}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+.check2{display:grid;gap:8px;margin-top:10px}
+.check2 div{display:flex;gap:10px;align-items:center;font-size:14px}
+.check2 div i{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none}
+.check2 div.ok i{background:var(--ok);border-color:var(--ok)}
+.vs td:first-child{font-weight:600}
+@media (max-width:960px){.shell{grid-template-columns:1fr}.side2{position:static;display:flex;overflow-x:auto;gap:6px}.side2 .who,.side2 .iso{display:none}.side2 button.tab{flex:none}.alerts{grid-template-columns:1fr}.tools{grid-template-columns:1fr}.why{grid-template-columns:1fr}.portal{grid-template-columns:1fr}}
+@media (max-width:600px){.mb{grid-template-columns:1fr 90px}.linkcard{grid-template-columns:1fr 90px}.lang{display:none}}
+
+/* white + blue theme */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#FFFFFF;--navy:#2F5BEA;--blue:#2F5BEA;--blue-soft:#EAF0FF;--line:#E2E7F2;--full:#F2F4F9}
+body{background:#fff}
+.top{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+.brand b{color:var(--ink)}
+.brand b i{color:var(--blue)}
+.brand span{color:var(--muted);border-left-color:var(--line)}
+.views,.lang{background:var(--blue-soft)}
+.views a,.lang button{color:var(--blue)}
+.views a[aria-current=page],.lang button[aria-pressed=true]{background:var(--blue);color:#fff}
+.blk.walk{background:#16297A}
+.pcard.dark{background:var(--blue);border-color:var(--blue)}
+.pcard.dark p{color:#E3EAFF}
+.pcard.dark .btn{background:#fff;color:var(--blue)}
+.date[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
+.date[aria-pressed=true] small{color:#E3EAFF}
+.toggle button[aria-pressed=true]{background:var(--blue)}
+.toast{background:#16297A}
+.card{box-shadow:0 1px 2px rgba(16,40,120,.04)}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <div class="brand"><b>BookIt<i>Lah</i></b><span>Online booking for Malaysian businesses · by Zylax</span></div>
+  <div class="lang" id="lang" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="bm" aria-pressed="false">BM</button></div>
+  <nav class="views" aria-label="Views">
+    <a href="#app" data-v="app"><span class="hide-s">Customer app</span><span class="show-s">Customer</span></a>
+    <a href="#business" data-v="business"><span class="hide-s">Business portal</span><span class="show-s">Business</span></a>
+    <a href="#plans" data-v="plans">Plans</a>
+  </nav>
+</div></header>
+<main id="main"></main>
+<div class="mbar" id="mbar"><div><small id="mlab">Total</small><b id="mtot">RM 0</b></div><button class="btn" id="mnext">Continue</button></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const M=$('#main');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rm=n=>'RM '+(+n).toLocaleString('en-MY',{minimumFractionDigits:0,maximumFractionDigits:2});
+const pad=n=>String(n).padStart(2,'0');
+const hm=m=>{m=m%1440;const h=Math.floor(m/60),mi=m%60,ap=h>=12?'pm':'am',h12=((h+11)%12)+1;return h12+(mi?':'+pad(mi):'')+ap};
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const today=new Date();today.setHours(0,0,0,0);
+const TODAY=iso(today);
+const dayList=[...Array(7)].map((_,i)=>{const d=new Date(today);d.setDate(d.getDate()+i);return d});
+const isWeekend=ds=>{const d=new Date(ds+'T00:00').getDay();return d===0||d===6};
+const nowMin=()=>{const n=new Date();return n.getHours()*60+n.getMinutes()};
+const fdate=(ds,o)=>new Date(ds+'T00:00').toLocaleDateString('en-MY',o||{weekday:'short',day:'numeric',month:'short'});
+let toastT;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),2800)}
+
+/* ---------------- language (customer app) ---------------- */
+const TX={
+ en:{find:'Find a place to book',search:'Search businesses or areas',all:'All',act:'Activities',beauty:'Beauty',sport:'Sports',from:'from',book:'Book',my:'My bookings',choose:'Choose',dt:'Date & time',det:'Your details',pay:'Payment',done:'Confirmed',cont:'Continue',back:'Back',paynow:'Pay now',players:'Number of players',avail:'Live availability',full:'Full · join waitlist',wl:'Join waitlist',left:'spots left',name:'Full name',mobile:'Mobile (WhatsApp)',total:'Total',back2:'All businesses',upcoming:'Upcoming',cancel:'Cancel booking',stamps:'Loyalty stamps',nobk:'No bookings yet. Find a place to book.'},
+ bm:{find:'Cari tempat untuk ditempah',search:'Cari perniagaan atau kawasan',all:'Semua',act:'Aktiviti',beauty:'Kecantikan',sport:'Sukan',from:'dari',book:'Tempah',my:'Tempahan saya',choose:'Pilih',dt:'Tarikh & masa',det:'Butiran anda',pay:'Bayaran',done:'Disahkan',cont:'Teruskan',back:'Kembali',paynow:'Bayar sekarang',players:'Bilangan pemain',avail:'Kekosongan semasa',full:'Penuh · senarai menunggu',wl:'Sertai senarai menunggu',left:'tempat lagi',name:'Nama penuh',mobile:'Telefon (WhatsApp)',total:'Jumlah',back2:'Semua perniagaan',upcoming:'Akan datang',cancel:'Batal tempahan',stamps:'Setem kesetiaan',nobk:'Tiada tempahan lagi. Cari tempat untuk ditempah.'}
+};
+let LANG='en';const t=k=>TX[LANG][k]||TX.en[k];
+
+/* ---------------- tenants (each business is its own account) ---------------- */
+const PLAN_LIM={Starter:{bk:300,lanes:3},Growth:{bk:Infinity,lanes:15},Pro:{bk:Infinity,lanes:Infinity}};
+const GATE={whatsapp:'Growth',qr:'Growth',walkin:'Growth',waitlist:'Growth',split:'Growth',noshow:'Growth',loyalty:'Growth',peak:'Growth',waiver:'Pro',einvoice:'Pro',ai:'Pro'};
+const RANK={Starter:0,Growth:1,Pro:2};
+const has=(tn,f)=>RANK[tn.plan]>=RANK[GATE[f]||'Starter'];
+const TEMPL={
+ group:{tag:'Activity venue',cat:'act',what:'Package',open:600,close:1320,step:30,cap:20,lanes:['Arena'],items:[{id:'a',name:'Single session',desc:'About 30 min',price:35,dur:30},{id:'b',name:'Double session',desc:'About 60 min',price:60,dur:60}],weekend:5,unit:'per player'},
+ staff:{tag:'Appointments',cat:'beauty',what:'Service',open:600,close:1200,step:30,lanes:['Staff 1','Staff 2'],items:[{id:'a',name:'Standard service',desc:'30 min',price:40,dur:30},{id:'b',name:'Premium service',desc:'60 min',price:90,dur:60}],deposit:0.3,unit:'per person'},
+ resource:{tag:'Court hire',cat:'sport',what:'Court',open:480,close:1440,step:60,lanes:['Court 1','Court 2'],items:[{id:'1',name:'1 hour',desc:'Peak rate after 6pm',price:60,dur:60},{id:'2',name:'2 hours',desc:'Peak rate after 6pm',price:120,dur:120}],peakAdd:30,unit:'per court'}
+};
+const TN={
+ nova:{id:'nova',slug:'nova-laser',name:'Nova Laser Arena',area:'Petaling Jaya',tag:'Activity venue',cat:'act',ini:'NL',color:'#2F5BEA',plan:'Growth',owner:'ops@novalaser.my',model:'group',what:'Package',open:600,close:1320,step:30,cap:20,lanes:['Arena'],weekend:5,unit:'per player',
+   items:[{id:'s',name:'Single Match',desc:'1 round · about 30 min with briefing',price:35,dur:30},{id:'d',name:'Double Combat',desc:'2 rounds · about 60 min',price:60,dur:60},{id:'t',name:'Triple Warfare',desc:'3 rounds · about 90 min',price:80,dur:90}],
+   on:{whatsapp:1,qr:1,walkin:1,waitlist:1,split:1,noshow:1,loyalty:1,peak:1,waiver:0,einvoice:0,ai:0}},
+ bloom:{id:'bloom',slug:'bloom-hair',name:'Bloom Hair Studio',area:'Bangsar',tag:'Appointments',cat:'beauty',ini:'BH',color:'#0F8A5F',plan:'Starter',owner:'hello@bloomhair.my',model:'staff',what:'Service',open:600,close:1200,step:30,lanes:['Aina','Mei Ling','Kavitha'],deposit:0.3,unit:'per person',
+   items:[{id:'w',name:'Wash & blow',desc:'30 min',price:35,dur:30},{id:'c',name:'Cut & style',desc:'60 min',price:65,dur:60},{id:'t',name:'Scalp treatment',desc:'60 min',price:120,dur:60},{id:'k',name:'Full colour',desc:'2 hours',price:220,dur:120}],
+   on:{}},
+ kick:{id:'kick',slug:'kickoff-futsal',name:'Kickoff Futsal Centre',area:'Cheras',tag:'Court hire',cat:'sport',ini:'KF',color:'#B45309',plan:'Pro',owner:'admin@kickoff.my',model:'resource',what:'Court',open:480,close:1440,step:60,lanes:['Court A','Court B','Court C'],peakAdd:30,unit:'per court',
+   items:[{id:'1',name:'1 hour',desc:'RM 60, or RM 90 after 6pm',price:60,dur:60},{id:'2',name:'2 hours',desc:'RM 120, or RM 180 after 6pm',price:120,dur:120}],
+   on:{whatsapp:1,qr:1,walkin:1,waitlist:1,split:1,noshow:1,loyalty:1,peak:1,waiver:1,einvoice:1,ai:0}}
+};
+const ON=(tn,f)=>has(tn,f)&&!!tn.on[f];
+
+/* ---------------- bookings ---------------- */
+const NAMES=[['Aiman R.','012-334 1180'],['Siti N.','017-220 4412'],['Jason Tan','016-889 0021'],['Priya K.','012-776 5530'],['Wei Jie','011-2045 8812'],['Nurul A.','013-450 9901'],['Daniel Lim','012-901 3344'],['Kavin S.','019-332 7781'],['Amirah Z.','014-662 1209'],['Chloe Ng','012-558 6640'],['Hafiz M.','017-881 2290'],['Ravi P.','016-224 7719']];
+const METHODS=['FPX','DuitNow QR','Card','TNG eWallet'];
+const ME={name:'Darren',phone:'012-510 9716'};
+let seed=20261130;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+let BK=[],WAIT=[],nextId=4100;
+const newId=()=>'BL-'+(nextId+=Math.floor(rnd()*29)+3);
+const overlap=(a,s,d)=>a.start<s+d&&s<a.start+a.dur;
+const live=x=>x.status!=='Cancelled';
+function price(tn,item,start,pax,ds){
+ if(tn.model==='group')return (item.price+(ON(tn,'peak')&&isWeekend(ds)?tn.weekend:0))*pax;
+ if(tn.model==='resource'){let tot=0;for(let m=start;m<start+item.dur;m+=60)tot+=item.price/(item.dur/60)+(ON(tn,'peak')&&m>=1080?tn.peakAdd:0);return tot}
+ return item.price;
+}
+function laneFree(tid,ds,lane,s,d){return !BK.some(x=>x.t===tid&&x.date===ds&&x.lane===lane&&live(x)&&overlap(x,s,d))}
+function paxUsed(tid,ds,s,d){let max=0;for(let m=s;m<s+d;m+=30){let u=0;for(const x of BK)if(x.t===tid&&x.date===ds&&live(x)&&overlap(x,m,30))u+=x.pax;max=Math.max(max,u)}return max}
+function seedTenant(tn){
+ for(let di=-20;di<7;di++){
+  const d=new Date(today);d.setDate(d.getDate()+di);const ds=iso(d);
+  const busy=(di===0?0.5:0.38)+(isWeekend(ds)?0.18:0);
+  for(let m=tn.open;m<tn.close;m+=tn.step)for(let l=0;l<tn.lanes.length;l++){
+   if(rnd()>busy*(tn.model==='group'?1:0.75))continue;
+   const item=tn.items[Math.floor(rnd()*tn.items.length)];if(m+item.dur>tn.close)continue;
+   let pax=1;if(tn.model==='group'){pax=2+Math.floor(rnd()*9);if(paxUsed(tn.id,ds,m,item.dur)+pax>tn.cap)continue}else if(!laneFree(tn.id,ds,l,m,item.dur))continue;
+   const c=NAMES[Math.floor(rnd()*NAMES.length)];const past=di<0||(di===0&&m+item.dur<=nowMin());const r=rnd();
+   let status=r<.14?'Walk-in':past?(r>.95?'No-show':'Checked in'):(tn.deposit&&r<.45?'Deposit':'Paid');
+   BK.push({id:newId(),t:tn.id,date:ds,start:m,dur:item.dur,lane:l,pax,item:item.name,name:c[0],phone:c[1],method:r<.14?'Cash':METHODS[Math.floor(rnd()*4)],amount:price(tn,item,m,pax,ds),status});
+  }
+ }
+}
+Object.values(TN).forEach(seedTenant);
+// Darren's own history so the customer app opens mid-use
+(function(){const n=TN.nova;for(let i=0;i<7;i++){const d=new Date(today);d.setDate(d.getDate()-3*(i+1));BK.push({id:newId(),t:'nova',date:iso(d),start:1200,dur:60,lane:0,pax:4,item:'Double Combat',name:'Darren',phone:ME.phone,method:'FPX',amount:240,status:'Checked in'})}
+ const d=dayList[2];BK.push({id:newId(),t:'kick',date:iso(d),start:1260,dur:60,lane:1,pax:1,item:'1 hour',name:'Darren',phone:ME.phone,method:'DuitNow QR',amount:90,status:'Paid'})})();
+// a split booking and a waitlist so smart tools have data
+(function(){const d=iso(dayList[1]);BK.push({id:newId(),t:'nova',date:d,start:1170,dur:60,lane:0,pax:6,item:'Double Combat',name:'Chloe Ng',phone:'012-558 6640',method:'FPX',amount:360,status:'Split',split:[['Chloe',1],['Ben',1],['Ika',0],['Raj',1],['Mira',0],['Tom',0]]});
+ WAIT.push({t:'nova',date:d,start:1200,item:'Double Combat',pax:6,name:'Kavin S.',phone:'019-332 7781',status:'Waiting'},{t:'kick',date:d,start:1260,item:'1 hour',pax:1,name:'Ravi P.',phone:'016-224 7719',status:'Waiting'})})();
+
+/* ---------------- state ---------------- */
+const S={view:'app',app:{screen:'home',q:'',cat:'all',tid:null},F:null,O:{tid:null,tab:'overview',ddate:TODAY},yearly:false,wiz:null};
+function newFlow(tid){const tn=TN[tid];const first=nowMin()>tn.close-90?iso(dayList[1]):TODAY;S.F={tid,step:0,item:tn.items[Math.min(1,tn.items.length-1)],date:first,start:null,lane:-1,pax:tn.model==='group'?4:1,name:ME.name,phone:ME.phone,waiver:false,method:'FPX',split:false,splitN:4,wl:null,last:null}}
+
+/* ---------------- customer app ---------------- */
+function bizCard(tn){
+ const minp=Math.min(...tn.items.map(i=>i.price));
+ return `<button class="biz" data-open="${tn.id}"><div class="top2"><div class="logo" style="background:${tn.color}">${esc(tn.ini)}</div><div><h3>${esc(tn.name)} ${tn.fresh?'<span class="newtag">New</span>':''}</h3><small>${esc(tn.tag)} · ${esc(tn.area)}</small></div></div>
+ <div class="meta"><span>${t('from')} <b>${rm(minp)}</b> ${esc(tn.unit)}</span><span class="badge">${t('book')}</span></div></button>`;
+}
+function renderApp(){
+ const A=S.app;
+ const tabs=`<div class="chips" style="margin-bottom:16px"><button class="chip" data-ascreen="home" aria-pressed="${A.screen!=='mine'}">${t('find')}</button><button class="chip" data-ascreen="mine" aria-pressed="${A.screen==='mine'}">${t('my')} · ${ME.name}</button></div>`;
+ if(A.screen==='mine')return tabs+renderMine();
+ if(A.screen==='biz')return renderFlow();
+ const cats=[['all',t('all')],['act',t('act')],['beauty',t('beauty')],['sport',t('sport')]];
+ const q=A.q.toLowerCase();
+ const list=Object.values(TN).filter(tn=>(A.cat==='all'||tn.cat===A.cat)&&(!q||(tn.name+' '+tn.area+' '+tn.tag).toLowerCase().includes(q)));
+ return tabs+`<div class="search"><input id="q" placeholder="${t('search')}" value="${esc(A.q)}" aria-label="${t('search')}"><div class="chips">${cats.map(c=>`<button class="chip" data-cat="${c[0]}" aria-pressed="${A.cat===c[0]}">${c[1]}</button>`).join('')}</div></div>
+ <div class="dir">${list.map(bizCard).join('')||`<div class="card empty">No businesses match “${esc(A.q)}”.</div>`}</div>
+ <p class="foot">Customers see every business on BookItLah. Each business owner only sees their own.</p>`;
+}
+function slotInfo(F,tn,m){
+ const d=F.item.dur;
+ if(m+d>tn.close)return{ok:false,label:'Too late'};
+ if(F.date===TODAY&&m<=nowMin())return{ok:false,label:'Passed'};
+ if(tn.model==='group'){const left=tn.cap-paxUsed(tn.id,F.date,m,d);return left>=F.pax?{ok:true,label:left+' '+t('left'),low:left<8}:{ok:false,wl:ON(tn,'waitlist'),label:ON(tn,'waitlist')?t('full'):(left>0?'Only '+left+' left':'Full')}}
+ const lanes=F.lane>=0?[F.lane]:tn.lanes.map((_,i)=>i);const free=lanes.filter(l=>laneFree(tn.id,F.date,l,m,d));
+ if(!free.length)return{ok:false,wl:ON(tn,'waitlist'),label:ON(tn,'waitlist')?t('full'):'Booked'};
+ return{ok:true,free,label:tn.model==='staff'?(F.lane>=0?'Available':free.length+' free'):(free.length+' court'+(free.length>1?'s':'')+' free'),low:free.length===1&&F.lane<0};
+}
+const total=F=>{const tn=TN[F.tid];return price(tn,F.item,F.start??tn.open,F.pax,F.date)};
+const visits=(tid,phone)=>BK.filter(x=>x.t===tid&&x.phone===phone&&x.status==='Checked in').length;
+const noShows=(tid,phone)=>BK.filter(x=>x.t===tid&&x.phone===phone&&x.status==='No-show').length;
+function dueNow(F){const tn=TN[F.tid];let tot=total(F);
+ if(tn.model==='group'&&F.split&&ON(tn,'split'))return Math.round(tot/F.splitN*100)/100;
+ if(tn.deposit&&!(ON(tn,'noshow')&&noShows(tn.id,F.phone)>=2))return Math.round(tot*tn.deposit*100)/100;return tot}
+function canNext(F){if(F.step===0)return!!F.item;if(F.step===1)return F.start!==null;if(F.step===2)return F.name.trim().length>1&&/^(\+?6?0)?1\d[\d -]{6,10}$/.test(F.phone.trim())&&(!ON(TN[F.tid],'waiver')||F.waiver);return true}
+function renderFlow(){
+ const F=S.F,tn=TN[F.tid];const ST=[t('choose'),t('dt'),t('det'),t('pay'),t('done')];
+ let P='';
+ if(F.step===0){
+  P=`<h2>${t('choose')}: ${esc(tn.what.toLowerCase())}</h2><div class="items">${tn.items.map(it=>`<button class="item" data-i="${it.id}" aria-pressed="${F.item&&F.item.id===it.id}"><b>${esc(it.name)}</b><small>${esc(it.desc)}</small><em>${rm(it.price)} ${esc(tn.unit)}</em></button>`).join('')}</div>`
+  +(tn.model==='group'?`<div class="lbl">${t('players')} (2–20)</div><div class="stepper"><button data-p="-1" aria-label="Fewer">−</button><output>${F.pax}</output><button data-p="1" aria-label="More">+</button></div>${ON(tn,'peak')?`<span style="margin-left:12px;font-size:13px;color:var(--muted)">Weekends and public holidays +RM ${tn.weekend} per player</span>`:''}`
+  :`<div class="lbl">${tn.model==='staff'?'Staff':'Court'}</div><div class="chips">${['Any',...tn.lanes].map((l,i)=>`<button class="chip" data-l="${i-1}" aria-pressed="${F.lane===i-1}">${esc(i?l:'Any')}</button>`).join('')}</div>`);
+ }else if(F.step===1){
+  const sl=[];for(let m=tn.open;m<tn.close;m+=tn.step)sl.push(m);
+  P=`<h2>${t('dt')}</h2><div class="dates">${dayList.map(d=>{const ds=iso(d);return`<button class="date" data-d="${ds}" aria-pressed="${F.date===ds}"><small>${ds===TODAY?'Today':DAYS[d.getDay()]}</small><b>${d.getDate()}</b></button>`}).join('')}</div>
+  <div class="lbl">${t('avail')} · ${esc(F.item.name)}${tn.model==='group'?' · '+F.pax+' players':''}</div>
+  <div class="slots">${sl.map(m=>{const i=slotInfo(F,tn,m);return i.ok?`<button class="slot ${i.low?'low':''}" data-s="${m}" aria-pressed="${F.start===m}"><b>${hm(m)}</b><small>${esc(i.label)}</small></button>`:i.wl?`<button class="slot wl" data-w="${m}"><b>${hm(m)}</b><small>${esc(i.label)}</small></button>`:`<button class="slot" disabled><b>${hm(m)}</b><small>${esc(i.label)}</small></button>`}).join('')}</div>
+  ${F.wl!==null?`<div class="wlbox"><span><b>${hm(F.wl)} is full.</b> Join the waitlist and get a WhatsApp offer the moment a spot opens. First to pay gets it.</span><button class="btn" data-joinwl="${F.wl}">${t('wl')}</button></div>`:''}`;
+ }else if(F.step===2){
+  const ns=noShows(tn.id,F.phone);
+  P=`<h2>${t('det')}</h2><div class="form"><label class="full">${t('name')}<input id="fname" value="${esc(F.name)}" autocomplete="name"></label><label class="full">${t('mobile')}<input id="fphone" value="${esc(F.phone)}" inputmode="tel"></label>
+  ${ON(tn,'waiver')?`<label class="full check"><input type="checkbox" id="fwaiver" ${F.waiver?'checked':''}> I agree to the safety waiver. Each player gets a link to sign before arrival.</label>`:''}
+  ${tn.deposit?`<p class="full" style="margin:0;font-size:13px;color:var(--muted)">${ns>=2&&ON(tn,'noshow')?'Full payment is required for this booking.':`A ${tn.deposit*100}% deposit secures your slot. Pay the rest in store.`}</p>`:''}</div><div class="err" id="ferr"></div>`;
+ }else if(F.step===3){
+  const canSplit=tn.model==='group'&&ON(tn,'split');
+  P=`<h2>${t('pay')} · ${rm(dueNow(F))}</h2>
+  ${canSplit?`<div class="splitbox"><div class="row"><span><b>Split with friends</b><br><small style="color:var(--muted)">Pay your share now. Each friend gets a WhatsApp payment link.</small></span><button class="sw" role="switch" aria-checked="${F.split}" data-split aria-label="Split payment"></button></div>
+   ${F.split?`<div class="row" style="margin-top:10px"><span>Split between</span><div class="stepper"><button data-sn="-1" aria-label="Fewer">−</button><output>${F.splitN}</output><button data-sn="1" aria-label="More">+</button></div></div><p style="font-size:13px;color:var(--muted);margin:8px 0 0">${rm(total(F)/F.splitN)} each. The slot is held until 2 hours before; unpaid shares fall back to you.</p>`:''}</div>`:''}
+  <div class="pay" style="margin-top:14px">${['FPX online banking','DuitNow QR','Credit / debit card','TNG eWallet'].map((m,i)=>`<button class="item" data-m="${METHODS[i]}" aria-pressed="${F.method===METHODS[i]}" style="min-height:70px"><b style="font-size:15px">${m}</b><small>${['All Malaysian banks','Any banking app','Visa · Mastercard','Touch \'n Go · GrabPay'][i]}</small></button>`).join('')}</div>
+  <p style="font-size:13px;color:var(--muted);margin:14px 0 0">Your slot is held for 10 minutes. Demo only: no money is taken.</p>`;
+ }else{
+  const x=F.last;const v=visits(tn.id,x.phone);
+  P=`<div class="ticket"><div><p style="margin:0 0 4px;color:var(--ok);font-weight:700">${x.status==='Split'?'Booked · waiting for friends to pay':'Booking confirmed'}</p><h3>${esc(x.item)}</h3><p style="margin:8px 0 0">${fdate(x.date,{weekday:'long',day:'numeric',month:'long'})} · ${hm(x.start)}–${hm(x.start+x.dur)}</p><p style="margin:4px 0 0">${tn.model==='group'?x.pax+' players':esc(tn.lanes[x.lane])} · ${rm(x.amount)}</p><p style="margin:12px 0 0">Code <code>${x.id}</code></p></div><div class="qr" data-qr="${x.id}"></div></div>
+  ${ON(tn,'whatsapp')?`<div class="wa"><small>WhatsApp sent to ${esc(x.phone)}</small><div class="bub">✅ ${esc(tn.name)}: you're booked, ${esc(x.name.split(' ')[0])}.\n${esc(x.item)} · ${fdate(x.date,{day:'numeric',month:'short'})}, ${hm(x.start)}. Code ${x.id}.${x.split?'\nPayment links sent to '+(x.split.length-1)+' friends.':''}\nReminder coming 24 hours and 2 hours before.</div></div>`:`<p class="foot">Confirmation sent by email.</p>`}
+  ${ON(tn,'loyalty')?`<p class="foot">Loyalty: ${v%10} of 10 stamps at ${esc(tn.name)}. Your 10th visit is free.</p>`:''}
+  <div class="nav"><button class="btn ghost" data-ascreen="mine">${t('my')}</button><button class="btn" data-again>Book again</button></div>`;
+ }
+ const nav=F.step<4?`<div class="nav"><button class="btn ghost" data-back ${F.step?'':'style="visibility:hidden"'}>${t('back')}</button><button class="btn" data-next ${canNext(F)?'':'disabled'}>${F.step===3?t('paynow'):t('cont')}</button></div>`:'';
+ const rows=[[tn.what,F.item?F.item.name:'–'],['Date',fdate(F.date)],['Time',F.start!==null?hm(F.start)+'–'+hm(F.start+F.item.dur):'–'],tn.model==='group'?['Players',F.pax]:[tn.model==='staff'?'Staff':'Court',F.lane>=0?tn.lanes[F.lane]:'Any']];
+ return `<button class="backl" data-home>← ${t('back2')}</button><div class="grid2"><div class="card" id="flow"><div class="hero"><div class="logo" style="background:${tn.color}">${esc(tn.ini)}</div><div><h1>${esc(tn.name)}</h1><p>${esc(tn.tag)} · ${esc(tn.area)} · bookitlah.my/${esc(tn.slug)}</p></div></div>
+ <div class="steps">${ST.map((s,i)=>`<span class="${i===F.step?'on':i<F.step?'done':''}">${i+1}. ${s}</span>`).join('')}</div><div class="pane">${P}${nav}</div></div>
+ <aside class="card sum desk"><h3>${esc(tn.name)}</h3><dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl><div class="tot"><span>${t('total')}</span><b>${rm(total(F))}</b></div>${F.step>=3&&dueNow(F)!==total(F)?`<p><b>Pay now: ${rm(dueNow(F))}</b></p>`:''}<p>Instant confirmation. No booking fees for customers.</p></aside></div>`;
+}
+function renderMine(){
+ const mine=BK.filter(x=>x.phone===ME.phone&&x.date>=TODAY&&x.status!=='Checked in').sort((a,b)=>(a.date+pad(a.start)).localeCompare(b.date+pad(b.start)));
+ const loy=Object.values(TN).filter(tn=>ON(tn,'loyalty')&&visits(tn.id,ME.phone));
+ return `<h2 class="sec" style="margin-top:0">${t('upcoming')}</h2><div class="mine">${mine.length?mine.map(x=>{const tn=TN[x.t];const cls=x.status==='Cancelled'?'Can':x.status==='Split'?'Split':'Paid';
+  return `<div class="card mb"><div><h3>${esc(tn.name)}</h3><p>${esc(x.item)} · ${fdate(x.date)} · ${hm(x.start)}</p><p>${tn.model==='group'?x.pax+' players':esc(tn.lanes[x.lane])} · ${rm(x.amount)} · <code style="font:600 13px ui-monospace,monospace;color:var(--blue)">${x.id}</code></p>
+  <div class="row" style="margin-top:8px"><span class="st ${cls}">${x.status}</span>${x.status!=='Cancelled'?`<button class="mini" data-cancel="${x.id}">${t('cancel')}</button>`:''}</div></div>${x.status!=='Cancelled'?`<div class="qr" data-qr="${x.id}"></div>`:'<div></div>'}</div>`}).join(''):`<div class="card empty">${t('nobk')}</div>`}</div>
+  ${loy.length?`<h2 class="sec">${t('stamps')}</h2><div class="mine">${loy.map(tn=>{const v=visits(tn.id,ME.phone)%10;return `<div class="card" style="padding:16px"><b>${esc(tn.name)}</b><div class="stamps">${[...Array(10)].map((_,i)=>`<i class="${i<v?'f':''}"></i>`).join('')}</div><p class="foot" style="margin-top:6px">${10-v} more visit${10-v>1?'s':''} to a free session.</p></div>`}).join('')}</div>`:''}`;
+}
+function payFlow(){
+ const F=S.F,tn=TN[F.tid];const i=slotInfo(F,tn,F.start);
+ if(!i.ok){toast('That slot was just taken. Pick another time.');F.step=1;F.start=null;return render()}
+ const lane=tn.model==='group'?0:(F.lane>=0?F.lane:i.free[0]);const amt=total(F);
+ const split=tn.model==='group'&&F.split&&ON(tn,'split')?[[F.name.split(' ')[0],1],...[...Array(F.splitN-1)].map((_,k)=>['Friend '+(k+1),0])]:null;
+ const x={id:newId(),t:tn.id,date:F.date,start:F.start,dur:F.item.dur,lane,pax:F.pax,item:F.item.name,name:F.name.trim(),phone:F.phone.trim(),method:F.method,amount:amt,status:split?'Split':(tn.deposit&&dueNow(F)<amt?'Deposit':'Paid'),split,fresh:true};
+ const b=document.querySelector('[data-next]');if(b){b.disabled=true;b.textContent='Processing…'}
+ setTimeout(()=>{BK.push(x);F.last=x;F.step=4;render();toast(split?'Your share is paid. Links sent to '+(split.length-1)+' friends.':'Paid. Ticket '+x.id+' sent.')},800);
+}
+
+/* ---------------- business portal ---------------- */
+function renderSignin(){
+ return `<div class="card signin"><h1>Business sign in</h1><p>Each owner account opens one business. Nothing from other businesses is visible.</p>
+ <div class="form" style="grid-template-columns:1fr"><label>Email<input id="em" placeholder="you@business.my" autocomplete="username"></label><label>Password<input id="pw" type="password" placeholder="Demo: any password" autocomplete="current-password"></label></div>
+ <button class="btn" id="signin" style="width:100%;margin-top:14px">Sign in</button><div class="err" id="serr"></div>
+ <div class="lbl">Demo owner accounts</div><div class="demoacc">${Object.values(TN).map(tn=>`<button data-as="${tn.id}"><span><b>${esc(tn.name)}</b><br><small>${esc(tn.owner)}</small></span><span class="badge">${tn.plan}</span></button>`).join('')}</div>
+ <p class="foot">New business? <a href="#plans" style="color:var(--blue);font-weight:700">Choose a plan and start a free trial</a>.</p></div>`;
+}
+const OTABS=[['overview','Overview'],['bookings','Bookings'],['customers','Customers'],['services','Services & prices'],['smart','Smart tools'],['link','Booking link'],['billing','Plan & billing']];
+function renderOwner(){
+ const tn=TN[S.O.tid];if(!tn)return renderSignin();
+ const wl=WAIT.filter(w=>w.t===tn.id&&w.status!=='Booked').length;
+ let body='';const tab=S.O.tab;
+ if(tab==='overview')body=ownOverview(tn);else if(tab==='bookings')body=ownBookings(tn);else if(tab==='customers')body=ownCustomers(tn);else if(tab==='services')body=ownServices(tn);else if(tab==='smart')body=ownSmart(tn);else if(tab==='link')body=ownLink(tn);else body=ownBilling(tn);
+ return `<div class="shell"><nav class="card side2" aria-label="Business menu"><div class="who"><div class="logo" style="background:${tn.color}">${esc(tn.ini)}</div><div><b>${esc(tn.name)}</b><small>${tn.plan} plan</small></div></div>
+ ${OTABS.map(([k,l])=>`<button class="tab" data-otab="${k}" aria-current="${tab===k?'page':'false'}">${l}${k==='smart'&&wl&&ON(tn,'waitlist')?`<i>${wl}</i>`:''}</button>`).join('')}
+ <button class="tab" data-signout style="color:var(--muted)">Sign out</button><div class="iso">Signed in as ${esc(tn.owner)}. Data is limited to this business only.</div></nav><div>${body}</div></div>`;
+}
+function dayBk(tn,ds){return BK.filter(x=>x.t===tn.id&&x.date===ds).sort((a,c)=>a.start-c.start||a.lane-c.lane)}
+function dateSel(){return `<select id="odate" aria-label="Day" style="width:auto">${dayList.map(d=>{const ds=iso(d);return`<option value="${ds}" ${ds===S.O.ddate?'selected':''}>${ds===TODAY?'Today':DAYS[d.getDay()]}, ${d.getDate()} ${d.toLocaleDateString('en-MY',{month:'short'})}</option>`}).join('')}</select>`}
+function ownOverview(tn){
+ const L=dayBk(tn,S.O.ddate).filter(live);const rev=L.reduce((s,x)=>s+x.amount,0);
+ let util;if(tn.model==='group'){let u=0,c=0;for(let m=tn.open;m<tn.close;m+=30){u+=Math.min(tn.cap,L.filter(x=>overlap(x,m,30)).reduce((s,x)=>s+x.pax,0));c+=tn.cap}util=u/c}else util=L.reduce((s,x)=>s+x.dur,0)/((tn.close-tn.open)*tn.lanes.length);
+ const inN=L.filter(x=>x.status==='Checked in').length;
+ const wl=WAIT.filter(w=>w.t===tn.id&&w.status==='Waiting').length,sp=BK.filter(x=>x.t===tn.id&&x.status==='Split').length,risk=L.filter(x=>noShows(tn.id,x.phone)>=1&&x.status!=='Checked in').length;
+ const span=tn.close-tn.open,hrs=[];for(let m=tn.open;m<tn.close;m+=60)hrs.push(m);const hw=(100/(span/60))+'%',pct=m=>((m-tn.open)/span*100)+'%';
+ const nowL=S.O.ddate===TODAY&&nowMin()>tn.open&&nowMin()<tn.close?`<div class="now" style="left:${pct(nowMin())}"></div>`:'';
+ let lanes;
+ if(tn.model==='group'){let bars='';for(let m=tn.open;m<tn.close;m+=30){const u=L.filter(x=>overlap(x,m,30)).reduce((s,x)=>s+x.pax,0);if(!u)continue;bars+=`<div class="fill" style="left:calc(${pct(m)} + 2px);width:calc(${100*30/span}% - 4px);height:${Math.max(6,u/tn.cap*40)}px;${u>=tn.cap?'background:#16297A':''}"><span>${u}</span></div>`}
+  lanes=`<div class="lane"><b>${esc(tn.lanes[0])}<br><small style="font-weight:500;color:var(--muted)">players / ${tn.cap}</small></b><div class="track" style="--hw:${hw};height:70px">${bars}${nowL}</div></div>`}
+ else lanes=tn.lanes.map((ln,li)=>`<div class="lane"><b>${esc(ln)}</b><div class="track" style="--hw:${hw}">${L.filter(x=>x.lane===li).map(x=>`<div class="blk ${x.status==='Checked in'?'in':x.status==='Walk-in'?'walk':''}" style="left:${pct(x.start)};width:${x.dur/span*100}%">${esc(x.name.split(' ')[0])}<br>${hm(x.start)}</div>`).join('')}${nowL}</div></div>`).join('');
+ return `<div class="ohead"><div><h1>${esc(tn.name)}</h1><p>${esc(tn.tag)} · ${esc(tn.area)}</p></div>${dateSel()}</div>
+ ${L.length||BK.some(x=>x.t===tn.id)?'':`<div class="card" style="padding:18px;margin-bottom:16px"><h2 style="font-size:18px">Get your first booking</h2><div class="check2"><div class="ok"><i></i>Business created on the ${tn.plan} plan</div><div class="${tn.edited?'ok':''}"><i></i>Set your services and prices</div><div class="${tn.shared?'ok':''}"><i></i>Share your booking link on WhatsApp and Instagram</div></div></div>`}
+ <div class="alerts"><div class="card alert"><b>${ON(tn,'waitlist')?wl:'–'}</b><span>${ON(tn,'waitlist')?'People on the waitlist':'Waitlist (Growth plan)'}</span></div><div class="card alert w"><b>${ON(tn,'split')?sp:'–'}</b><span>${ON(tn,'split')?'Group bookings waiting on friends to pay':'Split payments (Growth plan)'}</span></div><div class="card alert g"><b>${ON(tn,'noshow')?risk:'–'}</b><span>${ON(tn,'noshow')?'Bookings from customers with a past no-show':'No-show protection (Growth plan)'}</span></div></div>
+ <div class="kpis">${[['Bookings',L.length],['Revenue',rm(rev)],['Capacity used',Math.round(util*100)+'%'],['Checked in',inN+' / '+L.length]].map(k=>`<div class="card kpi"><small>${k[0]}</small><b>${esc(k[1])}</b></div>`).join('')}</div>
+ <div class="card tl"><div class="tlhead"><h2>Schedule</h2><div class="legend"><span><i style="background:var(--blue)"></i>Booked</span><span><i style="background:var(--ok)"></i>Checked in</span><span><i style="background:#16297A"></i>Walk-in / full</span></div></div><div class="tlscroll"><div class="tlgrid"><div class="hours" style="grid-template-columns:repeat(${hrs.length},minmax(0,1fr))">${hrs.map(m=>`<span>${hm(m)}</span>`).join('')}</div>${lanes}</div></div></div>`;
+}
+function ownBookings(tn){
+ const L=dayBk(tn,S.O.ddate);
+ const rows=L.length?L.map(x=>{const cls={'Checked in':'In','Walk-in':'Walk','Deposit':'Dep','Cancelled':'Can','No-show':'NS','Split':'Split'}[x.status]||'Paid';const act=['Paid','Deposit','Split'].includes(x.status);const sp=x.split?` (${x.split.filter(s=>s[1]).length}/${x.split.length})`:'';
+  return `<tr${x.fresh?' style="background:var(--blue-soft)"':''}><td class="t">${hm(x.start)}</td><td><b>${esc(x.name)}</b>${ON(tn,'noshow')&&noShows(tn.id,x.phone)?' <span class="st NS">'+noShows(tn.id,x.phone)+' no-show</span>':''}<br><small style="color:var(--muted);font-family:ui-monospace,monospace">${x.id}</small></td><td>${esc(x.item)}<br><small style="color:var(--muted)">${tn.model==='group'?x.pax+' players':esc(tn.lanes[x.lane])}</small></td><td class="n">${rm(x.amount)}</td><td><span class="st ${cls}">${x.status}${sp}</span></td><td>${act?`<div class="row" style="gap:6px;flex-wrap:nowrap"><button class="mini" data-ci="${x.id}">Check in</button>${ON(tn,'noshow')?`<button class="mini" data-ns="${x.id}">No-show</button>`:''}</div>`:''}</td></tr>`}).join(''):`<tr><td colspan="6" class="empty">No bookings on this day.</td></tr>`;
+ const wo=[];for(let m=tn.open;m<tn.close;m+=tn.step){if(S.O.ddate===TODAY&&m+tn.step<=nowMin())continue;wo.push(m)}
+ return `<div class="ohead"><div><h1>Bookings</h1><p>${L.filter(live).length} bookings · ${esc(tn.name)} only</p></div>${dateSel()}</div>
+ <div class="dgrid"><div class="card tbl"><div class="scroll"><table class="stack"><thead><tr><th>Time</th><th>Customer</th><th>${tn.what}</th><th style="text-align:right">Amount</th><th>Status</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></div>
+ <div class="side"><div class="card"><h2>QR check-in</h2>${ON(tn,'qr')?`<p>Scan at the door, or type the code.</p><div class="row" style="flex-wrap:nowrap"><input id="code" placeholder="BL-0000" aria-label="Booking code"><button class="btn" id="checkin" style="flex:none">Check in</button></div><div class="msg" id="cmsg"></div>`:`<p>Included in Growth. Customers show a QR ticket and staff scan it with any phone.</p><button class="mini" data-otab="billing">Upgrade</button>`}</div>
+ <div class="card"><h2>Walk-in</h2>${ON(tn,'walkin')?`<p>Counter sales block the slot online at once.</p><div class="form"><label>Time<select id="wtime">${wo.map(m=>`<option value="${m}">${hm(m)}</option>`).join('')}</select></label><label>${tn.model==='group'?'Players':tn.model==='staff'?'Staff':'Court'}<select id="wlane">${tn.model==='group'?[2,4,6,8,10].map(n=>`<option value="${n}">${n}</option>`).join(''):tn.lanes.map((l,i)=>`<option value="${i}">${esc(l)}</option>`).join('')}</select></label></div><button class="btn" id="walk" style="width:100%;margin-top:12px">Add walk-in</button><div class="msg" id="wmsg"></div>`:`<p>Included in Growth.</p><button class="mini" data-otab="billing">Upgrade</button>`}</div></div></div>`;
+}
+function ownCustomers(tn){
+ const map={};BK.filter(x=>x.t===tn.id&&x.status!=='Cancelled').forEach(x=>{const c=map[x.phone]||(map[x.phone]={name:x.name,phone:x.phone,n:0,spend:0,ns:0,v:0,last:''});c.n++;c.spend+=x.amount;if(x.status==='No-show')c.ns++;if(x.status==='Checked in')c.v++;if(x.date>c.last)c.last=x.date});
+ const L=Object.values(map).sort((a,b)=>b.spend-a.spend);
+ return `<div class="ohead"><div><h1>Customers</h1><p>${L.length} customers who booked ${esc(tn.name)}</p></div></div>
+ <div class="card tbl"><div class="scroll"><table class="stack"><thead><tr><th>Customer</th><th>Mobile</th><th style="text-align:right">Bookings</th><th style="text-align:right">Spend</th><th>Last visit</th><th>Tags</th></tr></thead><tbody>${L.length?L.map((c,i)=>`<tr><td><b>${esc(c.name)}</b></td><td style="white-space:nowrap">${esc(c.phone)}</td><td class="n">${c.n}</td><td class="n">${rm(c.spend)}</td><td style="white-space:nowrap">${fdate(c.last,{day:'numeric',month:'short'})}</td><td>${i<3&&c.spend>0?'<span class="st Paid">VIP</span> ':''}${ON(tn,'noshow')&&c.ns>=2?'<span class="st NS">Pay in full</span> ':ON(tn,'noshow')&&c.ns?'<span class="st Dep">1 no-show</span> ':''}${ON(tn,'loyalty')?`<span class="st Walk">${c.v%10}/10 stamps</span>`:''}</td></tr>`).join(''):`<tr><td colspan="6" class="empty">Customers appear here after their first booking.</td></tr>`}</tbody></table></div></div>`;
+}
+function ownServices(tn){
+ return `<div class="ohead"><div><h1>Services & prices</h1><p>Changes show on your booking page straight away.</p></div></div>
+ <div class="card tbl"><div class="scroll"><table class="svc"><thead><tr><th>${tn.what}</th><th>Duration</th><th>Price (RM)</th></tr></thead><tbody>${tn.items.map((it,i)=>`<tr><td><b>${esc(it.name)}</b><br><small style="color:var(--muted)">${esc(it.desc)}</small></td><td style="white-space:nowrap">${it.dur} min</td><td><input type="number" min="1" step="1" value="${it.price}" data-price="${i}" aria-label="Price for ${esc(it.name)}"></td></tr>`).join('')}</tbody></table></div></div>
+ <div class="card" style="padding:16px;margin-top:16px"><h2 style="font-size:17px;margin-bottom:6px">Opening hours</h2><p style="margin:0;color:var(--muted);font-size:14px">${hm(tn.open)} to ${tn.close===1440?'midnight':hm(tn.close)} daily · ${tn.lanes.length} ${tn.model==='group'?'arena':tn.model==='staff'?'staff':'courts'}: ${tn.lanes.map(esc).join(', ')} · Plan allows ${PLAN_LIM[tn.plan].lanes===Infinity?'unlimited':PLAN_LIM[tn.plan].lanes}</p></div>`;
+}
+const TOOLS=[
+ ['whatsapp','WhatsApp tickets & reminders','Confirmation with QR ticket, then reminders 24 hours and 2 hours before. Cuts no-shows without staff chasing.',tn=>BK.filter(x=>x.t===tn.id&&x.date>=TODAY&&live(x)).length+' reminders scheduled this week'],
+ ['waitlist','Smart waitlist','When a slot is full customers join a waitlist. A cancellation sends a WhatsApp offer automatically; first to pay gets the slot.',tn=>WAIT.filter(w=>w.t===tn.id&&w.status==='Waiting').length+' waiting · '+WAIT.filter(w=>w.t===tn.id&&w.status==='Offered').length+' offered'],
+ ['split','Split payment for groups','The organiser pays their share; friends get their own payment link. Unpaid shares fall back to the organiser 2 hours before.',tn=>BK.filter(x=>x.t===tn.id&&x.status==='Split').length+' group bookings collecting'],
+ ['noshow','No-show protection','Tracks no-shows per customer. After 2, they must pay in full to book again.',tn=>new Set(BK.filter(x=>x.t===tn.id&&x.status==='No-show').map(x=>x.phone)).size+' customers flagged'],
+ ['loyalty','Loyalty stamps','Every 10th visit is free. Stamps show in the customer app, so people come back to you, not a competitor.',tn=>BK.filter(x=>x.t===tn.id&&x.status==='Checked in').length+' stamps given'],
+ ['peak','Peak & public holiday pricing','Weekend, evening and Malaysian public holiday rates apply on their own. Christmas and New Year are already loaded.',()=>'Next: 25 Dec, 1 Jan'],
+ ['qr','QR check-in','Every ticket has a QR code. Staff scan with any phone; a ticket cannot be used twice.',tn=>BK.filter(x=>x.t===tn.id&&x.date===TODAY&&x.status==='Checked in').length+' checked in today'],
+ ['walkin','Walk-in counter','Counter sales by cash or DuitNow block the same slot online, so there is never a double booking.',tn=>BK.filter(x=>x.t===tn.id&&x.status==='Walk-in').length+' walk-ins recorded'],
+ ['waiver','Digital waivers','Each player signs on their phone before arrival. Signed waivers are stored with the booking.',()=>'Included in Pro'],
+ ['einvoice','MyInvois e-invoice export','For businesses above the LHDN threshold: export paid bookings in the MyInvois format.',()=>'Monthly export ready'],
+ ['ai','AI WhatsApp receptionist','Answers prices, hours and directions on WhatsApp and books slots for customers, day and night. Add-on, RM 199 a month.',()=>'Add-on · powered by IntelliSales']
+];
+function ownSmart(tn){
+ const W=WAIT.filter(w=>w.t===tn.id);
+ return `<div class="ohead"><div><h1>Smart tools</h1><p>Switch on what your business needs. Locked tools come with a higher plan.</p></div></div>
+ <div class="tools">${TOOLS.map(([k,h,p,st])=>{const ok=has(tn,k);return `<div class="card tool ${ok?'':'locked'}"><div class="th"><h3>${h}</h3>${ok?`<button class="sw" role="switch" aria-checked="${!!tn.on[k]}" data-tool="${k}" aria-label="${h}"></button>`:`<span class="lock">${k==='ai'?'Pro add-on':GATE[k]+' plan'}</span>`}</div><p>${p}</p>${ok&&tn.on[k]?`<span class="stat">${esc(st(tn))}</span>`:''}</div>`}).join('')}</div>
+ ${ON(tn,'waitlist')?`<h2 class="sec">Waitlist</h2><div class="card tbl"><div class="scroll"><table class="stack"><thead><tr><th>Customer</th><th>Wants</th><th>Status</th></tr></thead><tbody>${W.length?W.map(w=>`<tr><td><b>${esc(w.name)}</b><br><small style="color:var(--muted)">${esc(w.phone)}</small></td><td>${esc(w.item)} · ${fdate(w.date)} ${hm(w.start)}${tn.model==='group'?' · '+w.pax+' players':''}</td><td><span class="st ${w.status==='Offered'?'In':w.status==='Booked'?'Paid':'Dep'}">${w.status==='Offered'?'Offer sent on WhatsApp':w.status}</span></td></tr>`).join(''):`<tr><td colspan="3" class="empty">Nobody is waiting.</td></tr>`}</tbody></table></div></div>`:''}`;
+}
+function ownLink(tn){
+ tn.shared=true;
+ return `<div class="ohead"><div><h1>Booking link</h1><p>Put it anywhere customers find you.</p></div></div>
+ <div class="card" style="padding:18px"><div class="linkcard"><div><div class="lbl" style="margin-top:0">Your page</div><code>https://bookitlah.my/${esc(tn.slug)}</code><div class="row" style="margin-top:12px"><button class="btn" data-copy="https://bookitlah.my/${esc(tn.slug)}">Copy link</button></div></div><div class="qr" data-qr="bookitlah.my/${esc(tn.slug)}"></div></div></div>
+ <div class="why">${[['WhatsApp','Pin the link in your WhatsApp Business profile and quick replies.'],['Instagram & TikTok','Add it to your bio so followers book in two taps.'],['Google Maps','Use it as the booking link on your Google Business Profile.'],['Counter poster','Print the QR for walk-ins to book their next visit.'],['Website','Embed the booking widget on your own site.'],['3 languages','Customers can switch the page to English, Malay or Chinese.']].map(([a,b])=>`<div class="card"><b>${a}</b><span>${b}</span></div>`).join('')}</div>`;
+}
+function ownBilling(tn){
+ const mon=TODAY.slice(0,7);const used=BK.filter(x=>x.t===tn.id&&x.date.slice(0,7)===mon&&live(x)).length;const lim=PLAN_LIM[tn.plan].bk;const pr={Starter:99,Growth:249,Pro:499}[tn.plan];
+ return `<div class="ohead"><div><h1>Plan & billing</h1><p>${esc(tn.name)} · billed to ${esc(tn.owner)}</p></div></div>
+ <div class="dgrid"><div class="card" style="padding:18px"><span class="badge">${tn.plan} plan</span><div class="price" style="margin-top:8px">${rm(pr)}<small> / month</small></div>
+ <div class="lbl">Bookings this month</div><div class="meter"><i style="width:${lim===Infinity?Math.min(100,used/6):Math.min(100,used/lim*100)}%"></i></div><p style="margin:0;font-size:14px">${used} used · ${lim===Infinity?'unlimited':lim+' included'}</p>
+ <div class="lbl">Change plan</div><div class="chips">${['Starter','Growth','Pro'].map(p=>`<button class="chip" data-setplan="${p}" aria-pressed="${tn.plan===p}">${p} · ${rm({Starter:99,Growth:249,Pro:499}[p])}</button>`).join('')}</div><p class="foot">Demo: switching plans unlocks or locks smart tools at once.</p></div>
+ <div class="card tbl"><h2>Invoices</h2><table><tbody>${[0,1,2].map(i=>{const d=new Date(today.getFullYear(),today.getMonth()-i,1);return `<tr><td>${d.toLocaleDateString('en-MY',{month:'long',year:'numeric'})}</td><td class="n">${rm(pr)}</td><td><span class="st In">Paid</span></td></tr>`}).join('')}</tbody></table></div></div>`;
+}
+
+/* ---------------- plans + sign-up ---------------- */
+const PLANS=[
+ {n:'Starter',p:99,for:'One outlet moving off WhatsApp and paper',f:['1 outlet, up to 3 staff or courts','300 bookings a month','Booking page, link-in-bio and QR poster','FPX, DuitNow QR, card and e-wallet','Deposits and cancellation rules','Booking page in English, Malay and Chinese','Customer list']},
+ {n:'Growth',p:249,pop:true,for:'Busy venues that need the counter and the door covered',f:['Everything in Starter','Unlimited bookings, 3 outlets, 15 staff','WhatsApp tickets and reminders','Smart waitlist that refills cancellations','Split payment for group bookings','No-show protection and loyalty stamps','QR check-in, walk-in counter, peak pricing']},
+ {n:'Pro',p:499,for:'Chains and venues with their own brand',f:['Everything in Growth','Unlimited outlets and staff','Your own domain and branding','Digital waivers','MyInvois e-invoice export','Staff roles, audit log and API','Add-on: AI WhatsApp receptionist, RM 199']}
+];
+function renderPlans(){
+ if(S.wiz)return renderWiz();
+ return `<div class="portal"><a class="card pcard dark" href="#business"><h2>For business owners</h2><p>Sign in to your own dashboard: bookings, customers, prices and smart tools for your business only.</p><span class="btn">Open business portal</span></a><a class="card pcard" href="#app"><h2>For customers</h2><p>Find a place, pick a time, pay by FPX or DuitNow and get the ticket on WhatsApp.</p><span class="btn">Open customer app</span></a></div>
+ <div class="plans-head"><div><h1>One booking engine for every kind of business</h1><p>Activity venues, salons, clinics and courts. Flat monthly price, no commission on your customers.</p></div><div class="toggle" role="group" aria-label="Billing"><button data-yearly="0" aria-pressed="${!S.yearly}">Monthly</button><button data-yearly="1" aria-pressed="${S.yearly}">Yearly · 2 months free</button></div></div>
+ <div class="plans">${PLANS.map(p=>`<div class="card plan ${p.pop?'pop':''}"><h2>${p.n}</h2><p class="for">${p.for}</p><div class="price">${rm(S.yearly?p.p*10:p.p)}<small> / ${S.yearly?'year':'month'}</small></div><ul>${p.f.map(f=>`<li>${esc(f)}</li>`).join('')}</ul><button class="btn ${p.pop?'':'ghost'}" data-trial="${p.n}">Start 14-day free trial</button></div>`).join('')}</div>
+ <h2 class="sec">What makes BookItLah different</h2><div class="why">${[['No commission','Flat monthly price. Your customers are yours, with no fee on new clients.'],['Built for Malaysia','FPX, DuitNow QR, TNG and GrabPay built in, with ringgit pricing and local public holidays.'],['WhatsApp first','Tickets, reminders and waitlist offers go where customers already are.'],['Groups pay their own share','Split payment links for laser tag, futsal and party bookings.'],['Cancellations refill themselves','The smart waitlist offers the freed slot to the next person automatically.'],['One system, any business','Slots and group sizes, staff appointments or court hire, all on one plan.']].map(([a,b])=>`<div class="card"><b>${a}</b><span>${b}</span></div>`).join('')}</div>
+ <p class="foot">Sample prices for the demo. Payment gateway fees are charged by the gateway.</p>`;
+}
+function renderWiz(){
+ const w=S.wiz;
+ return `<div class="card wiz"><span class="badge">${w.plan} plan · 14-day free trial</span><h1 style="margin-top:10px">Set up your business</h1><p>This creates a separate business account. Only you will see its bookings and customers.</p>
+ <div class="form"><label class="full">Business name<input id="wn" value="${esc(w.name)}" placeholder="e.g. Zen Spa KLCC"></label><label>Area<input id="wa" value="${esc(w.area)}" placeholder="e.g. KLCC"></label><label>Owner email<input id="we" value="${esc(w.email)}" placeholder="you@business.my"></label>
+ <div class="full"><div class="lbl" style="margin-top:0">How do customers book?</div><div class="items">${[['group','Time slots with group size','Laser tag, escape rooms, karaoke'],['staff','Appointments with staff','Salons, spas, clinics, tuition'],['resource','Rooms or courts by the hour','Futsal, badminton, studios']].map(([k,a,b])=>`<button class="item" data-wm="${k}" aria-pressed="${w.model===k}"><b>${a}</b><small>${b}</small></button>`).join('')}</div></div></div>
+ <div class="err" id="werr"></div><div class="nav"><button class="btn ghost" data-wcancel>Cancel</button><button class="btn" data-wcreate>Create my business</button></div></div>`;
+}
+function createBiz(){
+ const w=S.wiz;w.name=$('#wn').value.trim();w.area=$('#wa').value.trim();w.email=$('#we').value.trim();
+ if(w.name.length<3||!w.area||!/^\S+@\S+\.\S+$/.test(w.email)){$('#werr').textContent='Add a business name, area and a valid email.';return}
+ const id='t'+Date.now().toString(36);const T=JSON.parse(JSON.stringify(TEMPL[w.model]));
+ const ini=w.name.split(/\s+/).map(s=>s[0]).join('').slice(0,2).toUpperCase();
+ TN[id]=Object.assign(T,{id,slug:w.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),name:w.name,area:w.area,ini,color:'#0A2463',plan:w.plan,owner:w.email,model:w.model,fresh:true,on:{whatsapp:1,qr:1,walkin:1,waitlist:1,split:1,noshow:1,loyalty:1,peak:1,waiver:0,einvoice:0,ai:0}});
+ S.wiz=null;S.O={tid:id,tab:'overview',ddate:TODAY};location.hash='business';toast(w.name+' is live. It also appears in the customer app.');render();
+}
+
+/* ---------------- render + events ---------------- */
+function drawQRs(){document.querySelectorAll('[data-qr]').forEach(el=>{try{const q=qrcode(0,'M');q.addData('BOOKITLAH:'+el.dataset.qr);q.make();el.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){el.innerHTML='<b style="color:#0A2463;font:700 13px monospace;display:block;padding:24px 4px;text-align:center;overflow-wrap:anywhere">'+esc(el.dataset.qr)+'</b>'}})}
+function mbar(){const show=S.view==='app'&&S.app.screen==='biz'&&S.F&&S.F.step<4;$('#mbar').style.visibility=show?'visible':'hidden';if(show){$('#mtot').textContent=rm(total(S.F));$('#mlab').textContent=S.F.item?S.F.item.name:'';$('#mnext').textContent=S.F.step===3?t('paynow'):t('cont');$('#mnext').disabled=!canNext(S.F)}}
+function render(){
+ document.querySelectorAll('.views a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===S.view?'page':'false'));
+ $('#lang').style.visibility=S.view==='app'?'visible':'hidden';
+ document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
+ M.innerHTML=S.view==='app'?renderApp():S.view==='business'?renderOwner():renderPlans();
+ drawQRs();mbar();
+}
+function route(){const h=(location.hash||'#app').slice(1);S.view=['app','business','plans'].includes(h)?h:'app';render();window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+$('#lang').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b){LANG=b.dataset.lang;render()}});
+function nextStep(){const F=S.F;if(!F)return;
+ if(!canNext(F)){const er=$('#ferr');if(er)er.textContent='Enter your name and a Malaysian mobile number'+(ON(TN[F.tid],'waiver')?', and accept the waiver.':'.');return}
+ if(F.step===3)return payFlow();F.step++;F.wl=null;render();const fl=$('#flow');if(fl)fl.scrollIntoView({block:'start',behavior:'smooth'})}
+$('#mnext').addEventListener('click',nextStep);
+M.addEventListener('click',e=>{
+ const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;const F=S.F;
+ // customer app
+ if(d.ascreen){S.app.screen=d.ascreen;return render()}
+ if(d.cat){S.app.cat=d.cat;return render()}
+ if(d.open){S.app.screen='biz';newFlow(d.open);return render()}
+ if('home' in d){S.app.screen='home';return render()}
+ if('again' in d){newFlow(F.tid);return render()}
+ if('next' in d)return nextStep();
+ if('back' in d){F.step--;F.wl=null;return render()}
+ if(F&&S.view==='app'){
+  if(d.i){F.item=TN[F.tid].items.find(x=>x.id===d.i);F.start=null}
+  else if(d.p){F.pax=Math.min(20,Math.max(2,F.pax+ +d.p));F.start=null}
+  else if(d.l!==undefined){F.lane=+d.l;F.start=null}
+  else if(d.d){F.date=d.d;F.start=null;F.wl=null}
+  else if(d.s){F.start=+d.s;F.wl=null}
+  else if(d.w){F.wl=+d.w;F.start=null}
+  else if(d.joinwl){WAIT.push({t:F.tid,date:F.date,start:+d.joinwl,item:F.item.name,pax:F.pax,name:ME.name,phone:ME.phone,status:'Waiting'});F.wl=null;toast("You're on the waitlist for "+hm(+d.joinwl)+". We'll WhatsApp you.")}
+  else if('split' in d){F.split=!F.split}
+  else if(d.sn){F.splitN=Math.min(F.pax,Math.max(2,F.splitN+ +d.sn))}
+  else if(d.m){F.method=d.m}
+  if(d.i||d.p||d.l!==undefined||d.d||d.s||d.w||d.joinwl||'split' in d||d.sn||d.m)return render();
+ }
+ if(d.cancel){const x=BK.find(y=>y.id===d.cancel);x.status='Cancelled';const tn=TN[x.t];let msg='Booking cancelled. Refund follows the business policy.';
+  if(ON(tn,'waitlist')){const w=WAIT.find(v=>v.t===x.t&&v.date===x.date&&v.status==='Waiting'&&Math.abs(v.start-x.start)<=60);if(w){w.status='Offered';msg='Cancelled. The slot was offered to '+w.name+' on the waitlist.'}}
+  toast(msg);return render()}
+ // business portal
+ if(d.as){S.O={tid:d.as,tab:'overview',ddate:TODAY};toast('Signed in to '+TN[d.as].name);return render()}
+ if(b.id==='signin'){const em=$('#em').value.trim().toLowerCase();const tn=Object.values(TN).find(x=>x.owner===em);if(!tn){$('#serr').textContent='No business with that email. Use a demo account below.';return}S.O={tid:tn.id,tab:'overview',ddate:TODAY};return render()}
+ if('signout' in d){S.O={tid:null,tab:'overview',ddate:TODAY};return render()}
+ if(d.otab){S.O.tab=d.otab;return render()}
+ if(d.tool){const tn=TN[S.O.tid];tn.on[d.tool]=tn.on[d.tool]?0:1;return render()}
+ if(d.setplan){const tn=TN[S.O.tid];tn.plan=d.setplan;Object.keys(GATE).forEach(k=>{if(has(tn,k)&&tn.on[k]==null)tn.on[k]=['ai','einvoice','waiver'].includes(k)?0:1});toast(tn.name+' is now on '+d.setplan);return render()}
+ if(d.ci||b.id==='checkin'){const code=d.ci||$('#code').value;const tn=TN[S.O.tid];const x=BK.find(y=>y.id.toLowerCase()===code.trim().toLowerCase());const m=$('#cmsg');
+  const say=(c,s)=>{if(m){m.className='msg '+c;m.textContent=s}else toast(s)};
+  if(!x||x.t!==tn.id)return say('bad','No booking with that code at '+tn.name+'.');
+  if(x.status==='Checked in')return say('bad','Already checked in. A ticket cannot be reused.');
+  if(x.date!==TODAY)return say('bad','This ticket is for '+fdate(x.date)+', not today.');
+  if(x.status==='Cancelled'||x.status==='No-show')return say('bad','This booking is '+x.status.toLowerCase()+'.');
+  x.status='Checked in';render();toast(x.name+' checked in.');return}
+ if(d.ns){const x=BK.find(y=>y.id===d.ns);x.status='No-show';const n=noShows(x.t,x.phone);toast(n>=2?x.name+' must now pay in full to book.':'No-show recorded for '+x.name+'.');return render()}
+ if(b.id==='walk'){const tn=TN[S.O.tid];const m=+$('#wtime').value,v=+$('#wlane').value,w=$('#wmsg');if(isNaN(m)){w.className='msg bad';w.textContent='No open times left on this day.';return}
+  const item=tn.items[0];let lane=0,pax=1;
+  if(tn.model==='group'){pax=v;if(paxUsed(tn.id,S.O.ddate,m,item.dur)+pax>tn.cap){w.className='msg bad';w.textContent='Not enough space at '+hm(m)+'.';return}}else{lane=v;if(!laneFree(tn.id,S.O.ddate,lane,m,item.dur)){w.className='msg bad';w.textContent=tn.lanes[lane]+' is booked at '+hm(m)+'.';return}}
+  BK.push({id:newId(),t:tn.id,date:S.O.ddate,start:m,dur:item.dur,lane,pax,item:item.name,name:'Walk-in customer',phone:'-',method:'Cash',amount:price(tn,item,m,pax,S.O.ddate),status:'Walk-in',fresh:true});render();toast('Walk-in added. The online slot is now blocked.');return}
+ if(d.copy){navigator.clipboard?.writeText(d.copy).then(()=>toast('Link copied'),()=>toast(d.copy));return}
+ // plans
+ if(d.yearly!==undefined){S.yearly=d.yearly==='1';return render()}
+ if(d.trial){S.wiz={plan:d.trial,name:'',area:'',email:'',model:'staff'};return render()}
+ if(d.wm){const w=S.wiz;w.name=$('#wn').value;w.area=$('#wa').value;w.email=$('#we').value;w.model=d.wm;return render()}
+ if('wcancel' in d){S.wiz=null;return render()}
+ if('wcreate' in d)return createBiz();
+});
+M.addEventListener('input',e=>{
+ const id=e.target.id;
+ if(id==='q'){S.app.q=e.target.value;const pos=e.target.selectionStart;render();const q=$('#q');q.focus();q.setSelectionRange(pos,pos);return}
+ const F=S.F;if(F){if(id==='fname')F.name=e.target.value;if(id==='fphone')F.phone=e.target.value;if(id==='fwaiver')F.waiver=e.target.checked;const n=document.querySelector('[data-next]');if(n)n.disabled=!canNext(F);mbar();const er=$('#ferr');if(er&&canNext(F))er.textContent=''}
+ if(e.target.dataset.price!==undefined){const tn=TN[S.O.tid];const v=+e.target.value;if(v>0){tn.items[+e.target.dataset.price].price=v;tn.edited=true}}
+});
+M.addEventListener('change',e=>{if(e.target.id==='odate'){S.O.ddate=e.target.value;render()}if(e.target.id==='fwaiver'&&S.F){S.F.waiver=e.target.checked;render()}});
+M.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='code')document.getElementById('checkin').click();if(e.key==='Enter'&&e.target.id==='pw')document.getElementById('signin').click()});
+
+// open mid-use: customer is choosing a laser tag session
+S.app.screen='biz';newFlow('nova');
+route();
+}
+
+</script>
+</body>
+</html>
