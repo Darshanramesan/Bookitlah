@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BookItLah Booking Demo</title>
-<meta name="claude:search" content="A clickable demo of BookItLah, a booking system for Malaysian businesses such as activity venues, salons and futsal courts. Customers book in a web app or inside a WhatsApp-style chat and pay by DuitNow or FPX. Owners get a dashboard with a WhatsApp assistant, schedule, smart pricing heatmap, security and access log, revenue recovered, a slot filler for quiet hours, smart tools and plans. Similar to a SaaS booking platform or appointment scheduler.">
+<meta name="claude:search" content="A clickable demo of BookItLah, a booking system for Malaysian businesses such as activity venues, salons and futsal courts. Customers book in a web app or inside a WhatsApp-style chat and pay by DuitNow or FPX. Made for sports venues, barbershops, gaming centres and salons. Owners get point of sale, staff commission and payroll, stock, reports with exports, Google Calendar sync, a WhatsApp assistant, schedule, smart pricing heatmap, security and access log, revenue recovered, a slot filler for quiet hours, smart tools and plans. Similar to a SaaS booking platform or appointment scheduler.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -413,13 +413,15 @@ body{background:#fff}
 .guar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between;padding:16px 18px;border:1.5px solid var(--ok);background:var(--ok-soft);border-radius:16px;margin-bottom:16px}
 .guar b{font-family:Urbanist,Inter,system-ui,sans-serif;font-size:18px}
 @media (max-width:600px){.kpi b{font-size:24px}}
+.navgrp{font-size:11.5px;font-weight:700;color:var(--muted);padding:12px 12px 2px;letter-spacing:.02em}
+@media (max-width:960px){.navgrp{display:none}.posgrid .sum{order:-1}}
 @media (max-width:960px){.bossgrid{grid-template-columns:1fr}.mrr em{display:none}}
 @media (max-width:960px){.uplift{grid-template-columns:1fr}.wagrid{grid-template-columns:1fr}.phone{height:620px}.bar{grid-template-columns:minmax(0,1fr) 80px}.bar .tr{grid-column:1/-1;grid-row:2}}
 </style>
 </head>
 <body>
 <header class="top"><div class="topin">
-  <div class="brand"><b>BookIt<i>Lah</i></b><span>Online booking for Malaysian businesses · by Zylax</span></div>
+  <div class="brand"><b>BookIt<i>Lah</i></b><span>Sports · Barbers · Gaming · Salons · by Zylax</span></div>
   <div class="lang" id="lang" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="bm" aria-pressed="false">BM</button><button data-lang="zh" aria-pressed="false">中文</button></div>
   <nav class="views" aria-label="Views">
     <a href="#app" data-v="app"><span class="hide-s">Customer app</span><span class="show-s">Customer</span></a>
@@ -453,35 +455,57 @@ let toastT;function toast(t){const el=$('#toast');el.textContent=t;el.classList.
 
 /* ---------------- language (customer app) ---------------- */
 const TX={
- en:{find:'Find a place to book',search:'Search businesses or areas',all:'All',act:'Activities',beauty:'Beauty',sport:'Sports',from:'from',book:'Book',my:'My bookings',choose:'Choose',dt:'Date & time',det:'Your details',pay:'Payment',done:'Confirmed',cont:'Continue',back:'Back',paynow:'Pay now',players:'Number of players',avail:'Live availability',full:'Full · join waitlist',wl:'Join waitlist',left:'spots left',name:'Full name',mobile:'Mobile (WhatsApp)',total:'Total',back2:'All businesses',upcoming:'Upcoming',cancel:'Cancel booking',stamps:'Loyalty stamps',nobk:'No bookings yet. Find a place to book.'},
- bm:{find:'Cari tempat untuk ditempah',search:'Cari perniagaan atau kawasan',all:'Semua',act:'Aktiviti',beauty:'Kecantikan',sport:'Sukan',from:'dari',book:'Tempah',my:'Tempahan saya',choose:'Pilih',dt:'Tarikh & masa',det:'Butiran anda',pay:'Bayaran',done:'Disahkan',cont:'Teruskan',back:'Kembali',paynow:'Bayar sekarang',players:'Bilangan pemain',avail:'Kekosongan semasa',full:'Penuh · senarai menunggu',wl:'Sertai senarai menunggu',left:'tempat lagi',name:'Nama penuh',mobile:'Telefon (WhatsApp)',total:'Jumlah',back2:'Semua perniagaan',upcoming:'Akan datang',cancel:'Batal tempahan',stamps:'Setem kesetiaan',nobk:'Tiada tempahan lagi. Cari tempat untuk ditempah.'},
- zh:{find:'查找预约场所',search:'搜索商家或地区',all:'全部',act:'活动',beauty:'美容',sport:'运动',from:'起',book:'预约',my:'我的预约',choose:'选择',dt:'日期和时间',det:'您的资料',pay:'付款',done:'已确认',cont:'继续',back:'返回',paynow:'立即付款',players:'玩家人数',avail:'实时空位',full:'已满 · 加入候补',wl:'加入候补名单',left:'个空位',name:'全名',mobile:'手机 (WhatsApp)',total:'总计',back2:'所有商家',upcoming:'即将到来',cancel:'取消预约',stamps:'积分印章',nobk:'还没有预约。找个地方预约吧。'}
+ en:{find:'Find a place to book',search:'Search businesses or areas',all:'All',sport:'Sports',barber:'Barbershops',gaming:'Gaming',salon:'Salons',from:'from',book:'Book',my:'My bookings',choose:'Choose',dt:'Date & time',det:'Your details',pay:'Payment',done:'Confirmed',cont:'Continue',back:'Back',paynow:'Pay now',players:'Number of players',avail:'Live availability',full:'Full · join waitlist',wl:'Join waitlist',left:'spots left',name:'Full name',mobile:'Mobile (WhatsApp)',total:'Total',back2:'All businesses',upcoming:'Upcoming',cancel:'Cancel booking',stamps:'Loyalty stamps',nobk:'No bookings yet. Find a place to book.'},
+ bm:{find:'Cari tempat untuk ditempah',search:'Cari perniagaan atau kawasan',all:'Semua',sport:'Sukan',barber:'Kedai gunting',gaming:'Permainan',salon:'Salun',from:'dari',book:'Tempah',my:'Tempahan saya',choose:'Pilih',dt:'Tarikh & masa',det:'Butiran anda',pay:'Bayaran',done:'Disahkan',cont:'Teruskan',back:'Kembali',paynow:'Bayar sekarang',players:'Bilangan pemain',avail:'Kekosongan semasa',full:'Penuh · senarai menunggu',wl:'Sertai senarai menunggu',left:'tempat lagi',name:'Nama penuh',mobile:'Telefon (WhatsApp)',total:'Jumlah',back2:'Semua perniagaan',upcoming:'Akan datang',cancel:'Batal tempahan',stamps:'Setem kesetiaan',nobk:'Tiada tempahan lagi. Cari tempat untuk ditempah.'},
+ zh:{find:'查找预约场所',search:'搜索商家或地区',all:'全部',sport:'运动',barber:'理发店',gaming:'游戏',salon:'美发沙龙',from:'起',book:'预约',my:'我的预约',choose:'选择',dt:'日期和时间',det:'您的资料',pay:'付款',done:'已确认',cont:'继续',back:'返回',paynow:'立即付款',players:'玩家人数',avail:'实时空位',full:'已满 · 加入候补',wl:'加入候补名单',left:'个空位',name:'全名',mobile:'手机 (WhatsApp)',total:'总计',back2:'所有商家',upcoming:'即将到来',cancel:'取消预约',stamps:'积分印章',nobk:'还没有预约。找个地方预约吧。'}
 };
 let LANG='en';const t=k=>TX[LANG][k]||TX.en[k];
 
 /* ---------------- tenants (each business is its own account) ---------------- */
 const PLAN_LIM={Starter:{bk:300,lanes:3},Growth:{bk:Infinity,lanes:15},Pro:{bk:Infinity,lanes:Infinity}};
-const GATE={whatsapp:'Growth',qr:'Growth',walkin:'Growth',waitlist:'Growth',split:'Growth',noshow:'Growth',loyalty:'Growth',peak:'Growth',pricing:'Growth',wabook:'Growth',filler:'Growth',winback:'Growth',reviews:'Growth',waiver:'Pro',einvoice:'Pro',packages:'Pro',ai:'Pro'};
+const GATE={whatsapp:'Growth',qr:'Growth',walkin:'Growth',waitlist:'Growth',split:'Growth',noshow:'Growth',loyalty:'Growth',peak:'Growth',pricing:'Growth',payroll:'Growth',stock:'Growth',acct:'Growth',wabook:'Growth',filler:'Growth',winback:'Growth',reviews:'Growth',waiver:'Pro',einvoice:'Pro',packages:'Pro',ai:'Pro'};
 const RANK={Starter:0,Growth:1,Pro:2};
 const has=(tn,f)=>RANK[tn.plan]>=RANK[GATE[f]||'Starter'];
-const TEMPL={
- group:{tag:'Activity venue',cat:'act',what:'Package',open:600,close:1320,step:30,cap:20,lanes:['Arena'],items:[{id:'a',name:'Single session',desc:'About 30 min',price:35,dur:30},{id:'b',name:'Double session',desc:'About 60 min',price:60,dur:60}],weekend:5,unit:'per player'},
- staff:{tag:'Appointments',cat:'beauty',what:'Service',open:600,close:1200,step:30,lanes:['Staff 1','Staff 2'],items:[{id:'a',name:'Standard service',desc:'30 min',price:40,dur:30},{id:'b',name:'Premium service',desc:'60 min',price:90,dur:60}],deposit:0.3,unit:'per person'},
- resource:{tag:'Court hire',cat:'sport',what:'Court',open:480,close:1440,step:60,lanes:['Court 1','Court 2'],items:[{id:'1',name:'1 hour',desc:'Peak rate after 6pm',price:60,dur:60},{id:'2',name:'2 hours',desc:'Peak rate after 6pm',price:120,dur:120}],peakAdd:30,unit:'per court'}
+const ALLON={whatsapp:1,qr:1,walkin:1,waitlist:1,split:1,noshow:1,loyalty:1,peak:1,pricing:0,addons:1,wabook:1,filler:1,winback:1,reviews:1,waiver:0,einvoice:0,packages:0,ai:0};
+const IND={
+ sport:{label:'Sports venue',ex:'Futsal, badminton and pickleball courts',model:'resource',tag:'Sports venue',cat:'sport',what:'Court',open:480,close:1440,step:60,lanes:['Court 1','Court 2'],items:[{id:'1',name:'1 hour',desc:'Peak rate after 6pm',price:60,dur:60},{id:'2',name:'2 hours',desc:'Peak rate after 6pm',price:120,dur:120}],peakAdd:30,unit:'per court',staff:[{name:'Counter staff',role:'Counter',base:1800,svc:0,prod:5}],products:[{id:'p1',name:'Isotonic drink',price:4,cost:2,qty:48,re:12}]},
+ barber:{label:'Barbershop',ex:'Cuts, fades and shaves by barber',model:'staff',tag:'Barbershop',cat:'barber',what:'Service',open:600,close:1260,step:30,lanes:['Barber 1','Barber 2'],items:[{id:'a',name:'Haircut',desc:'30 min',price:30,dur:30},{id:'b',name:'Haircut + beard',desc:'60 min',price:50,dur:60}],unit:'per person',staff:[{name:'Barber 1',role:'Barber',base:1600,svc:30,prod:10},{name:'Barber 2',role:'Barber',base:1600,svc:30,prod:10}],products:[{id:'p1',name:'Hair pomade',price:40,cost:18,qty:12,re:5}]},
+ gaming:{label:'Gaming centre',ex:'PS5 rooms, PC pods, VR and laser tag',model:'resource',tag:'Gaming centre',cat:'gaming',what:'Station',open:600,close:1440,step:60,lanes:['PS5 Room 1','PC Pod A'],items:[{id:'1',name:'1 hour',desc:'Per room or pod',price:30,dur:60},{id:'2',name:'2 hours',desc:'Per room or pod',price:55,dur:120}],peakAdd:10,unit:'per station',staff:[{name:'Floor crew',role:'Floor crew',base:1700,svc:0,prod:5}],products:[{id:'p1',name:'Energy drink',price:7,cost:3,qty:40,re:12}]},
+ salon:{label:'Salon',ex:'Hair, nails and beauty by stylist',model:'staff',tag:'Hair salon',cat:'salon',what:'Service',open:600,close:1200,step:30,lanes:['Stylist 1','Stylist 2'],items:[{id:'a',name:'Cut & style',desc:'60 min',price:65,dur:60},{id:'b',name:'Wash & blow',desc:'30 min',price:35,dur:30}],deposit:0.3,unit:'per person',staff:[{name:'Stylist 1',role:'Stylist',base:1800,svc:25,prod:10},{name:'Stylist 2',role:'Stylist',base:1800,svc:25,prod:10}],products:[{id:'p1',name:'Hair serum',price:55,cost:22,qty:10,re:4}]}
 };
 const TN={
- nova:{id:'nova',slug:'nova-laser',name:'Nova Laser Arena',area:'Petaling Jaya',tag:'Activity venue',cat:'act',ini:'NL',color:'#2F5BEA',plan:'Growth',owner:'ops@novalaser.my',model:'group',what:'Package',open:600,close:1320,step:30,cap:20,lanes:['Arena'],weekend:5,unit:'per player',
-   items:[{id:'s',name:'Single Match',desc:'1 round · about 30 min with briefing',price:35,dur:30},{id:'d',name:'Double Combat',desc:'2 rounds · about 60 min',price:60,dur:60},{id:'t',name:'Triple Warfare',desc:'3 rounds · about 90 min',price:80,dur:90}],
-   addons:[{id:'party',name:'Birthday party room',desc:'Private room for 2 hours, with cake table',price:80},{id:'drink',name:'Drinks bundle',desc:'One isotonic drink per player',price:4,per:1},{id:'photo',name:'Action photo pack',desc:'20 edited photos sent on WhatsApp',price:30}],pc:{up:15,down:15},
-   on:{whatsapp:1,qr:1,walkin:1,waitlist:1,split:1,noshow:1,loyalty:1,peak:1,pricing:0,addons:1,wabook:1,filler:1,winback:1,reviews:1,waiver:0,einvoice:0,packages:0,ai:0}},
- bloom:{id:'bloom',slug:'bloom-hair',name:'Bloom Hair Studio',area:'Bangsar',tag:'Appointments',cat:'beauty',ini:'BH',color:'#0F8A5F',plan:'Starter',owner:'hello@bloomhair.my',model:'staff',what:'Service',open:600,close:1200,step:30,lanes:['Aina','Mei Ling','Kavitha'],deposit:0.3,unit:'per person',
-   items:[{id:'w',name:'Wash & blow',desc:'30 min',price:35,dur:30},{id:'c',name:'Cut & style',desc:'60 min',price:65,dur:60},{id:'t',name:'Scalp treatment',desc:'60 min',price:120,dur:60},{id:'k',name:'Full colour',desc:'2 hours',price:220,dur:120}],
-   addons:[{id:'mask',name:'Hair mask',desc:'Adds 15 minutes',price:25},{id:'mass',name:'Scalp massage',desc:'Adds 10 minutes',price:20}],pc:{up:15,down:15},
-   on:{addons:1}},
- kick:{id:'kick',slug:'kickoff-futsal',name:'Kickoff Futsal Centre',area:'Cheras',tag:'Court hire',cat:'sport',ini:'KF',color:'#B45309',plan:'Pro',owner:'admin@kickoff.my',model:'resource',what:'Court',open:480,close:1440,step:60,lanes:['Court A','Court B','Court C'],peakAdd:30,unit:'per court',
+ kick:{id:'kick',slug:'kickoff-futsal',name:'Kickoff Futsal Centre',area:'Cheras',tag:'Futsal courts',cat:'sport',ini:'KF',color:'#B45309',plan:'Pro',owner:'admin@kickoff.my',model:'resource',what:'Court',open:480,close:1440,step:60,lanes:['Court A','Court B','Court C'],peakAdd:30,unit:'per court',
    items:[{id:'1',name:'1 hour',desc:'RM 60, or RM 90 after 6pm',price:60,dur:60},{id:'2',name:'2 hours',desc:'RM 120, or RM 180 after 6pm',price:120,dur:120}],
    addons:[{id:'ball',name:'Match ball',desc:'Pro futsal ball rental',price:10},{id:'bibs',name:'Bibs set',desc:'10 bibs in two colours',price:10},{id:'drink',name:'Isotonic 10-pack',desc:'Cold, waiting at the court',price:25}],pc:{up:15,down:15},
-   on:{whatsapp:1,qr:1,walkin:1,waitlist:1,split:1,noshow:1,loyalty:1,peak:1,pricing:1,addons:1,wabook:1,filler:1,winback:1,reviews:1,waiver:1,einvoice:1,packages:1,ai:0}}
+   staff:[{name:'Hakim',role:'Counter',base:1900,svc:0,prod:5},{name:'Wei Lun',role:'Counter',base:1900,svc:0,prod:5},{name:'Coach Raj',role:'Futsal coach',base:1500,svc:20,prod:0}],
+   extra:[{id:'c1',name:'Coaching session (1 hour)',price:80}],
+   products:[{id:'p1',name:'Isotonic drink 500ml',price:4,cost:2,qty:96,re:24},{id:'p2',name:'Futsal grip socks',price:18,cost:8,qty:14,re:10},{id:'p3',name:'Futsal ball, size 4',price:85,cost:48,qty:2,re:3},{id:'p4',name:'Towel rental',price:3,cost:0.5,qty:40,re:10}],
+   on:Object.assign({},ALLON,{pricing:1,waiver:1,einvoice:1,packages:1})},
+ kapten:{id:'kapten',slug:'kapten-barber',name:'Kapten Barber Co.',area:'Subang Jaya',tag:'Barbershop',cat:'barber',ini:'KB',color:'#16297A',plan:'Growth',owner:'boss@kaptenbarber.my',model:'staff',what:'Service',open:600,close:1260,step:30,lanes:['Ali','Jun','Sanjay'],unit:'per person',
+   items:[{id:'f',name:'Skin fade',desc:'30 min, wash included',price:35,dur:30},{id:'b',name:'Haircut + beard trim',desc:'60 min',price:55,dur:60},{id:'k',name:'Kids cut',desc:'30 min, under 12',price:20,dur:30},{id:'s',name:'Hot towel shave',desc:'30 min',price:30,dur:30}],
+   addons:[{id:'wash',name:'Scalp wash',desc:'Cooling shampoo and massage',price:10},{id:'wax',name:'Styling with clay',desc:'Finished with our pomade',price:8}],pc:{up:15,down:15},
+   staff:[{name:'Ali',role:'Senior barber',base:1800,svc:35,prod:10},{name:'Jun',role:'Barber',base:1600,svc:30,prod:10},{name:'Sanjay',role:'Barber',base:1600,svc:30,prod:10}],
+   products:[{id:'p1',name:'Matte clay pomade',price:45,cost:20,qty:18,re:6},{id:'p2',name:'Beard oil 30ml',price:38,cost:15,qty:4,re:5},{id:'p3',name:'Anti-dandruff shampoo',price:32,cost:14,qty:11,re:5},{id:'p4',name:'Styling comb',price:12,cost:3,qty:25,re:8}],
+   on:Object.assign({},ALLON,{pricing:1})},
+ respawn:{id:'respawn',slug:'respawn-lounge',name:'Respawn Gaming Lounge',area:'Kepong',tag:'PS5, PC and VR',cat:'gaming',ini:'RG',color:'#7C3AED',plan:'Starter',owner:'hi@respawn.my',model:'resource',what:'Station',open:600,close:1440,step:60,lanes:['PS5 Room 1','PS5 Room 2','PC Pod A','VR Bay'],peakAdd:10,unit:'per station',
+   items:[{id:'1',name:'1 hour',desc:'One room, pod or VR bay',price:30,dur:60},{id:'2',name:'2 hours',desc:'One room, pod or VR bay',price:55,dur:120},{id:'3',name:'3 hours',desc:'Best for squads',price:80,dur:180}],
+   addons:[{id:'snack',name:'Snack combo',desc:'Chips and a cold drink',price:10},{id:'ctl',name:'Extra controller',desc:'For 3 or 4 players',price:5}],pc:{up:15,down:15},
+   staff:[{name:'Danish',role:'Floor crew',base:1700,svc:0,prod:5},{name:'Mei',role:'Floor crew',base:1700,svc:0,prod:5}],
+   products:[{id:'p1',name:'Energy drink',price:7,cost:3,qty:60,re:20},{id:'p2',name:'Cup noodles',price:6,cost:2.2,qty:35,re:15},{id:'p3',name:'Gaming headset',price:129,cost:70,qty:3,re:2},{id:'p4',name:'Snack combo',price:10,cost:4,qty:42,re:15}],
+   on:{addons:1}},
+ nova:{id:'nova',slug:'nova-laser',name:'Nova Laser Arena',area:'Petaling Jaya',tag:'Laser tag',cat:'gaming',ini:'NL',color:'#2F5BEA',plan:'Growth',owner:'ops@novalaser.my',model:'group',what:'Package',open:600,close:1320,step:30,cap:20,lanes:['Arena'],weekend:5,unit:'per player',
+   items:[{id:'s',name:'Single Match',desc:'1 round · about 30 min with briefing',price:35,dur:30},{id:'d',name:'Double Combat',desc:'2 rounds · about 60 min',price:60,dur:60},{id:'t',name:'Triple Warfare',desc:'3 rounds · about 90 min',price:80,dur:90}],
+   addons:[{id:'party',name:'Birthday party room',desc:'Private room for 2 hours, with cake table',price:80},{id:'drink',name:'Drinks bundle',desc:'One isotonic drink per player',price:4,per:1},{id:'photo',name:'Action photo pack',desc:'20 edited photos sent on WhatsApp',price:30}],pc:{up:15,down:15},
+   staff:[{name:'Faiz',role:'Game marshal',base:2000,svc:0,prod:5},{name:'Emily',role:'Party host',base:1800,svc:5,prod:5}],
+   extra:[{id:'pp',name:'Party package (10 players)',price:450}],
+   products:[{id:'p1',name:'Isotonic drink',price:4,cost:2,qty:70,re:20},{id:'p2',name:'Glow wristband',price:5,cost:1.5,qty:120,re:30},{id:'p3',name:'Arena T-shirt',price:39,cost:16,qty:2,re:5},{id:'p4',name:'Snack pack',price:8,cost:3,qty:28,re:10}],
+   on:Object.assign({},ALLON)},
+ bloom:{id:'bloom',slug:'bloom-hair',name:'Bloom Hair Studio',area:'Bangsar',tag:'Hair salon',cat:'salon',ini:'BH',color:'#0F8A5F',plan:'Growth',owner:'hello@bloomhair.my',model:'staff',what:'Service',open:600,close:1200,step:30,lanes:['Aina','Mei Ling','Kavitha'],deposit:0.3,unit:'per person',
+   items:[{id:'w',name:'Wash & blow',desc:'30 min',price:35,dur:30},{id:'c',name:'Cut & style',desc:'60 min',price:65,dur:60},{id:'t',name:'Scalp treatment',desc:'60 min',price:120,dur:60},{id:'k',name:'Full colour',desc:'2 hours',price:220,dur:120}],
+   addons:[{id:'mask',name:'Hair mask',desc:'Adds 15 minutes',price:25},{id:'mass',name:'Scalp massage',desc:'Adds 10 minutes',price:20}],pc:{up:15,down:15},
+   staff:[{name:'Aina',role:'Senior stylist',base:2000,svc:30,prod:10},{name:'Mei Ling',role:'Stylist',base:1800,svc:25,prod:10},{name:'Kavitha',role:'Colourist',base:1800,svc:30,prod:10}],
+   products:[{id:'p1',name:'Repair hair mask',price:68,cost:28,qty:9,re:4},{id:'p2',name:'Argan oil serum',price:55,cost:21,qty:3,re:4},{id:'p3',name:'Colour-safe shampoo',price:48,cost:19,qty:14,re:5},{id:'p4',name:'Heat protect spray',price:42,cost:16,qty:7,re:4}],
+   on:Object.assign({},ALLON)}
 };
 const ON=(tn,f)=>has(tn,f)&&!!tn.on[f];
 
@@ -582,7 +606,7 @@ function renderApp(){
  const tabs=`<div class="chips" style="margin-bottom:16px"><button class="chip" data-ascreen="home" aria-pressed="${A.screen!=='mine'}">${t('find')}</button><button class="chip" data-ascreen="mine" aria-pressed="${A.screen==='mine'}">${t('my')} · ${ME.name}</button></div>`;
  if(A.screen==='mine')return tabs+renderMine();
  if(A.screen==='biz')return renderFlow();
- const cats=[['all',t('all')],['act',t('act')],['beauty',t('beauty')],['sport',t('sport')]];
+ const cats=[['all',t('all')],['sport',t('sport')],['barber',t('barber')],['gaming',t('gaming')],['salon',t('salon')]];
  const q=A.q.toLowerCase();
  const list=Object.values(TN).filter(tn=>(A.cat==='all'||tn.cat===A.cat)&&(!q||(tn.name+' '+tn.area+' '+tn.tag).toLowerCase().includes(q)));
  return tabs+`<div class="search"><input id="q" placeholder="${t('search')}" value="${esc(A.q)}" aria-label="${t('search')}"><div class="chips">${cats.map(c=>`<button class="chip" data-cat="${c[0]}" aria-pressed="${A.cat===c[0]}">${c[1]}</button>`).join('')}</div></div>
@@ -806,7 +830,7 @@ function ownSecurity(tn){
 /* ---------------- Zylax HQ: subscribers, MRR, churn ---------------- */
 const HQ=(function(){
  let sd=990077;const r=()=>(sd=sd*16807%2147483647)/2147483647,pick=a=>a[Math.floor(r()*a.length)];
- const TYPES=[['Futsal','Court hire'],['Badminton','Court hire'],['Pickleball','Court hire'],['Hair Studio','Salon'],['Barber','Salon'],['Nail Bar','Beauty'],['Spa','Beauty'],['Laser Tag','Activity'],['Escape Room','Activity'],['Karaoke','Activity'],['Pilates','Fitness'],['Yoga','Fitness'],['Dental','Clinic'],['Physio','Clinic'],['Tuition','Education']];
+ const TYPES=[['Futsal','Sports'],['Badminton Hall','Sports'],['Pickleball','Sports'],['Futsal Arena','Sports'],['Barbershop','Barbershop'],['Barber Co.','Barbershop'],['Gentlemen\'s Barber','Barbershop'],['Gaming Lounge','Gaming'],['Laser Tag','Gaming'],['VR Arcade','Gaming'],['Esports Hub','Gaming'],['Hair Salon','Salon'],['Hair Studio','Salon'],['Nail Salon','Salon']];
  const PRE=['Urban','Prime','Golden','Kita','Mega','Bintang','Ace','Royal','Cozy','Zen','Smash','Kick','Glow','Luxe','Metro','Sunny','Jaya','Harmoni','Elite','Pro','Nova','Fusion','Rimba','Lumi'];
  const AREAS=['Petaling Jaya','Subang Jaya','Cheras','Bangsar','Shah Alam','Puchong','Kepong','Setapak','Cyberjaya','Klang','Ampang','Seri Kembangan','Johor Bahru','Penang','Ipoh','Kota Kinabalu','Kuching','Melaka','Seremban','Kajang'];
  const REASONS=['Too expensive for now','Business closed','Moved to another system','Not using it enough','Missing a feature','Seasonal business'];
@@ -870,7 +894,12 @@ const PITCH={
  'business:boss':['Our unique feature: the owner runs the business from WhatsApp.','Tap Fill a quiet slot, then Send offer. Done without opening any dashboard.','Perfect for owners who say "I have no time to learn a system".'],
  'business:security':['Press "Try to open another business": it is refused and logged.','Zylax staff need the owner\'s permission to look, and it expires in 24 hours.'],
  'business:billing':['Show the green box: this month\'s recovered revenue next to what they pay.'],
- business:['Sign in as Nova Laser Arena: it is on Growth with everything switched on.','Each login opens one business only.'],
+ business:['Pick the demo account that matches the prospect: Kickoff (sports), Kapten (barber), Respawn or Nova (gaming), Bloom (salon).','Each login opens one business only.'],
+ 'business:pos':['Add a haircut and a pomade, pick the barber, charge by DuitNow.','Point out: stock and commission updated by themselves.'],
+ 'business:staff':['"Month-end commission without a spreadsheet."','Change a commission % and watch pay update.'],
+ 'business:stock':['The low-stock warning is also sent to the owner on WhatsApp.'],
+ 'business:reports':['Bookings and counter sales in one report.','Tap Accounting: a file their accountant imports into SQL Account or AutoCount.'],
+ 'business:integrations':['Connect Google Calendar: barbers and stylists keep using the calendar on their phone.'],
  plans:['Start with the headline, then the comparison table.','Close with Revenue recovered and free setup: there is no reason to wait.'],
  hq:['Internal view for Zylax only. Do not show this to customers.']
 };
@@ -882,6 +911,93 @@ function renderPitch(){let el=document.getElementById('pitch');const btn=documen
  const key=S.view==='business'&&S.O.tid?(PITCH['business:'+S.O.tab]?'business:'+S.O.tab:'business'):S.view;const pts=PITCH[key]||PITCH.app;
  el.innerHTML=`<h3>Say this here</h3><ul>${pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><div class="obj"><h3>If they say…</h3><ul>${OBJ.map(([q,a])=>`<li><b>${esc(q)}</b><br>${esc(a)}</li>`).join('')}</ul></div><small>Only you see this. Press P or the button to hide it before sharing your screen.</small>`}
 
+/* ---------------- counter (POS), staff & payroll, stock, reports, integrations ---------------- */
+const SALES=[];let saleNo=5000;
+const posSvcs=tn=>tn.items.map(i=>({id:i.id,name:i.name,price:i.price})).concat(tn.extra||[]);
+(function(){for(const tn of Object.values(TN)){const P=tn.products||[],SV=posSvcs(tn);if(!tn.staff)continue;
+ for(let d=1;d<=today.getDate();d++){const ds=MON+'-'+pad(d);const n=1+Math.floor(rnd()*4);
+  for(let k=0;k<n;k++){const lines=[];const nl=1+Math.floor(rnd()*2);
+   for(let j=0;j<nl;j++){if(rnd()<.65&&P.length){const p=P[Math.floor(rnd()*P.length)];lines.push({kind:'prod',id:p.id,name:p.name,price:p.price,qty:1+Math.floor(rnd()*2)})}else{const v=SV[Math.floor(rnd()*SV.length)];lines.push({kind:'svc',id:v.id,name:v.name,price:v.price,qty:1})}}
+   SALES.push({id:'S-'+(saleNo++),t:tn.id,date:ds,time:tn.open+Math.floor(rnd()*(tn.close-tn.open-60)),lines,staff:Math.floor(rnd()*tn.staff.length),method:['Cash','DuitNow QR','Card','TNG eWallet'][Math.floor(rnd()*4)],total:lines.reduce((a,l)=>a+l.price*l.qty,0)})}}}})();
+const RANGES={today:['Today',()=>[TODAY,TODAY]],week:['Last 7 days',()=>{const d=new Date(today);d.setDate(d.getDate()-6);return[iso(d),TODAY]}],month:[MON_NAME+' so far',()=>[MON+'-01',TODAY]]};
+const inR=(ds,[a,b])=>ds>=a&&ds<=b;
+const PAID=['Checked in','Paid','Deposit','Walk-in','Split'];
+function payroll(tn,rg){return (tn.staff||[]).map((s,i)=>{let sv=0,pr=0;
+ if(tn.model==='staff')sv+=BK.filter(x=>x.t===tn.id&&x.lane===i&&inR(x.date,rg)&&x.date<=TODAY&&PAID.includes(x.status)).reduce((a,x)=>a+x.amount,0);
+ SALES.filter(x=>x.t===tn.id&&x.staff===i&&inR(x.date,rg)).forEach(x=>x.lines.forEach(l=>{if(l.kind==='prod')pr+=l.price*l.qty;else sv+=l.price*l.qty}));
+ const com=Math.round(sv*s.svc/100+pr*s.prod/100);return Object.assign({},s,{sv,pr,com,gross:s.base+com})})}
+function soldQty(tn,pid,rg){return SALES.filter(x=>x.t===tn.id&&inR(x.date,rg)).reduce((a,x)=>a+x.lines.filter(l=>l.kind==='prod'&&l.id===pid).reduce((b,l)=>b+l.qty,0),0)}
+const stockSt=p=>p.qty<=0?['Out','NS']:p.qty<=p.re?['Low','Dep']:['OK','Act'];
+function lockCard(title,txt,plan){return `<div class="ohead"><div><h1>${title}</h1><p>${txt}</p></div></div><div class="card" style="padding:20px"><p style="margin:0 0 12px">Comes with the ${plan} plan.</p><button class="btn" data-otab="billing">See plans</button></div>`}
+
+function ownPOS(tn){
+ if(!S.POS||S.POS.tid!==tn.id)S.POS={tid:tn.id,cart:[],staff:0,method:'Cash',last:null};const P=S.POS;
+ const tot=P.cart.reduce((a,l)=>a+l.price*l.qty,0);const prods=tn.products||[];
+ const inCart=id=>P.cart.filter(l=>l.kind==='prod'&&l.id===id).reduce((a,l)=>a+l.qty,0);
+ return `<div class="ohead"><div><h1>Point of sale</h1><p>Sell services and products at the counter. Stock and staff commission update by themselves.</p></div></div>
+ <div class="grid2 posgrid"><div class="card" style="padding:18px"><div class="lbl" style="margin-top:0">Services</div><div class="items">${posSvcs(tn).map(v=>`<button class="item" data-posadd="svc:${v.id}"><b style="font-size:15px">${esc(v.name)}</b><em>${rm(v.price)}</em></button>`).join('')}</div>
+ <div class="lbl">Products</div><div class="items">${prods.map(p=>{const left=p.qty-inCart(p.id);const [st]=stockSt({qty:left,re:p.re});return `<button class="item" data-posadd="prod:${p.id}" ${left<=0?'disabled style="opacity:.5"':''}><b style="font-size:15px">${esc(p.name)}</b><small>${left<=0?'Out of stock':left+' in stock'}${st==='Low'?' · low':''}</small><em>${rm(p.price)}</em></button>`}).join('')}</div></div>
+ <aside class="card sum"><h3>Sale</h3>${P.cart.length?`<div style="display:grid;gap:8px">${P.cart.map((l,i)=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;font-size:14px"><span style="flex:1">${esc(l.name)}</span><div class="stepper" style="transform:scale(.8);transform-origin:right"><button data-posq="${i}|-1" aria-label="Less">−</button><output>${l.qty}</output><button data-posq="${i}|1" aria-label="More">+</button></div><b style="min-width:70px;text-align:right">${rm(l.price*l.qty)}</b></div>`).join('')}</div>`:'<p style="margin:0">Tap a service or product to start a sale.</p>'}
+ <div class="lbl">Served by</div><select id="posstaff">${(tn.staff||[]).map((s,i)=>`<option value="${i}" ${P.staff===i?'selected':''}>${esc(s.name)} · ${esc(s.role)}</option>`).join('')}</select>
+ <div class="lbl">Payment</div><div class="chips">${['Cash','DuitNow QR','Card','TNG eWallet'].map(m=>`<button class="chip" data-posm="${m}" aria-pressed="${P.method===m}">${m}</button>`).join('')}</div>
+ <div class="tot"><span>Total</span><b>${rm(tot)}</b></div><button class="btn" data-charge style="width:100%;margin-top:12px" ${P.cart.length?'':'disabled'}>Charge ${rm(tot)}</button>
+ ${P.last?`<p><b>Paid · ${P.last.id}</b><br>Receipt sent by WhatsApp. Stock and ${esc(tn.staff[P.last.staff].name)}'s commission are updated.${has(tn,'einvoice')?' e-Invoice ready for MyInvois.':''}</p>`:'<p>Receipts go out on WhatsApp. Every sale counts toward the staff member\'s commission.</p>'}</aside></div>`;
+}
+function ownStaff(tn){
+ if(!has(tn,'payroll'))return lockCard('Staff & payroll','Commission and pay worked out from every booking and sale.','Growth');
+ const rk=S.SR||'month',rg=RANGES[rk][1](),L=payroll(tn,rg);const T=k=>L.reduce((a,x)=>a+x[k],0);
+ return `<div class="ohead"><div><h1>Staff & payroll</h1><p>Commission comes from each staff member's bookings and counter sales. No spreadsheets at month end.</p></div><div class="row"><div class="chips">${Object.entries(RANGES).map(([k,[l]])=>`<button class="chip" data-sr="${k}" aria-pressed="${rk===k}">${l}</button>`).join('')}</div><button class="btn ghost" data-export="payroll">Export payroll</button></div></div>
+ <div class="kpis">${[['Staff',L.length],['Service sales',rm(T('sv'))],['Commission',rm(T('com'))],['Total pay',rm(T('gross'))]].map(k=>`<div class="card kpi"><small>${k[0]}</small><b>${esc(k[1])}</b></div>`).join('')}</div>
+ <div class="card tbl"><div class="scroll"><table class="stack"><thead><tr><th>Staff</th><th style="text-align:right">Base pay</th><th style="text-align:right">Service sales</th><th style="text-align:right">Product sales</th><th>Commission rate</th><th style="text-align:right">Commission</th><th style="text-align:right">Pay</th></tr></thead><tbody>${L.map((x,i)=>`<tr><td><b>${esc(x.name)}</b><br><small style="color:var(--muted)">${esc(x.role)}</small></td><td class="n">${rm(x.base)}</td><td class="n">${rm(x.sv)}</td><td class="n">${rm(x.pr)}</td><td style="white-space:nowrap"><input type="number" min="0" max="60" value="${x.svc}" data-svcpct="${i}" aria-label="Service commission for ${esc(x.name)}" style="width:64px;padding:6px 8px"> % services · ${x.prod}% products</td><td class="n">${rm(x.com)}</td><td class="n"><b>${rm(x.gross)}</b></td></tr>`).join('')}
+ <tr><td><b>Total</b></td><td class="n">${rm(T('base'))}</td><td class="n">${rm(T('sv'))}</td><td class="n">${rm(T('pr'))}</td><td></td><td class="n">${rm(T('com'))}</td><td class="n"><b>${rm(T('gross'))}</b></td></tr></tbody></table></div></div>
+ <p class="foot">Pay shown before statutory deductions. The live version adds EPF, SOCSO, EIS and PCB to each payslip.</p>`;
+}
+function ownStock(tn){
+ if(!has(tn,'stock'))return lockCard('Stock','Products, stock counts and low-stock alerts.','Growth');
+ const P=tn.products||[],rg=RANGES.month[1]();const low=P.filter(p=>p.qty<=p.re);const val=P.reduce((a,p)=>a+p.qty*p.cost,0);
+ return `<div class="ohead"><div><h1>Stock</h1><p>Every counter sale takes stock off. You get a WhatsApp alert when something runs low.</p></div><button class="btn ghost" data-export="stock">Export stock</button></div>
+ ${low.length?`<div class="card privacy" style="border-left-color:var(--warn);margin-bottom:16px"><b>${low.length} product${low.length>1?'s':''} to reorder:</b> ${low.map(p=>esc(p.name)+' ('+p.qty+' left)').join(', ')}.</div>`:''}
+ <div class="kpis">${[['Products',P.length],['Stock value at cost',rm(Math.round(val))],['Sold in '+MON_NAME,P.reduce((a,p)=>a+soldQty(tn,p.id,rg),0)+' units'],['Running low',low.length]].map(k=>`<div class="card kpi"><small>${k[0]}</small><b>${esc(k[1])}</b></div>`).join('')}</div>
+ <div class="card tbl"><div class="scroll"><table class="stack"><thead><tr><th>Product</th><th style="text-align:right">In stock</th><th style="text-align:right">Reorder at</th><th style="text-align:right">Cost</th><th style="text-align:right">Price</th><th style="text-align:right">Margin</th><th style="text-align:right">Sold this month</th><th>Status</th><th></th></tr></thead><tbody>${P.map(p=>{const [st,cl]=stockSt(p);return `<tr><td><b>${esc(p.name)}</b></td><td class="n">${p.qty}</td><td class="n">${p.re}</td><td class="n">${rm(p.cost)}</td><td class="n">${rm(p.price)}</td><td class="n">${Math.round((p.price-p.cost)/p.price*100)}%</td><td class="n">${soldQty(tn,p.id,rg)}</td><td><span class="st ${cl}">${st}</span></td><td><button class="mini" data-restock="${p.id}">Add 12</button></td></tr>`}).join('')}</tbody></table></div></div>`;
+}
+function csvOf(rows){return rows.map(r=>r.map(v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\n')}
+function buildExport(tn,kind){const rg=RANGES[S.RR||'month'][1]();
+ if(kind==='bookings')return csvOf([['Booking','Date','Time','Customer','Phone',tn.what,tn.model==='group'?'Players':tn.model==='staff'?'Staff':'Court/station','Amount (RM)','Status','Channel'],...BK.filter(x=>x.t===tn.id&&inR(x.date,rg)).map(x=>[x.id,x.date,hm(x.start),x.name,x.phone,x.item,tn.model==='group'?x.pax:tn.lanes[x.lane],x.amount,x.status,x.ch||''])]);
+ if(kind==='sales')return csvOf([['Sale','Date','Time','Items','Staff','Payment','Total (RM)'],...SALES.filter(x=>x.t===tn.id&&inR(x.date,rg)).map(x=>[x.id,x.date,hm(x.time),x.lines.map(l=>l.qty+' x '+l.name).join('; '),tn.staff[x.staff].name,x.method,x.total])]);
+ if(kind==='payroll')return csvOf([['Staff','Role','Base pay','Service sales','Product sales','Service %','Product %','Commission','Gross pay'],...payroll(tn,rg).map(x=>[x.name,x.role,x.base,x.sv,x.pr,x.svc,x.prod,x.com,x.gross])]);
+ if(kind==='stock')return csvOf([['Product','In stock','Reorder at','Cost (RM)','Price (RM)'],...(tn.products||[]).map(p=>[p.name,p.qty,p.re,p.cost,p.price])]);
+ if(kind==='customers'){const m={};BK.filter(x=>x.t===tn.id&&x.phone!=='-'&&live(x)).forEach(x=>{const c=m[x.phone]||(m[x.phone]={n:x.name,p:x.phone,b:0,s:0,l:''});c.b++;c.s+=x.amount;if(x.date>c.l)c.l=x.date});return csvOf([['Name','Phone','Bookings','Spend (RM)','Last visit'],...Object.values(m).map(c=>[c.n,c.p,c.b,c.s,c.l])])}
+ if(kind==='accounting'){const rows=[['Date','Account','Description','Debit (RM)','Credit (RM)']];const days={};BK.filter(x=>x.t===tn.id&&inR(x.date,rg)&&x.date<=TODAY&&PAID.includes(x.status)).forEach(x=>days[x.date]=(days[x.date]||0)+x.amount);SALES.filter(x=>x.t===tn.id&&inR(x.date,rg)).forEach(x=>days[x.date]=(days[x.date]||0)+x.total);Object.keys(days).sort().forEach(d=>{rows.push([d,'Bank / e-wallet','Daily takings',days[d],'']);rows.push([d,'Sales','Daily takings','',days[d]])});return csvOf(rows)}
+ return ''}
+function ownReports(tn){
+ const rk=S.RR||'month',rg=RANGES[rk][1]();const B=BK.filter(x=>x.t===tn.id&&inR(x.date,rg)&&x.date<=TODAY&&PAID.includes(x.status)),SL=SALES.filter(x=>x.t===tn.id&&inR(x.date,rg));
+ const bRev=B.reduce((a,x)=>a+x.amount,0),sRev=SL.reduce((a,x)=>a+x.total,0),n=B.length+SL.length;
+ const grp=(arr,key,val)=>{const m={};arr.forEach(x=>{const k=key(x);m[k]=(m[k]||0)+val(x)});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+ const items=grp([...B.map(x=>({k:x.item.replace(/ \+ \d+ add-ons?$/,''),v:x.amount})),...SL.flatMap(x=>x.lines.map(l=>({k:l.name,v:l.price*l.qty})))],x=>x.k,x=>x.v).slice(0,8);
+ const meth=grp([...B.map(x=>({k:x.method,v:x.amount})),...SL.map(x=>({k:x.method,v:x.total}))],x=>x.k,x=>x.v);
+ const ch=grp(B,x=>x.ch||'Booking page',x=>x.amount);
+ const bars=(L,narrow)=>{const mx=Math.max(1,...L.map(x=>x[1]));return `<div class="bars">${L.map(([k,v])=>narrow?`<div class="bar" style="grid-template-columns:minmax(0,1fr) 90px;gap:6px 12px"><span><strong>${esc(k)}</strong></span><b>${rm(v)}</b><div class="tr" style="grid-column:1/-1"><i style="width:${v/mx*100}%"></i></div></div>`:`<div class="bar" style="grid-template-columns:minmax(0,170px) minmax(0,1fr) 90px"><span><strong>${esc(k)}</strong></span><div class="tr"><i style="width:${v/mx*100}%"></i></div><b>${rm(v)}</b></div>`).join('')}</div>`};
+ const E=S.EXP&&S.EXP.tid===tn.id?S.EXP:null;
+ return `<div class="ohead"><div><h1>Reports & exports</h1><p>Bookings and counter sales together, ready for your accountant.</p></div><div class="chips">${Object.entries(RANGES).map(([k,[l]])=>`<button class="chip" data-rr="${k}" aria-pressed="${rk===k}">${l}</button>`).join('')}</div></div>
+ <div class="kpis">${[['Total sales',rm(bRev+sRev)],['From bookings',rm(bRev)],['From the counter',rm(sRev)],['Average ticket',rm(n?Math.round((bRev+sRev)/n):0)]].map(k=>`<div class="card kpi"><small>${k[0]}</small><b>${esc(k[1])}</b></div>`).join('')}</div>
+ <div class="dgrid"><div class="card" style="padding:18px"><h2 style="font-size:18px;margin-bottom:12px">Top services and products</h2>${bars(items)}<h2 style="font-size:18px;margin:20px 0 12px">Booking channels</h2>${bars(ch)}</div>
+ <div class="side"><div class="card"><h2>Payment methods</h2>${bars(meth,1)}</div>
+ <div class="card"><h2>Export</h2><p>CSV files open in Excel or Google Sheets.</p><div class="chips">${[['bookings','Bookings'],['sales','Counter sales'],['payroll','Payroll'],['customers','Customers'],['stock','Stock'],['accounting','Accounting']].map(([k,l])=>`<button class="chip" data-export="${k}" aria-pressed="${E&&E.kind===k}">${l}</button>`).join('')}</div></div></div></div>
+ ${E?`<div class="card" style="padding:18px;margin-top:16px"><div class="row" style="justify-content:space-between"><h2 style="font-size:18px">${esc(E.kind[0].toUpperCase()+E.kind.slice(1))} · ${RANGES[rk][0]} · ${E.csv.split('\n').length-1} rows</h2><button class="btn" data-copycsv>Copy CSV</button></div><textarea id="csvout" readonly style="width:100%;height:200px;margin-top:10px;font:12.5px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--full);color:var(--ink)">${esc(E.csv)}</textarea><p class="foot">In the live version this downloads as a .csv or Excel file. This demo copies it instead.</p></div>`:''}`;
+}
+function ownIntegrations(tn){
+ const g=tn.gcal;const cals=tn.model==='staff'?tn.lanes:['Bookings calendar'];
+ const card=(t,stat,body,act)=>`<div class="card tool"><div class="th"><h3>${t}</h3>${stat}</div>${body}${act||''}</div>`;
+ return `<div class="ohead"><div><h1>Integrations</h1><p>Connect the tools you already use.</p></div></div><div class="tools">
+ ${card('Google Calendar',g?'<span class="st Act">Connected</span>':'<span class="st Can">Not connected</span>',`<p>Two-way sync. New bookings appear in Google Calendar within a minute, and anything you add there blocks that time on BookItLah.</p>${g?`<div class="check2">${cals.map(c=>`<div class="ok"><i></i>${esc(c)} → ${esc(tn.owner.split('@')[0])}${tn.model==='staff'?'-'+esc(c.toLowerCase().replace(/\s+/g,'')):''}@gmail.com</div>`).join('')}</div><p class="stat" style="margin-top:8px">Last synced just now · "Staff meeting, Tue 9am" is blocking that slot</p>`:''}`,`<button class="${g?'btn ghost':'btn'}" data-gcal style="justify-self:start">${g?'Disconnect':'Connect Google Calendar'}</button>`)}
+ ${card('Accounting software',has(tn,'acct')?'<span class="st Act">Ready</span>':'<span class="lock">Growth plan</span>','<p>Daily takings as a journal file to import into SQL Account, AutoCount or Xero. No retyping.</p>',has(tn,'acct')?'<button class="btn ghost" data-export="accounting" style="justify-self:start">Create accounting file</button>':'')}
+ ${card('LHDN MyInvois',has(tn,'einvoice')?'<span class="st Act">Ready</span>':'<span class="lock">Pro plan</span>','<p>Each paid booking and counter sale produces an e-invoice in the MyInvois format, with a monthly consolidated invoice for walk-ins.</p>')}
+ ${card('WhatsApp Business','<span class="st Act">Connected</span>','<p>Tickets, reminders, receipts and Boss on WhatsApp all run from your own business number.</p>')}
+ ${card('Online payments','<span class="st Act">Connected</span>','<p>FPX, DuitNow QR, cards, TNG eWallet and GrabPay through your payment gateway. Money goes to your bank, not ours.</p>')}
+ ${card('Your website','<span class="st Act">Ready</span>',`<p>Add the booking widget to any website with one line of code, or let Zylax build the site for you.</p>`)}</div>`;
+}
+const OGROUPS=[['Today',[['overview','Overview'],['boss','Boss on WhatsApp'],['bookings','Bookings'],['pos','Point of sale']]],['Grow',[['recovered','Revenue recovered'],['pricing','Smart pricing'],['filler','Slot filler'],['smart','Smart tools']]],['Run',[['staff','Staff & payroll'],['stock','Stock'],['customers','Customers'],['services','Services & prices'],['reports','Reports & exports']]],['Settings',[['link','Booking link'],['integrations','Integrations'],['security','Security & access'],['billing','Plan & billing']]]];
+
 /* ---------------- business portal ---------------- */
 function renderSignin(){
  return `<div class="card signin"><h1>Business sign in</h1><p>Each owner account opens one business. Nothing from other businesses is visible.</p>
@@ -890,14 +1006,13 @@ function renderSignin(){
  <div class="lbl">Demo owner accounts</div><div class="demoacc">${Object.values(TN).map(tn=>`<button data-as="${tn.id}"><span><b>${esc(tn.name)}</b><br><small>${esc(tn.owner)}</small></span><span class="badge">${tn.plan}</span></button>`).join('')}</div>
  <p class="foot">New business? <a href="#plans" style="color:var(--blue);font-weight:700">Choose a plan and start a free trial</a>.</p></div>`;
 }
-const OTABS=[['overview','Overview'],['boss','Boss on WhatsApp'],['recovered','Revenue recovered'],['pricing','Smart pricing'],['filler','Slot filler'],['bookings','Bookings'],['customers','Customers'],['services','Services & prices'],['smart','Smart tools'],['link','Booking link'],['security','Security & access'],['billing','Plan & billing']];
 function renderOwner(){
  const tn=TN[S.O.tid];if(!tn)return renderSignin();
  const wl=WAIT.filter(w=>w.t===tn.id&&w.status!=='Booked').length;
  let body='';const tab=S.O.tab;
- if(tab==='overview')body=ownOverview(tn);else if(tab==='recovered')body=ownRecovered(tn);else if(tab==='filler')body=ownFiller(tn);else if(tab==='pricing')body=ownPricing(tn);else if(tab==='boss')body=ownBoss(tn);else if(tab==='security')body=ownSecurity(tn);else if(tab==='bookings')body=ownBookings(tn);else if(tab==='customers')body=ownCustomers(tn);else if(tab==='services')body=ownServices(tn);else if(tab==='smart')body=ownSmart(tn);else if(tab==='link')body=ownLink(tn);else body=ownBilling(tn);
+ if(tab==='overview')body=ownOverview(tn);else if(tab==='recovered')body=ownRecovered(tn);else if(tab==='filler')body=ownFiller(tn);else if(tab==='pricing')body=ownPricing(tn);else if(tab==='boss')body=ownBoss(tn);else if(tab==='security')body=ownSecurity(tn);else if(tab==='pos')body=ownPOS(tn);else if(tab==='staff')body=ownStaff(tn);else if(tab==='stock')body=ownStock(tn);else if(tab==='reports')body=ownReports(tn);else if(tab==='integrations')body=ownIntegrations(tn);else if(tab==='bookings')body=ownBookings(tn);else if(tab==='customers')body=ownCustomers(tn);else if(tab==='services')body=ownServices(tn);else if(tab==='smart')body=ownSmart(tn);else if(tab==='link')body=ownLink(tn);else body=ownBilling(tn);
  return `<div class="shell"><nav class="card side2" aria-label="Business menu"><div class="who"><div class="logo" style="background:${tn.color}">${esc(tn.ini)}</div><div><b>${esc(tn.name)}</b><small>${tn.plan} plan</small></div></div>
- ${OTABS.map(([k,l])=>`<button class="tab" data-otab="${k}" aria-current="${tab===k?'page':'false'}">${l}${k==='smart'&&wl&&ON(tn,'waitlist')?`<i>${wl}</i>`:''}</button>`).join('')}
+ ${OGROUPS.map(([g,T])=>`<div class="navgrp">${g}</div>`+T.map(([k,l])=>`<button class="tab" data-otab="${k}" aria-current="${tab===k?'page':'false'}">${l}${k==='smart'&&wl&&ON(tn,'waitlist')?`<i>${wl}</i>`:''}${k==='stock'&&has(tn,'stock')&&(tn.products||[]).some(p=>p.qty<=p.re)?`<i style="background:var(--warn)">!</i>`:''}</button>`).join('')).join('')}
  <button class="tab" data-signout style="color:var(--muted)">Sign out</button><div class="iso">Signed in as ${esc(tn.owner)}. Data is limited to this business only.</div></nav><div>${body}</div></div>`;
 }
 function dayBk(tn,ds){return BK.filter(x=>x.t===tn.id&&x.date===ds).sort((a,c)=>a.start-c.start||a.lane-c.lane)}
@@ -1020,17 +1135,18 @@ function ownBilling(tn){
 
 /* ---------------- plans + sign-up ---------------- */
 const PLANS=[
- {n:'Starter',p:99,for:'One outlet moving off WhatsApp and paper',f:['Set up for you by Zylax: services, prices and customer list loaded','1 outlet, up to 3 staff or courts','300 bookings a month','Booking page, link-in-bio and QR poster','FPX, DuitNow QR, card and e-wallet','Deposits and cancellation rules','English, Malay and Chinese']},
- {n:'Growth',p:249,pop:true,for:'Busy venues that want every slot filled',f:['Everything in Starter','Boss on WhatsApp: run the business by chat','Smart pricing: peak and off-peak from your own demand','Customers book and pay inside WhatsApp','Slot filler for quiet hours','Smart waitlist that resells cancellations','Win-back nudges and Google review requests','Revenue recovered dashboard','Split payment, no-show protection, loyalty stamps','Unlimited bookings, 3 outlets, 15 staff']},
- {n:'Pro',p:499,for:'Chains and venues with their own brand',f:['Everything in Growth','Packages and memberships, paid up front','LHDN e-invoice with every paid booking','Digital waivers','Your own domain and branding','Unlimited outlets, staff roles and API','A named Zylax account manager on WhatsApp','Add-on: AI WhatsApp receptionist, RM 199']}
+ {n:'Starter',p:99,for:'One outlet moving off WhatsApp and paper',f:['Set up for you by Zylax: services, prices and customer list loaded','1 outlet, up to 3 staff, courts or stations','300 bookings a month','Point of sale for services and products','Google Calendar two-way sync','Reports with CSV export','FPX, DuitNow QR, card and e-wallet','English, Malay and Chinese']},
+ {n:'Growth',p:249,pop:true,for:'Busy shops and venues that want every slot filled',f:['Everything in Starter','Boss on WhatsApp: run the business by chat','Smart pricing from your own demand','Customers book and pay inside WhatsApp','Slot filler, smart waitlist and Revenue recovered','Staff commission and payroll','Stock with low-stock alerts','Accounting file for SQL Account, AutoCount or Xero','Unlimited bookings, 3 outlets, 15 staff']},
+ {n:'Pro',p:499,for:'Chains and venues with their own brand',f:['Everything in Growth','LHDN e-invoice with every paid booking and sale','Packages and memberships, paid up front','Digital waivers','Your own domain and branding','Unlimited outlets, staff roles and API','A named Zylax account manager on WhatsApp','Add-on: AI WhatsApp receptionist, RM 199']}
 ];
 function renderPlans(){
  if(S.wiz)return renderWiz();
  return `<div class="portal"><a class="card pcard dark" href="#business"><h2>For business owners</h2><p>Sign in to your own dashboard: bookings, customers, prices and smart tools for your business only.</p><span class="btn">Open business portal</span></a><a class="card pcard" href="#app"><h2>For customers</h2><p>Find a place, pick a time, pay by FPX or DuitNow and get the ticket on WhatsApp.</p><span class="btn">Open customer app</span></a></div>
- <div class="plans-head"><div><h1>The booking system that earns you more from every hour</h1><p>Smart pricing for busy and quiet hours. Booking and payment inside WhatsApp. Empty slots that fill themselves. Every month you see exactly how much revenue BookItLah brought back. Flat price, no commission.</p></div><div class="toggle" role="group" aria-label="Billing"><button data-yearly="0" aria-pressed="${!S.yearly}">Monthly</button><button data-yearly="1" aria-pressed="${S.yearly}">Yearly · 2 months free</button></div></div>
+ <div class="plans-head"><div><h1>Bookings, counter and staff for sports venues, barbershops, gaming centres and salons</h1><p>One system that earns you more from every hour. Smart pricing for busy and quiet hours. Booking and payment inside WhatsApp. Empty slots that fill themselves. Every month you see exactly how much revenue BookItLah brought back. Flat price, no commission.</p></div><div class="toggle" role="group" aria-label="Billing"><button data-yearly="0" aria-pressed="${!S.yearly}">Monthly</button><button data-yearly="1" aria-pressed="${S.yearly}">Yearly · 2 months free</button></div></div>
  <div class="plans">${PLANS.map(p=>`<div class="card plan ${p.pop?'pop':''}"><h2>${p.n}</h2><p class="for">${p.for}</p><div class="price">${rm(S.yearly?p.p*10:p.p)}<small> / ${S.yearly?'year':'month'}</small></div><ul>${p.f.map(f=>`<li>${esc(f)}</li>`).join('')}</ul><button class="btn ${p.pop?'':'ghost'}" data-trial="${p.n}">Start 14-day free trial</button></div>`).join('')}</div>
+ <h2 class="sec">Made for four kinds of business</h2><div class="why" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">${[['Sports venues','Futsal, badminton and pickleball courts by the hour, peak pricing, split payment for teams, drinks and gear at the counter.'],['Barbershops','Booking by barber, walk-in queue, commission per cut and per product, pomade and oil stock.'],['Gaming centres','PS5 rooms, PC pods, VR bays and laser tag by the hour or by group, snacks at the counter, birthday packages.'],['Salons','Appointments by stylist with deposits, commission and payroll, retail products with low-stock alerts.']].map(([a,b])=>`<div class="card"><b>${a}</b><span>${b}</span></div>`).join('')}</div>
  <h2 class="sec">What makes BookItLah different</h2><div class="why">${[['Boss on WhatsApp','A 9am brief on your phone. Reply "fill" to fill a quiet slot, "block" to close a time. No dashboard needed.'],['Smart pricing','Charges a little more when you are nearly full and offers deals when you are quiet, from your own booking data.'],['Fills its own empty slots','Slot filler, the smart waitlist and win-back nudges turn quiet hours and cancellations into paid bookings.'],['Proves it pays for itself','Revenue recovered shows, every month, the ringgit BookItLah brought back against what you pay.'],['Built for Malaysia','FPX, DuitNow QR, TNG and GrabPay, LHDN e-invoices, three languages, and a flat ringgit price with no commission.'],['Done for you by Zylax','We set it up, load your services and customers, and stay a WhatsApp message away. Not a help centre.']].map(([a,b])=>`<div class="card"><b>${a}</b><span>${b}</span></div>`).join('')}</div>
- <div class="card tbl cmp vs"><h2>BookItLah next to a typical booking app</h2><div class="scroll"><table><thead><tr><th></th><th>Typical booking app</th><th>BookItLah</th></tr></thead><tbody>${[['Running the business','Log in to a dashboard','Reply on WhatsApp, or use the dashboard'],['Where customers book','A link to a web page or an app download','Inside WhatsApp, or the booking page'],['Pricing','Fixed prices you change by hand','Smart pricing from your own demand'],['Extras','Sold at the counter, if remembered','Add-ons offered at checkout'],['Empty slots','You fill them yourself','Slot filler sends offers automatically'],['Cancellations','The slot stays empty','Resold to the waitlist in minutes'],['Proof of value','Booking reports','Ringgit recovered every month'],['Payments','Card-first, foreign gateways','FPX, DuitNow QR, TNG, GrabPay'],['E-invoicing','Manual','Issued with every paid booking (Pro)'],['Setup and support','Do it yourself with a help centre','Set up by Zylax, support on WhatsApp'],['Fees','Some charge commission on new customers','Flat monthly price']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div></div>
+ <div class="card tbl cmp vs"><h2>BookItLah next to a typical booking app</h2><div class="scroll"><table><thead><tr><th></th><th>Typical booking app</th><th>BookItLah</th></tr></thead><tbody>${[['Running the business','Log in to a dashboard','Reply on WhatsApp, or use the dashboard'],['Counter, staff and stock','A separate POS or a spreadsheet','POS, commission, payroll and stock built in'],['Your calendar','One-way export, if any','Two-way Google Calendar sync'],['Where customers book','A link to a web page or an app download','Inside WhatsApp, or the booking page'],['Pricing','Fixed prices you change by hand','Smart pricing from your own demand'],['Extras','Sold at the counter, if remembered','Add-ons offered at checkout'],['Empty slots','You fill them yourself','Slot filler sends offers automatically'],['Cancellations','The slot stays empty','Resold to the waitlist in minutes'],['Proof of value','Booking reports','Ringgit recovered every month'],['Payments','Card-first, foreign gateways','FPX, DuitNow QR, TNG, GrabPay'],['E-invoicing','Manual','Issued with every paid booking (Pro)'],['Setup and support','Do it yourself with a help centre','Set up by Zylax, support on WhatsApp'],['Fees','Some charge commission on new customers','Flat monthly price']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div></div>
  <h2 class="sec">A complete front office from Zylax</h2><div class="why">${[['BookItLah','Bookings, payments, waitlist and slot filler.'],['Zylax website','A fast website with BookItLah built in, plus free hosting, domain and SSL.'],['AI WhatsApp receptionist','Answers questions and takes bookings day and night, in three languages.'],['IntelliSales','AI lead generation that brings new customers to your booking page.']].map(([a,b])=>`<div class="card"><b>${a}</b><span>${b}</span></div>`).join('')}</div>
  <h2 class="sec">Your data stays yours</h2><div class="why">${[['Walled off per business','Every record is tied to one business, and the database refuses any request for another.'],['Two-step sign-in','A code to your WhatsApp each time you sign in on a new device.'],['Access log','See every sign-in. Zylax support can only look with your permission, for 24 hours.']].map(([a,b])=>`<div class="card"><b>${a}</b><span>${b}</span></div>`).join('')}</div>
  <p class="foot">Sample prices for the demo. Payment gateway and WhatsApp messaging fees are charged by those providers. · <a href="#hq" style="color:var(--muted)">Zylax staff</a></p>`;
@@ -1038,16 +1154,16 @@ function renderPlans(){
 function renderWiz(){
  const w=S.wiz;
  return `<div class="card wiz"><span class="badge">${w.plan} plan · 14-day free trial</span><h1 style="margin-top:10px">Set up your business</h1><p>This creates a separate business account. Only you will see its bookings and customers.</p>
- <div class="form"><label class="full">Business name<input id="wn" value="${esc(w.name)}" placeholder="e.g. Zen Spa KLCC"></label><label>Area<input id="wa" value="${esc(w.area)}" placeholder="e.g. KLCC"></label><label>Owner email<input id="we" value="${esc(w.email)}" placeholder="you@business.my"></label>
- <div class="full"><div class="lbl" style="margin-top:0">How do customers book?</div><div class="items">${[['group','Time slots with group size','Laser tag, escape rooms, karaoke'],['staff','Appointments with staff','Salons, spas, clinics, tuition'],['resource','Rooms or courts by the hour','Futsal, badminton, studios']].map(([k,a,b])=>`<button class="item" data-wm="${k}" aria-pressed="${w.model===k}"><b>${a}</b><small>${b}</small></button>`).join('')}</div></div></div>
+ <div class="form"><label class="full">Business name<input id="wn" value="${esc(w.name)}" placeholder="e.g. Smash Badminton Hall"></label><label>Area<input id="wa" value="${esc(w.area)}" placeholder="e.g. KLCC"></label><label>Owner email<input id="we" value="${esc(w.email)}" placeholder="you@business.my"></label>
+ <div class="full"><div class="lbl" style="margin-top:0">What kind of business?</div><div class="items">${Object.entries(IND).map(([k,v])=>`<button class="item" data-wm="${k}" aria-pressed="${w.model===k}"><b>${v.label}</b><small>${v.ex}</small></button>`).join('')}</div></div></div>
  <div class="err" id="werr"></div><div class="nav"><button class="btn ghost" data-wcancel>Cancel</button><button class="btn" data-wcreate>Create my business</button></div></div>`;
 }
 function createBiz(){
  const w=S.wiz;w.name=$('#wn').value.trim();w.area=$('#wa').value.trim();w.email=$('#we').value.trim();
  if(w.name.length<3||!w.area||!/^\S+@\S+\.\S+$/.test(w.email)){$('#werr').textContent='Add a business name, area and a valid email.';return}
- const id='t'+Date.now().toString(36);const T=JSON.parse(JSON.stringify(TEMPL[w.model]));
+ const id='t'+Date.now().toString(36);const T=JSON.parse(JSON.stringify(IND[w.model]));
  const ini=w.name.split(/\s+/).map(s=>s[0]).join('').slice(0,2).toUpperCase();
- TN[id]=Object.assign(T,{id,slug:w.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),name:w.name,area:w.area,ini,color:'#0A2463',plan:w.plan,owner:w.email,model:w.model,fresh:true,pc:{up:15,down:15},on:{whatsapp:1,qr:1,walkin:1,waitlist:1,split:1,noshow:1,loyalty:1,peak:1,pricing:0,wabook:1,filler:1,winback:1,reviews:1,waiver:0,einvoice:0,packages:0,ai:0}});
+ TN[id]=Object.assign(T,{id,slug:w.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),name:w.name,area:w.area,ini,color:'#0A2463',plan:w.plan,owner:w.email,fresh:true,pc:{up:15,down:15},on:Object.assign({},ALLON)});
  S.wiz=null;S.O={tid:id,tab:'overview',ddate:TODAY};location.hash='business';toast(w.name+' is live. It also appears in the customer app.');render();
 }
 
@@ -1098,6 +1214,18 @@ M.addEventListener('click',e=>{
  if(d.cancel){const x=BK.find(y=>y.id===d.cancel);x.status='Cancelled';const tn=TN[x.t];let msg='Booking cancelled. Refund follows the business policy.';
   if(ON(tn,'waitlist')){const w=WAIT.find(v=>v.t===x.t&&v.date===x.date&&v.status==='Waiting'&&Math.abs(v.start-x.start)<=60);if(w){w.status='Offered';REC.push({t:x.t,date:TODAY,type:'waitlist',name:w.name,amount:x.amount});msg='Cancelled. The slot was offered to '+w.name+' on the waitlist.'}}
   toast(msg);return render()}
+ // counter, staff, stock, reports, integrations
+ if(d.posadd){const tn=TN[S.O.tid];const [k,id]=d.posadd.split(':');const src=k==='prod'?tn.products.find(p=>p.id===id):posSvcs(tn).find(v=>v.id===id);const ex=S.POS.cart.find(l=>l.kind===k&&l.id===id);if(ex)ex.qty++;else S.POS.cart.push({kind:k,id,name:src.name,price:src.price,qty:1});S.POS.last=null;return render()}
+ if(d.posq){const [i,dl]=d.posq.split('|');const l=S.POS.cart[+i];const tn=TN[S.O.tid];if(+dl>0&&l.kind==='prod'){const p=tn.products.find(x=>x.id===l.id);const used=S.POS.cart.filter(c=>c.kind==='prod'&&c.id===l.id).reduce((a,c)=>a+c.qty,0);if(used>=p.qty){toast('Only '+p.qty+' in stock.');return}}l.qty+= +dl;if(l.qty<=0)S.POS.cart.splice(+i,1);return render()}
+ if(d.posm){S.POS.method=d.posm;return render()}
+ if('charge' in d){const tn=TN[S.O.tid],P=S.POS;const x={id:'S-'+(saleNo++),t:tn.id,date:TODAY,time:nowMin(),lines:P.cart.map(l=>Object.assign({},l)),staff:P.staff,method:P.method,total:P.cart.reduce((a,l)=>a+l.price*l.qty,0)};
+  x.lines.forEach(l=>{if(l.kind==='prod'){const p=tn.products.find(q=>q.id===l.id);p.qty-=l.qty;if(p.qty<=p.re)toast(p.name+' is running low: '+p.qty+' left. Owner alerted on WhatsApp.')}});SALES.push(x);P.cart=[];P.last=x;if(!document.querySelector('.toast.show'))toast('Paid '+rm(x.total)+' by '+x.method+'.');return render()}
+ if(d.restock){const tn=TN[S.O.tid];const p=tn.products.find(q=>q.id===d.restock);p.qty+=12;toast(p.name+': 12 added, '+p.qty+' in stock.');return render()}
+ if(d.sr){S.SR=d.sr;return render()}
+ if(d.rr){S.RR=d.rr;if(S.EXP)S.EXP.csv=buildExport(TN[S.O.tid],S.EXP.kind);return render()}
+ if(d.export){const tn=TN[S.O.tid];S.EXP={tid:tn.id,kind:d.export,csv:buildExport(tn,d.export)};if(S.O.tab!=='reports'){S.O.tab='reports'}return render()}
+ if('copycsv' in d){const v=$('#csvout').value;try{navigator.clipboard.writeText(v).then(()=>toast('CSV copied. Paste it into Excel or Google Sheets.'),()=>{$('#csvout').select();toast('Select all and copy the text.')})}catch(e){$('#csvout').select();toast('Select all and copy the text.')}return}
+ if('gcal' in d){const tn=TN[S.O.tid];tn.gcal=!tn.gcal;toast(tn.gcal?'Google Calendar connected (demo). Bookings now sync both ways.':'Google Calendar disconnected.');return render()}
  // Boss on WhatsApp, security, HQ
  if(d.boss!==undefined){S.B.focus=false;return bossInput(d.boss)}
  if('bossreset' in d){S.B=null;return render()}
@@ -1137,7 +1265,7 @@ M.addEventListener('click',e=>{
  if(d.copy){navigator.clipboard?.writeText(d.copy).then(()=>toast('Link copied'),()=>toast(d.copy));return}
  // plans
  if(d.yearly!==undefined){S.yearly=d.yearly==='1';return render()}
- if(d.trial){S.wiz={plan:d.trial,name:'',area:'',email:'',model:'staff'};return render()}
+ if(d.trial){S.wiz={plan:d.trial,name:'',area:'',email:'',model:'sport'};return render()}
  if(d.wm){const w=S.wiz;w.name=$('#wn').value;w.area=$('#wa').value;w.email=$('#we').value;w.model=d.wm;return render()}
  if('wcancel' in d){S.wiz=null;return render()}
  if('wcreate' in d)return createBiz();
@@ -1150,7 +1278,7 @@ M.addEventListener('input',e=>{
  if(e.target.dataset.price!==undefined){const tn=TN[S.O.tid];const v=+e.target.value;if(v>0){tn.items[+e.target.dataset.price].price=v;tn.edited=true}}
 });
 M.addEventListener('submit',e=>{if(e.target.id==='bossform'){e.preventDefault();const i=$('#bossin');const v=i.value.trim();if(v&&S.B&&!S.B.typing){S.B.focus=true;bossInput(v)}return}if(e.target.id==='waform'){e.preventDefault();const i=$('#wain');const v=i.value.trim();if(v&&S.W&&!S.W.typing){S.W.focus=true;waInput(v)}}});
-M.addEventListener('change',e=>{if(e.target.id==='pcup'||e.target.id==='pcdn'){const tn=TN[S.O.tid];tn.pc[e.target.id==='pcup'?'up':'down']=+e.target.value;return render()}if(e.target.id==='disc'){S.disc=+e.target.value;render()}if(e.target.id==='odate'){S.O.ddate=e.target.value;render()}if(e.target.id==='fwaiver'&&S.F){S.F.waiver=e.target.checked;render()}});
+M.addEventListener('change',e=>{if(e.target.id==='posstaff'){S.POS.staff=+e.target.value;return}if(e.target.dataset.svcpct!==undefined){const tn=TN[S.O.tid];tn.staff[+e.target.dataset.svcpct].svc=Math.max(0,Math.min(60,+e.target.value||0));return render()}if(e.target.id==='pcup'||e.target.id==='pcdn'){const tn=TN[S.O.tid];tn.pc[e.target.id==='pcup'?'up':'down']=+e.target.value;return render()}if(e.target.id==='disc'){S.disc=+e.target.value;render()}if(e.target.id==='odate'){S.O.ddate=e.target.value;render()}if(e.target.id==='fwaiver'&&S.F){S.F.waiver=e.target.checked;render()}});
 M.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='code')document.getElementById('checkin').click();if(e.key==='Enter'&&e.target.id==='pw')document.getElementById('signin').click()});
 
 // open mid-use: customer is choosing a laser tag session

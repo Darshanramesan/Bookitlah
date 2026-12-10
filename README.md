@@ -1,10 +1,11 @@
 # BookItLah
 
-Online booking for Malaysian businesses, by Zylax Technologies.
+Bookings, counter and staff for sports venues, barbershops, gaming centres and salons in Malaysia, by Zylax Technologies.
 
 Clickable demo: customer app, WhatsApp booking, business portal and plans. All data is sample data; no payments are taken.
 
 What sets it apart:
+- Point of sale, staff commission and payroll, stock with low-stock alerts, reports with CSV export, Google Calendar sync
 - Boss on WhatsApp: owners run the business by chat (morning brief, fill, block, revenue)
 - Revenue recovered shows what BookItLah earns each owner against what they pay
 - Per-business security page with access log; Zylax HQ subscriber dashboard at #hq
