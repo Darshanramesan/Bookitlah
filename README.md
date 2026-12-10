@@ -5,6 +5,9 @@ Online booking for Malaysian businesses, by Zylax Technologies.
 Clickable demo: customer app, WhatsApp booking, business portal and plans. All data is sample data; no payments are taken.
 
 What sets it apart:
+- Boss on WhatsApp: owners run the business by chat (morning brief, fill, block, revenue)
+- Pays-for-itself guarantee backed by the Revenue recovered figure
+- Per-business security page with access log; Zylax HQ subscriber dashboard at #hq
 - Smart pricing: peak and off-peak prices from each business's own demand, plus add-ons at checkout
 - Customers book and pay a DuitNow deposit inside WhatsApp
 - Slot filler sends offers for quiet hours; the smart waitlist resells cancellations
