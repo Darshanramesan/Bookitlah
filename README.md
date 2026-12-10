@@ -5,6 +5,7 @@ Bookings, counter and staff for sports venues, barbershops, gaming centres and s
 Clickable demo: customer app, WhatsApp booking, business portal and plans. All data is sample data; no payments are taken.
 
 What sets it apart:
+- Business page per listing (photos, prices, hours, map, reviews, Book now); simpler owner menu (6 tabs + More); app-like phone layout with bottom tab bar and add-to-home-screen
 - Google Maps: Directions on every listing, booking page and WhatsApp ticket; live Google map in map view when hosted outside claude.ai; owners set their address
 - Agoda-style search: type an area for every subscribed business there, with filters (type, area, time, price, deals), sorting, list or map view, and autocomplete
 - Customer front screen: search like "futsal tonight Cheras" (English, Malay, Chinese) for a ranked best match with free times; browse by sports, barbershops, gaming and salons
