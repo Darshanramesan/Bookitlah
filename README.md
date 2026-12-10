@@ -6,7 +6,7 @@ Clickable demo: customer app, WhatsApp booking, business portal and plans. All d
 
 What sets it apart:
 - Boss on WhatsApp: owners run the business by chat (morning brief, fill, block, revenue)
-- Pays-for-itself guarantee backed by the Revenue recovered figure
+- Revenue recovered shows what BookItLah earns each owner against what they pay
 - Per-business security page with access log; Zylax HQ subscriber dashboard at #hq
 - Smart pricing: peak and off-peak prices from each business's own demand, plus add-ons at checkout
 - Customers book and pay a DuitNow deposit inside WhatsApp
