@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BookItLah Booking Demo</title>
-<meta name="claude:search" content="A clickable demo of BookItLah, a booking system for Malaysian businesses such as activity venues, salons and futsal courts. Customers search by what, where and when, get a ranked best match with free times, and book in a web app or inside a WhatsApp-style chat and pay by DuitNow or FPX. Made for sports venues, barbershops, gaming centres and salons. Owners get an AI assistant with a daily overview, point of sale, staff commission and payroll, stock, reports with exports, Google Calendar sync, a WhatsApp assistant, schedule, smart pricing heatmap, security and access log, revenue recovered, a slot filler for quiet hours, smart tools and plans. Similar to a SaaS booking platform or appointment scheduler.">
+<meta name="claude:search" content="A clickable demo of BookItLah, a booking system for Malaysian businesses such as activity venues, salons and futsal courts. Customers search by area like a travel site, filter by type, price, time and deals, sort, switch to a map, or search by what, where and when, get a ranked best match with free times, and book in a web app or inside a WhatsApp-style chat and pay by DuitNow or FPX. Made for sports venues, barbershops, gaming centres and salons. Owners get an AI assistant with a daily overview, point of sale, staff commission and payroll, stock, reports with exports, Google Calendar sync, a WhatsApp assistant, schedule, smart pricing heatmap, security and access log, revenue recovered, a slot filler for quiet hours, smart tools and plans. Similar to a SaaS booking platform or appointment scheduler.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -446,6 +446,45 @@ body{background:#fff}
 .tslot{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:6px 10px;text-align:center;min-height:48px;min-width:78px}
 .tslot b{display:block;font-size:14px;font-variant-numeric:tabular-nums}.tslot small{font-size:11px;color:var(--muted)}
 .tslot:hover{border-color:var(--blue)}
+/* Agoda-style results */
+.sugw{position:relative}.sugw input{width:100%}
+.sug{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(10,20,60,.18);z-index:15;overflow:hidden}
+.sug.on{display:block}
+.sug button{display:flex;justify-content:space-between;gap:10px;width:100%;border:0;background:#fff;color:var(--ink);text-align:left;padding:11px 14px;min-height:44px;font-size:14.5px;border-bottom:1px solid var(--line)}
+.sug button:hover{background:var(--blue-soft)}.sug small{color:var(--muted)}
+.seeall{margin:14px 0 4px}
+.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.areat{text-align:left;padding:14px 16px;display:grid;gap:2px;color:var(--ink);background:linear-gradient(160deg,#fff 0%,#EEF3FF 100%)}
+.areat b{font-family:Urbanist,Inter,system-ui,sans-serif;font-size:18px}.areat span{font-size:13px;color:var(--blue);font-weight:700}.areat small{font-size:12.5px;color:var(--muted)}
+.reshead small{color:var(--muted);font-size:14px}
+.sortl{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600;color:var(--muted)}.sortl select{width:auto;padding:8px 10px}
+.resl{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px;align-items:start}
+.filt{padding:6px 14px 14px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.filt summary{font-weight:700;font-size:16px;padding:10px 0;cursor:pointer;list-style:none}
+.fg{display:grid;gap:2px;padding:10px 0;border-top:1px solid var(--line)}.fg>b{font-size:13px;margin-bottom:4px}
+.fopt{display:flex;align-items:center;gap:9px;border:0;background:transparent;text-align:left;padding:6px 2px;font-size:14px;min-height:36px;color:var(--ink)}
+.fopt i{width:18px;height:18px;border:2px solid var(--line);border-radius:5px;flex:none}.fopt i.rd{border-radius:50%}
+.fopt[aria-checked=true] i{background:var(--blue);border-color:var(--blue);box-shadow:inset 0 0 0 3px #fff}
+.fopt span{flex:1}.fopt em{font-style:normal;font-size:12.5px;color:var(--muted)}
+.lrs{display:grid;gap:12px}
+.lr{display:grid;grid-template-columns:190px minmax(0,1fr) 150px;overflow:hidden}
+.lr.hl{outline:2px solid var(--blue)}
+.lrimg{position:relative;border:0;color:#fff;display:grid;place-items:center;min-height:170px;padding:0}
+.lrimg svg{width:64px;height:64px;opacity:.9}
+.lrimg span{position:absolute;left:12px;bottom:10px;font-family:Urbanist,Inter,system-ui,sans-serif;font-weight:800;font-size:22px;letter-spacing:.02em;opacity:.95}
+.dealtag{position:absolute;top:10px;left:10px;font-style:normal;background:#fff;color:var(--ok);font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px}
+.lrmid{padding:14px 16px;display:grid;gap:6px;align-content:start}
+.lrmid h3{font-size:20px}.lrmid>small{color:var(--muted);font-size:13.5px}
+.feat{margin:0;font-size:12.5px;color:var(--ok);font-weight:600}
+.lrright{padding:14px 16px;border-left:1px solid var(--line);display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:2px;text-align:right}
+.lrright small{font-size:12.5px;color:var(--muted)}.lrright b{font-family:Urbanist,Inter,system-ui,sans-serif;font-size:28px;color:var(--ink);white-space:nowrap}
+.lrright .btn{margin-top:8px;width:100%}.lrright .pop{margin-top:6px}
+.mapc{padding:10px}.amap{width:100%;height:auto;display:block;background:linear-gradient(180deg,#F4F7FE,#EAF0FF);border-radius:12px}
+.apt circle{fill:#C9D6F5}.apt.has circle{fill:var(--blue);fill-opacity:.85;cursor:pointer}.apt.on circle{fill:#16297A}
+.apt .al{font-size:12px;fill:#5A6584;font-weight:600}.apt.has .al{fill:#0A1433;font-weight:700}
+.apt .an{font-size:14px;fill:#fff;font-weight:800}
+@media (max-width:960px){.resl{grid-template-columns:1fr}.filt{position:static;max-height:none}}
+@media (max-width:700px){.lr{grid-template-columns:1fr}.lrimg{min-height:84px}.lrimg svg{width:40px;height:40px}.lr .tslots{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.lr .tslot{flex:none}.lrright{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}.lrright .btn{width:auto;margin:0}.lrright .pop{display:none}}
 @media (max-width:960px){.cats4{grid-template-columns:repeat(2,minmax(0,1fr))}.resgrid{grid-template-columns:1fr}}
 @media (max-width:600px){.findrow{grid-template-columns:1fr 1fr}.findrow input{grid-column:1/-1}.findrow .btn{grid-column:1/-1}}
 .aibox{display:flex;flex-direction:column;overflow:hidden;padding:0}
@@ -505,9 +544,9 @@ let toastT;function toast(t){const el=$('#toast');el.textContent=t;el.classList.
 
 /* ---------------- language (customer app) ---------------- */
 const TX={
- en:{find:'Find a place to book',search:'Search businesses or areas',all:'All',sport:'Sports',barber:'Barbershops',gaming:'Gaming',salon:'Salons',from:'from',book:'Book',my:'My bookings',choose:'Choose',dt:'Date & time',det:'Your details',pay:'Payment',done:'Confirmed',cont:'Continue',back:'Back',paynow:'Pay now',players:'Number of players',avail:'Live availability',full:'Full · join waitlist',wl:'Join waitlist',left:'spots left',name:'Full name',mobile:'Mobile (WhatsApp)',total:'Total',back2:'All businesses',upcoming:'Upcoming',cancel:'Cancel booking',stamps:'Loyalty stamps',nobk:'No bookings yet. Find a place to book.',heroH:'Book futsal, a fade, a PS5 room or your salon in seconds',heroP:'Tell us what you want. We find the best place with a free slot.',heroPh:'Try “futsal tonight Cheras” or “skin fade Subang”',where:'Where',when:'When',anywhere:'Anywhere',anytime:'Any time',today:'Today',tonight:'Tonight',tomorrow:'Tomorrow',weekend:'This weekend',findBtn:'Find',places:'places',matches:'matches for',clear:'Clear',best:'Best match',more:'More good options',alsoTry:'You might also like',nextFree:'Next free',allTimes:'See all times',noFree:'No free slot in that time. Try another time.',noMatch:'Nothing matches yet. Try another search or area.',in:'In',freeSoon:'Free soon',freeW:'Free',popular:'Popular',groups:'Great for groups',secTonight:'Free tonight',secDeals:'Off-peak deals',secPop:'Popular this week',bookedWeek:'booked last week'},
- bm:{find:'Cari tempat untuk ditempah',search:'Cari perniagaan atau kawasan',all:'Semua',sport:'Sukan',barber:'Kedai gunting',gaming:'Permainan',salon:'Salun',from:'dari',book:'Tempah',my:'Tempahan saya',choose:'Pilih',dt:'Tarikh & masa',det:'Butiran anda',pay:'Bayaran',done:'Disahkan',cont:'Teruskan',back:'Kembali',paynow:'Bayar sekarang',players:'Bilangan pemain',avail:'Kekosongan semasa',full:'Penuh · senarai menunggu',wl:'Sertai senarai menunggu',left:'tempat lagi',name:'Nama penuh',mobile:'Telefon (WhatsApp)',total:'Jumlah',back2:'Semua perniagaan',upcoming:'Akan datang',cancel:'Batal tempahan',stamps:'Setem kesetiaan',nobk:'Tiada tempahan lagi. Cari tempat untuk ditempah.',heroH:'Tempah futsal, gunting rambut, bilik PS5 atau salun dalam beberapa saat',heroP:'Beritahu apa yang anda mahu. Kami cari tempat terbaik yang masih kosong.',heroPh:'Cuba “futsal malam ini Cheras” atau “fade Subang”',where:'Di mana',when:'Bila',anywhere:'Mana-mana',anytime:'Bila-bila masa',today:'Hari ini',tonight:'Malam ini',tomorrow:'Esok',weekend:'Hujung minggu ini',findBtn:'Cari',places:'tempat',matches:'padanan untuk',clear:'Kosongkan',best:'Padanan terbaik',more:'Pilihan lain',alsoTry:'Anda mungkin suka',nextFree:'Kosong seterusnya',allTimes:'Lihat semua masa',noFree:'Tiada slot kosong pada masa itu. Cuba masa lain.',noMatch:'Tiada padanan. Cuba carian atau kawasan lain.',in:'Di',freeSoon:'Kosong tidak lama lagi',freeW:'Kosong',popular:'Popular',groups:'Sesuai untuk kumpulan',secTonight:'Kosong malam ini',secDeals:'Tawaran waktu lapang',secPop:'Popular minggu ini',bookedWeek:'tempahan minggu lepas'},
- zh:{find:'查找预约场所',search:'搜索商家或地区',all:'全部',sport:'运动',barber:'理发店',gaming:'游戏',salon:'美发沙龙',from:'起',book:'预约',my:'我的预约',choose:'选择',dt:'日期和时间',det:'您的资料',pay:'付款',done:'已确认',cont:'继续',back:'返回',paynow:'立即付款',players:'玩家人数',avail:'实时空位',full:'已满 · 加入候补',wl:'加入候补名单',left:'个空位',name:'全名',mobile:'手机 (WhatsApp)',total:'总计',back2:'所有商家',upcoming:'即将到来',cancel:'取消预约',stamps:'积分印章',nobk:'还没有预约。找个地方预约吧。',heroH:'几秒钟预约足球场、理发、PS5 包厢或美发沙龙',heroP:'告诉我们您想要什么，我们帮您找到有空位的最佳地点。',heroPh:'试试“今晚 futsal Cheras”或“fade Subang”',where:'地点',when:'时间',anywhere:'任何地点',anytime:'任何时间',today:'今天',tonight:'今晚',tomorrow:'明天',weekend:'本周末',findBtn:'搜索',places:'家',matches:'个结果：',clear:'清除',best:'最佳推荐',more:'更多好选择',alsoTry:'您可能也喜欢',nextFree:'最近空位',allTimes:'查看所有时间',noFree:'该时段没有空位，请换个时间。',noMatch:'暂无结果，请换个搜索或地区。',in:'位于',freeSoon:'即将有空位',freeW:'有空位',popular:'热门',groups:'适合团体',secTonight:'今晚有空位',secDeals:'非高峰优惠',secPop:'本周热门',bookedWeek:'上周预约'}
+ en:{find:'Find a place to book',search:'Search businesses or areas',all:'All',sport:'Sports',barber:'Barbershops',gaming:'Gaming',salon:'Salons',from:'from',book:'Book',my:'My bookings',choose:'Choose',dt:'Date & time',det:'Your details',pay:'Payment',done:'Confirmed',cont:'Continue',back:'Back',paynow:'Pay now',players:'Number of players',avail:'Live availability',full:'Full · join waitlist',wl:'Join waitlist',left:'spots left',name:'Full name',mobile:'Mobile (WhatsApp)',total:'Total',back2:'All businesses',upcoming:'Upcoming',cancel:'Cancel booking',stamps:'Loyalty stamps',nobk:'No bookings yet. Find a place to book.',heroH:'Book futsal, a fade, a PS5 room or your salon in seconds',heroP:'Tell us what you want. We find the best place with a free slot.',heroPh:'Try “futsal tonight Cheras” or “skin fade Subang”',where:'Where',when:'When',anywhere:'Anywhere',anytime:'Any time',today:'Today',tonight:'Tonight',tomorrow:'Tomorrow',weekend:'This weekend',findBtn:'Find',places:'places',matches:'matches for',clear:'Clear',best:'Best match',more:'More good options',alsoTry:'You might also like',nextFree:'Next free',allTimes:'See all times',noFree:'No free slot in that time. Try another time.',noMatch:'Nothing matches yet. Try another search or area.',in:'In',freeSoon:'Free soon',freeW:'Free',popular:'Popular',groups:'Great for groups',secTonight:'Free tonight',secDeals:'Off-peak deals',secPop:'Popular this week',bookedWeek:'booked last week',filters:'Filters',typeOf:'Type of place',what:'What',areaL:'Area',priceL:'Price',anyPrice:'Any price',under30:'Under RM 30',r30to60:'RM 30 to 60',over60:'Over RM 60',dealsL:'Deals',dealsOnly:'Off-peak deals only',freeOnly:'Free times only',sortBy:'Sort',sortBest:'Best match',sortPrice:'Lowest price',sortPop:'Most popular',sortSoon:'Free soonest',list:'List',map:'Map',found:'places found',allPlaces:'All places',nearby:'Nearby areas',exploreArea:'Explore by area',seeAll:'See all places',instant:'Instant confirmation',payWays:'DuitNow, FPX, card or e-wallet',splitPay:'Split payment',deposit:'Deposit to book',seeTimes:'See times',perHour:'per hour',sketch:'Area map is a sketch for the demo. Tap an area to filter.'},
+ bm:{find:'Cari tempat untuk ditempah',search:'Cari perniagaan atau kawasan',all:'Semua',sport:'Sukan',barber:'Kedai gunting',gaming:'Permainan',salon:'Salun',from:'dari',book:'Tempah',my:'Tempahan saya',choose:'Pilih',dt:'Tarikh & masa',det:'Butiran anda',pay:'Bayaran',done:'Disahkan',cont:'Teruskan',back:'Kembali',paynow:'Bayar sekarang',players:'Bilangan pemain',avail:'Kekosongan semasa',full:'Penuh · senarai menunggu',wl:'Sertai senarai menunggu',left:'tempat lagi',name:'Nama penuh',mobile:'Telefon (WhatsApp)',total:'Jumlah',back2:'Semua perniagaan',upcoming:'Akan datang',cancel:'Batal tempahan',stamps:'Setem kesetiaan',nobk:'Tiada tempahan lagi. Cari tempat untuk ditempah.',heroH:'Tempah futsal, gunting rambut, bilik PS5 atau salun dalam beberapa saat',heroP:'Beritahu apa yang anda mahu. Kami cari tempat terbaik yang masih kosong.',heroPh:'Cuba “futsal malam ini Cheras” atau “fade Subang”',where:'Di mana',when:'Bila',anywhere:'Mana-mana',anytime:'Bila-bila masa',today:'Hari ini',tonight:'Malam ini',tomorrow:'Esok',weekend:'Hujung minggu ini',findBtn:'Cari',places:'tempat',matches:'padanan untuk',clear:'Kosongkan',best:'Padanan terbaik',more:'Pilihan lain',alsoTry:'Anda mungkin suka',nextFree:'Kosong seterusnya',allTimes:'Lihat semua masa',noFree:'Tiada slot kosong pada masa itu. Cuba masa lain.',noMatch:'Tiada padanan. Cuba carian atau kawasan lain.',in:'Di',freeSoon:'Kosong tidak lama lagi',freeW:'Kosong',popular:'Popular',groups:'Sesuai untuk kumpulan',secTonight:'Kosong malam ini',secDeals:'Tawaran waktu lapang',secPop:'Popular minggu ini',bookedWeek:'tempahan minggu lepas',filters:'Tapis',typeOf:'Jenis tempat',what:'Apa',areaL:'Kawasan',priceL:'Harga',anyPrice:'Semua harga',under30:'Bawah RM 30',r30to60:'RM 30 hingga 60',over60:'Lebih RM 60',dealsL:'Tawaran',dealsOnly:'Tawaran waktu lapang sahaja',freeOnly:'Masa kosong sahaja',sortBy:'Susun',sortBest:'Padanan terbaik',sortPrice:'Harga terendah',sortPop:'Paling popular',sortSoon:'Kosong paling awal',list:'Senarai',map:'Peta',found:'tempat dijumpai',allPlaces:'Semua tempat',nearby:'Kawasan berdekatan',exploreArea:'Terokai mengikut kawasan',seeAll:'Lihat semua tempat',instant:'Pengesahan segera',payWays:'DuitNow, FPX, kad atau e-dompet',splitPay:'Bayar berasingan',deposit:'Deposit untuk tempah',seeTimes:'Lihat masa',perHour:'sejam',sketch:'Peta kawasan ialah lakaran untuk demo. Tekan kawasan untuk tapis.'},
+ zh:{find:'查找预约场所',search:'搜索商家或地区',all:'全部',sport:'运动',barber:'理发店',gaming:'游戏',salon:'美发沙龙',from:'起',book:'预约',my:'我的预约',choose:'选择',dt:'日期和时间',det:'您的资料',pay:'付款',done:'已确认',cont:'继续',back:'返回',paynow:'立即付款',players:'玩家人数',avail:'实时空位',full:'已满 · 加入候补',wl:'加入候补名单',left:'个空位',name:'全名',mobile:'手机 (WhatsApp)',total:'总计',back2:'所有商家',upcoming:'即将到来',cancel:'取消预约',stamps:'积分印章',nobk:'还没有预约。找个地方预约吧。',heroH:'几秒钟预约足球场、理发、PS5 包厢或美发沙龙',heroP:'告诉我们您想要什么，我们帮您找到有空位的最佳地点。',heroPh:'试试“今晚 futsal Cheras”或“fade Subang”',where:'地点',when:'时间',anywhere:'任何地点',anytime:'任何时间',today:'今天',tonight:'今晚',tomorrow:'明天',weekend:'本周末',findBtn:'搜索',places:'家',matches:'个结果：',clear:'清除',best:'最佳推荐',more:'更多好选择',alsoTry:'您可能也喜欢',nextFree:'最近空位',allTimes:'查看所有时间',noFree:'该时段没有空位，请换个时间。',noMatch:'暂无结果，请换个搜索或地区。',in:'位于',freeSoon:'即将有空位',freeW:'有空位',popular:'热门',groups:'适合团体',secTonight:'今晚有空位',secDeals:'非高峰优惠',secPop:'本周热门',bookedWeek:'上周预约',filters:'筛选',typeOf:'场所类型',what:'项目',areaL:'地区',priceL:'价格',anyPrice:'任何价格',under30:'RM 30 以下',r30to60:'RM 30 至 60',over60:'RM 60 以上',dealsL:'优惠',dealsOnly:'只看非高峰优惠',freeOnly:'只看有空位',sortBy:'排序',sortBest:'最佳匹配',sortPrice:'价格最低',sortPop:'最热门',sortSoon:'最早有空',list:'列表',map:'地图',found:'家找到',allPlaces:'所有场所',nearby:'附近地区',exploreArea:'按地区浏览',seeAll:'查看所有场所',instant:'即时确认',payWays:'DuitNow、FPX、卡或电子钱包',splitPay:'分开付款',deposit:'需付订金',seeTimes:'查看时间',perHour:'每小时',sketch:'地区地图仅为演示草图。点击地区即可筛选。'}
 };
 let LANG='en';const t=k=>TX[LANG][k]||TX.en[k];
 
@@ -667,7 +706,7 @@ const pTag=p=>p>0?'Peak +'+p+'%':p<0?'Off-peak −'+(-p)+'%':'';
 const ADD=tn=>tn.addons&&tn.on.addons?tn.addons:[];
 
 /* ---------------- state ---------------- */
-const S={view:'app',app:{screen:'home',q:'',cat:'all',tid:null,area:'any',when:'any'},F:null,O:{tid:null,tab:'overview',ddate:TODAY},yearly:false,wiz:null,W:null,FILL:{},QS:{},disc:15};
+const S={view:'app',app:{screen:'home',q:'',cat:'all',tid:null,area:'any',when:'any',mode:'home',cats:[],subs:[],text:'',pax:null,price:'any',deals:false,avail:false,sort:'best',view:'list'},F:null,O:{tid:null,tab:'overview',ddate:TODAY},yearly:false,wiz:null,W:null,FILL:{},QS:{},disc:15};
 function newFlow(tid){const tn=TN[tid];const first=nowMin()>tn.close-90?iso(dayList[1]):TODAY;S.F={tid,step:0,item:tn.items[Math.min(1,tn.items.length-1)],date:first,start:null,lane:-1,pax:tn.model==='group'?4:1,name:ME.name,phone:ME.phone,waiver:false,method:'FPX',split:false,splitN:4,wl:null,last:null,ao:[]}}
 
 /* ---------------- customer app ---------------- */
@@ -727,30 +766,88 @@ function recCard(r,best){const tn=r.tn,minp=Math.min(...tn.items.map(i=>i.price)
  <div class="lbl" style="margin:10px 0 6px">${t('nextFree')}</div><div class="tslots">${slotBtns(tn,r.sl)}</div>
  <button class="btn ghost" data-open="${tn.id}" style="margin-top:12px;width:100%">${t('allTimes')}</button></div>`}
 function renderHome(A){
- const hasQ=A.q.trim()||A.area!=='any'||A.when!=='any'||A.cat!=='all';
+ const hasQ=A.mode==='results';
  const pops=['futsal tonight Cheras','skin fade Subang','PS5 room for 4 people','hair colour Bangsar','badminton tomorrow','pickleball this weekend','laser tag 12 players'];
  const hero=`<section class="hero2"><h1>${t('heroH')}</h1><p>${t('heroP')}</p>
- <form id="findform" class="findrow"><input id="fq" value="${esc(A.q)}" placeholder="${t('heroPh')}" aria-label="${t('heroPh')}" autocomplete="off">
+ <form id="findform" class="findrow"><div class="sugw"><input id="fq" value="${esc(A.q)}" placeholder="${t('heroPh')}" aria-label="${t('heroPh')}" autocomplete="off"><div class="sug" id="sug"></div></div>
  <select id="farea" aria-label="${t('where')}"><option value="any">${t('anywhere')}</option>${AREAS().map(a=>`<option ${A.area===a?'selected':''}>${esc(a)}</option>`).join('')}</select>
  <select id="fwhen" aria-label="${t('when')}">${Object.entries(WHEN_L()).map(([k,v])=>`<option value="${k}" ${A.when===k?'selected':''}>${v}</option>`).join('')}</select>
  <button class="btn">${t('findBtn')}</button></form>
  <div class="pops">${pops.map(p=>`<button data-pop="${esc(p)}">${esc(p)}</button>`).join('')}</div></section>`;
- const tiles=`<div class="cats4">${['sport','barber','gaming','salon'].map(c=>`<button class="card cat4 ${A.cat===c?'on':''}" data-cat="${A.cat===c?'all':c}"><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true">${ICON[c]}</svg><b>${t(c)}</b><small>${CATDESC[c]}</small><span>${Object.values(TN).filter(x=>x.cat===c).length} ${t('places')}</span></button>`).join('')}</div>`;
- if(hasQ){const R=recommend(A);const lbl=[A.q.trim()&&'“'+A.q.trim()+'”',R.area,R.when!=='any'&&WHEN_L()[R.when].toLowerCase(),A.cat!=='all'&&!A.q.trim()&&t(A.cat)].filter(Boolean).join(' · ');
-  const top=R.L[0],rest=R.L.slice(1,7);const also=top?Object.values(TN).filter(x=>x.cat===top.tn.cat&&x.sub!==top.tn.sub&&!R.L.slice(0,7).some(r=>r.tn===x)).slice(0,3):[];
-  return hero+tiles+`<div class="reshead"><h2>${R.L.length} ${t('matches')} ${esc(lbl)}</h2><button class="mini" data-clear>${t('clear')}</button></div>
-  ${top?`<div class="resgrid">${recCard(top,1)}<div class="restack">${rest.slice(0,2).map(r=>recCard(r)).join('')}</div></div>${rest.length>2?`<h2 class="sec">${t('more')}</h2><div class="dir3">${rest.slice(2).map(r=>recCard(r)).join('')}</div>`:''}
-  ${also.length?`<h2 class="sec">${t('alsoTry')}</h2><div class="dir3">${also.map(x=>recCard({tn:x,why:[x.tag],sl:nextSlots(x,'any',R.q.pax)})).join('')}</div>`:''}`:`<div class="card empty">${t('noMatch')}</div>`}`}
+ const tiles=`<div class="cats4">${['sport','barber','gaming','salon'].map(c=>`<button class="card cat4" data-cat="${c}"><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true">${ICON[c]}</svg><b>${t(c)}</b><small>${CATDESC[c]}</small><span>${Object.values(TN).filter(x=>x.cat===c).length} ${t('places')}</span></button>`).join('')}</div>`;
+ if(hasQ)return hero+renderResults(A);
  const all=Object.values(TN);
  const tonight=all.map(tn=>({tn,sl:nextSlots(tn,'tonight',null,2)})).filter(x=>x.sl.length).sort((a,b)=>popular(b.tn)-popular(a.tn)).slice(0,6);
  const deals=all.filter(tn=>ON(tn,'pricing')).map(tn=>{const sl=nextSlots(tn,'any',null,8).filter(x=>x.p<0).slice(0,2);return{tn,sl}}).filter(x=>x.sl.length).slice(0,6);
  const pop=all.slice().sort((a,b)=>popular(b)-popular(a)).slice(0,6);
  const row=(title,items)=>items.length?`<h2 class="sec">${title}</h2><div class="dir3">${items.join('')}</div>`:'';
- return hero+tiles+row(t('secTonight'),tonight.map(x=>recCard({tn:x.tn,why:[t('freeW')+' '+t('tonight').toLowerCase()],sl:x.sl})))
+ return hero+tiles+areaTiles()+`<div class="seeall"><button class="btn" data-all>${t('seeAll')} · ${all.length} ${t('places')}</button></div>`+row(t('secTonight'),tonight.map(x=>recCard({tn:x.tn,why:[t('freeW')+' '+t('tonight').toLowerCase()],sl:x.sl})))
   +row(t('secDeals'),deals.map(x=>recCard({tn:x.tn,why:[pTag(x.sl[0].p)],sl:x.sl})))
   +row(t('secPop'),pop.map(tn=>recCard({tn,why:[popular(tn)+' '+t('bookedWeek')],sl:nextSlots(tn,'any',null,3)})))
   +`<p class="foot">Sample businesses for the demo. Each business owner only sees their own dashboard.</p>`;
 }
+
+/* ---------------- Agoda-style results: search by area, filter, sort, list or map ---------------- */
+const AREA_POS={'Kepong':[150,60],'Setapak':[300,55],'Ampang':[430,150],'Bangsar':[250,190],'Petaling Jaya':[150,205],'Cheras':[380,250],'Subang Jaya':[70,270],'Puchong':[210,320],'Shah Alam':[20,215],'Seri Kembangan':[330,330],'Kajang':[480,320],'Cyberjaya':[260,375],'Klang':[10,300],'KLCC':[330,140]};
+const PRICE_B=[['any','anyPrice'],['u30','under30'],['m','r30to60'],['o60','over60']];
+const pOk=(p,b)=>b==='any'||(b==='u30'?p<30:b==='m'?p>=30&&p<=60:p>60);
+const subLabel=k=>(SUBS.find(x=>x[0]===k)||[,k])[1];
+function unitLbl(tn){return tn.model==='resource'?t('perHour'):tn.unit}
+function minPrice(tn){return Math.min(...tn.items.map(i=>Math.round(i.price/(tn.model==='resource'?i.dur/60:1))))}
+function applySearch(raw,areaSel,whenSel){const A=S.app,q=parseQ(raw||'');
+ Object.assign(A,{q:raw||'',area:areaSel&&areaSel!=='any'?areaSel:(q.area||'any'),when:whenSel&&whenSel!=='any'?whenSel:(q.when||'any'),subs:q.sub?[q.sub]:[],cats:q.cat&&!q.sub?[q.cat]:[],pax:q.pax,
+  text:(!q.sub&&!q.cat&&!q.area&&!q.when&&!q.pax)?(raw||'').trim():'',mode:'results',price:'any',deals:false,avail:false,sort:'best',sug:''})}
+function searchSet(A){
+ const all=Object.values(TN).map(tn=>{const sl=nextSlots(tn,A.when,A.pax,4);return{tn,sl,minp:minPrice(tn),pop:popular(tn),deal:sl.find(x=>x.p<0)}});
+ const tx=(A.text||'').toLowerCase().split(/\s+/).filter(w=>w.length>1);
+ const ok=(r,skip)=>{const tn=r.tn;return(skip==='cat'||!A.cats.length||A.cats.includes(tn.cat))&&(skip==='sub'||!A.subs.length||A.subs.includes(tn.sub))&&(skip==='area'||A.area==='any'||tn.area===A.area)&&(skip==='price'||pOk(r.minp,A.price))&&(skip==='deal'||!A.deals||r.deal)&&(!A.avail||r.sl.length)&&(!tx.length||tx.some(w=>(tn.name+' '+tn.tag+' '+tn.area+' '+(tn.kw||'')).toLowerCase().includes(w)))};
+ const why=r=>{const w=[];if(r.tn.sub)w.push(subLabel(r.tn.sub));if(r.sl.length)w.push(A.when==='any'?t('freeSoon'):t('freeW')+' '+WHEN_L()[A.when].toLowerCase());if(r.deal)w.push(pTag(r.deal.p));if(r.pop>=60)w.push(t('popular'));if(r.tn.model==='group'&&A.pax>=6)w.push(t('groups'));return w};
+ const L=all.filter(r=>ok(r)).map(r=>Object.assign(r,{why:why(r),score:(r.sl.length?30:0)+r.pop/8+(r.deal?6:0)+(r.tn.model==='group'&&A.pax>=6?10:0)}));
+ const first=r=>r.sl.length?r.sl[0].ds+p4(r.sl[0].m):'9';
+ L.sort(A.sort==='price'?(a,b)=>a.minp-b.minp:A.sort==='pop'?(a,b)=>b.pop-a.pop:A.sort==='soon'?(a,b)=>first(a).localeCompare(first(b)):(a,b)=>b.score-a.score);
+ const near=A.area!=='any'?all.filter(r=>ok(r,'area')&&r.tn.area!==A.area).sort((a,b)=>b.pop-a.pop).slice(0,3).map(r=>Object.assign(r,{why:why(r)})):[];
+ const cnt=(skip,key)=>{const m={};all.filter(r=>ok(r,skip)).forEach(r=>{const k=key(r);m[k]=(m[k]||0)+1});return m};
+ return{L,near,fc:{cat:cnt('cat',r=>r.tn.cat),sub:cnt('sub',r=>r.tn.sub),area:cnt('area',r=>r.tn.area),price:(()=>{const m={};all.filter(r=>ok(r,'price')).forEach(r=>PRICE_B.forEach(([k])=>{if(pOk(r.minp,k))m[k]=(m[k]||0)+1}));return m})(),deal:all.filter(r=>ok(r,'deal')&&r.deal).length}}}
+const PIN='<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" style="vertical-align:-2px"><path d="M8 1a5 5 0 0 0-5 5c0 3.6 5 9 5 9s5-5.4 5-9a5 5 0 0 0-5-5zm0 7a2 2 0 1 1 0-4 2 2 0 0 1 0 4z" fill="currentColor"/></svg>';
+function listRow(r,hl){const tn=r.tn;
+ return `<div class="card lr ${hl?'hl':''}" id="lr-${tn.id}"><button class="lrimg" data-open="${tn.id}" style="background:linear-gradient(135deg,${tn.color},#0A1433)" aria-label="${esc(tn.name)}"><svg viewBox="0 0 32 32" aria-hidden="true">${ICON[tn.cat]||''}</svg><span>${esc(tn.ini)}</span>${r.deal?`<i class="dealtag">${pTag(r.deal.p)}</i>`:''}</button>
+ <div class="lrmid"><h3>${esc(tn.name)}</h3><small>${PIN} ${esc(tn.area)} · ${esc(tn.tag)}</small>
+ ${r.why&&r.why.length?`<div class="whys">${r.why.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}
+ <p class="feat">${t('instant')} · ${t('payWays')}${tn.model==='group'?' · '+t('splitPay'):''}${tn.deposit?' · '+t('deposit'):''}</p>
+ <div class="tslots">${slotBtns(tn,r.sl)}</div></div>
+ <div class="lrright"><small>${t('from')}</small><b>${rm(r.minp)}</b><small>${esc(unitLbl(tn))}</small><button class="btn" data-open="${tn.id}">${t('seeTimes')}</button><small class="pop">${r.pop} ${t('bookedWeek')}</small></div></div>`}
+function mapView(R,A){const byA={};Object.entries(R.fc.area).forEach(([k,v])=>byA[k]={length:v});
+ return `<div class="card mapc"><svg viewBox="-20 20 560 380" class="amap" role="img" aria-label="${t('sketch')}">
+ <path d="M-20 140 C 80 120, 160 260, 330 230 S 520 250, 540 200" fill="none" stroke="#C9D6F5" stroke-width="10" stroke-linecap="round"/>
+ ${Object.entries(AREA_POS).map(([a,[x,y]])=>{const n=(byA[a]||[]).length;const on=A.area===a;return `<g class="apt ${n?'has':''} ${on?'on':''}" ${n?`data-farea="${esc(a)}" role="button" tabindex="0"`:''}><circle cx="${x}" cy="${y}" r="${n?18+n*3:7}" /><text x="${x}" y="${y+(n?-24-n*3:-12)}" text-anchor="middle" class="al">${esc(a)}</text>${n?`<text x="${x}" y="${y+5}" text-anchor="middle" class="an">${n}</text>`:''}</g>`}).join('')}</svg>
+ <p class="foot" style="margin:6px 4px 0">${t('sketch')}</p></div>`}
+function fbtn(attr,val,on,label,n,radio){return `<button class="fopt" role="${radio?'radio':'checkbox'}" aria-checked="${!!on}" ${attr}="${esc(val)}"><i class="${radio?'rd':''}"></i><span>${label}</span>${n!=null?`<em>${n}</em>`:''}</button>`}
+function renderResults(A){
+ const R=searchSet(A);const subsShown=SUBS.filter(s=>(!A.cats.length||A.cats.includes(s[2]))&&(R.fc.sub[s[0]]||A.subs.includes(s[0])));
+ const what=A.subs.length?A.subs.map(subLabel).join(', '):A.cats.length?A.cats.map(c=>t(c)).join(', '):A.text?'“'+A.text+'”':t('allPlaces');
+ const title=what+(A.area!=='any'?' '+t('in').toLowerCase()+' '+A.area:'')+(A.when!=='any'?' · '+WHEN_L()[A.when].toLowerCase():'');
+ const nf=A.cats.length+A.subs.length+(A.area!=='any')+(A.when!=='any')+(A.price!=='any')+A.deals+A.avail;
+ const filters=`<details class="card filt" ${(A.fo??window.innerWidth>960)?'open':''}><summary>${t('filters')}${nf?' ('+nf+')':''}</summary>
+ <div class="fg"><b>${t('typeOf')}</b>${['sport','barber','gaming','salon'].map(c=>fbtn('data-fcat',c,A.cats.includes(c),t(c),R.fc.cat[c]||0)).join('')}</div>
+ ${subsShown.length?`<div class="fg"><b>${t('what')}</b>${subsShown.map(s=>fbtn('data-fsub',s[0],A.subs.includes(s[0]),s[1],R.fc.sub[s[0]]||0)).join('')}</div>`:''}
+ <div class="fg"><b>${t('areaL')}</b>${fbtn('data-farea','any',A.area==='any',t('anywhere'),null,1)}${AREAS().map(a=>fbtn('data-farea',a,A.area===a,esc(a),R.fc.area[a]||0,1)).join('')}</div>
+ <div class="fg"><b>${t('when')}</b>${Object.entries(WHEN_L()).map(([k,v])=>fbtn('data-fwhen',k,A.when===k,v,null,1)).join('')}${fbtn('data-favail','1',A.avail,t('freeOnly'))}</div>
+ <div class="fg"><b>${t('priceL')}</b>${PRICE_B.map(([k,l])=>fbtn('data-fprice',k,A.price===k,t(l),R.fc.price[k]||0,1)).join('')}</div>
+ <div class="fg"><b>${t('dealsL')}</b>${fbtn('data-fdeal','1',A.deals,t('dealsOnly'),R.fc.deal)}</div></details>`;
+ const list=R.L.length?R.L.map(r=>listRow(r,A.hl===r.tn.id)).join(''):`<div class="card empty">${t('noMatch')}</div>`;
+ return `<div class="reshead" id="reshead"><div><h2>${esc(title)}</h2><small>${R.L.length} ${t('found')}</small></div>
+ <div class="row"><label class="sortl">${t('sortBy')}<select id="fsort">${[['best','sortBest'],['price','sortPrice'],['pop','sortPop'],['soon','sortSoon']].map(([k,l])=>`<option value="${k}" ${A.sort===k?'selected':''}>${t(l)}</option>`).join('')}</select></label>
+ <div class="toggle" role="group"><button data-view="list" aria-pressed="${A.view!=='map'}">${t('list')}</button><button data-view="map" aria-pressed="${A.view==='map'}">${t('map')}</button></div><button class="mini" data-clear>${t('clear')}</button></div></div>
+ <div class="resl">${filters}<div class="lrs">${A.view==='map'?mapView(R,A):''}${list}
+ ${R.near.length?`<h2 class="sec">${t('nearby')}</h2>${R.near.map(r=>listRow(r)).join('')}`:''}</div></div>`;
+}
+function areaTiles(){const m={};Object.values(TN).forEach(tn=>{(m[tn.area]=m[tn.area]||[]).push(tn)});
+ return `<h2 class="sec">${t('exploreArea')}</h2><div class="areas">${Object.entries(m).sort((a,b)=>b[1].length-a[1].length).map(([a,L])=>`<button class="card areat" data-farea="${esc(a)}"><b>${esc(a)}</b><span>${L.length} ${t('places')}</span><small>${[...new Set(L.map(x=>subLabel(x.sub)))].slice(0,4).join(' · ')}</small></button>`).join('')}</div>`}
+function acSuggest(v){const l=v.trim().toLowerCase();if(!l)return'';const out=[];
+ AREAS().filter(a=>a.toLowerCase().includes(l)).forEach(a=>out.push(['area',a,PIN+' '+esc(a),Object.values(TN).filter(x=>x.area===a).length+' '+t('places')]));
+ SUBS.filter(s=>s[1].toLowerCase().includes(l)||s[3].some(w=>w.startsWith(l))).forEach(s=>out.push(['sub',s[0],esc(s[1]),Object.values(TN).filter(x=>x.sub===s[0]).length+' '+t('places')]));
+ Object.values(TN).filter(x=>x.name.toLowerCase().includes(l)).forEach(x=>out.push(['biz',x.id,esc(x.name),esc(x.area)]));
+ return out.slice(0,7).map(([k,v2,a,b])=>`<button type="button" data-sug="${k}|${esc(v2)}"><span>${a}</span><small>${b}</small></button>`).join('')}
 
 function renderApp(){
  const A=S.app;
@@ -1416,13 +1513,24 @@ $('#mnext').addEventListener('click',nextStep);
 $('#pitchbtn').addEventListener('click',()=>{PITCH_ON=!PITCH_ON;renderPitch()});
 document.addEventListener('keydown',e=>{if((e.key==='p'||e.key==='P')&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){PITCH_ON=!PITCH_ON;renderPitch()}});
 M.addEventListener('click',e=>{
- const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;const F=S.F;
+ const b=e.target.closest('button,a,.apt.has');if(!b)return;const d=b.dataset;const F=S.F;
  // customer app
  if(d.ascreen){S.app.screen=d.ascreen;return render()}
- if(d.cat){S.app.cat=d.cat;return render()}
- if(d.pop){S.app.q=d.pop;S.app.area='any';S.app.when='any';S.app.cat='all';render();const r=document.querySelector('.reshead');if(r)r.scrollIntoView({block:'start',behavior:'smooth'});return}
- if('clear' in d){Object.assign(S.app,{q:'',area:'any',when:'any',cat:'all'});return render()}
- if(d.pick){const [tid,ds,m]=d.pick.split('|');S.app.screen='biz';newFlow(tid);const F=S.F;const q=parseQ(S.app.q);if(TN[tid].model==='group'&&q.pax)F.pax=Math.max(2,Math.min(20,q.pax));F.item=TN[tid].items[0];F.date=ds;F.start=+m;F.step=1;render();window.scrollTo(0,0);return}
+ const toRes=()=>{render();const r=document.getElementById('reshead');if(r)r.scrollIntoView({block:'start',behavior:'smooth'})};
+ if(d.cat&&S.view==='app'){applySearch('');S.app.cats=[d.cat];return toRes()}
+ if(d.pop){applySearch(d.pop);return toRes()}
+ if('all' in d&&S.view==='app'){applySearch('');return toRes()}
+ if('clear' in d){Object.assign(S.app,{q:'',area:'any',when:'any',cats:[],subs:[],text:'',pax:null,price:'any',deals:false,avail:false,sort:'best',mode:'home'});return render()}
+ if(d.sug){const [k,v]=d.sug.split('|');if(k==='biz'){S.app.screen='biz';newFlow(v);render();window.scrollTo(0,0);return}if(k==='area')applySearch('',v);else{applySearch('');S.app.subs=[v];S.app.q=subLabel(v)}return toRes()}
+ if(d.farea!==undefined&&S.view==='app'){if(S.app.mode!=='results')applySearch('');S.app.area=d.farea;S.app.hl=null;return toRes()}
+ if(d.fcat){const A=S.app;A.cats=A.cats.includes(d.fcat)?A.cats.filter(x=>x!==d.fcat):[...A.cats,d.fcat];A.subs=A.subs.filter(s=>!A.cats.length||A.cats.includes((SUBS.find(x=>x[0]===s)||[])[2]));A.text='';return render()}
+ if(d.fsub){const A=S.app;A.subs=A.subs.includes(d.fsub)?A.subs.filter(x=>x!==d.fsub):[...A.subs,d.fsub];A.text='';return render()}
+ if(d.fwhen){S.app.when=d.fwhen;return render()}
+ if(d.fprice){S.app.price=d.fprice;return render()}
+ if(d.fdeal){S.app.deals=!S.app.deals;return render()}
+ if(d.favail){S.app.avail=!S.app.avail;return render()}
+ if(d.view){S.app.view=d.view;return render()}
+ if(d.pick){const [tid,ds,m]=d.pick.split('|');S.app.screen='biz';newFlow(tid);const F=S.F;if(TN[tid].model==='group'&&S.app.pax)F.pax=Math.max(2,Math.min(20,S.app.pax));F.item=TN[tid].items[0];F.date=ds;F.start=+m;F.step=1;render();window.scrollTo(0,0);return}
  if(d.open){S.app.screen='biz';newFlow(d.open);return render()}
  if('home' in d){S.app.screen='home';return render()}
  if('again' in d){newFlow(F.tid);return render()}
@@ -1505,14 +1613,16 @@ M.addEventListener('click',e=>{
 });
 M.addEventListener('input',e=>{
  const id=e.target.id;
+ if(id==='fq'){const sg=$('#sug');if(sg){sg.innerHTML=acSuggest(e.target.value);sg.classList.toggle('on',!!sg.innerHTML)}return}
  if(id==='hqq'){HQS.q=e.target.value;HQS.pg=0;const pos=e.target.selectionStart;render();const q=$('#hqq');q.focus();q.setSelectionRange(pos,pos);return}
  if(id==='q'){S.app.q=e.target.value;const pos=e.target.selectionStart;render();const q=$('#q');q.focus();q.setSelectionRange(pos,pos);return}
  const F=S.F;if(F){if(id==='fname')F.name=e.target.value;if(id==='fphone')F.phone=e.target.value;if(id==='fwaiver')F.waiver=e.target.checked;const n=document.querySelector('[data-next]');if(n)n.disabled=!canNext(F);mbar();const er=$('#ferr');if(er&&canNext(F))er.textContent=''}
  if(e.target.dataset.price!==undefined){const tn=TN[S.O.tid];const v=+e.target.value;if(v>0){tn.items[+e.target.dataset.price].price=v;tn.edited=true}}
 });
-M.addEventListener('submit',e=>{if(e.target.id==='findform'){e.preventDefault();S.app.q=$('#fq').value;S.app.area=$('#farea').value;S.app.when=$('#fwhen').value;render();const r=document.querySelector('.reshead');if(r)r.scrollIntoView({block:'start',behavior:'smooth'});return}if(e.target.id==='aiform'){e.preventDefault();const v=$('#aiq').value.trim();if(v&&S.AI&&!S.AI.busy){S.AI.focus=true;aiAsk(TN[S.O.tid],v)}return}if(e.target.id==='bossform'){e.preventDefault();const i=$('#bossin');const v=i.value.trim();if(v&&S.B&&!S.B.typing){S.B.focus=true;bossInput(v)}return}if(e.target.id==='waform'){e.preventDefault();const i=$('#wain');const v=i.value.trim();if(v&&S.W&&!S.W.typing){S.W.focus=true;waInput(v)}}});
-M.addEventListener('change',e=>{if(e.target.id==='posstaff'){S.POS.staff=+e.target.value;return}if(e.target.dataset.svcpct!==undefined){const tn=TN[S.O.tid];tn.staff[+e.target.dataset.svcpct].svc=Math.max(0,Math.min(60,+e.target.value||0));return render()}if(e.target.id==='pcup'||e.target.id==='pcdn'){const tn=TN[S.O.tid];tn.pc[e.target.id==='pcup'?'up':'down']=+e.target.value;return render()}if(e.target.id==='disc'){S.disc=+e.target.value;render()}if(e.target.id==='odate'){S.O.ddate=e.target.value;render()}if(e.target.id==='fwaiver'&&S.F){S.F.waiver=e.target.checked;render()}});
-M.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='code')document.getElementById('checkin').click();if(e.key==='Enter'&&e.target.id==='pw')document.getElementById('signin').click()});
+M.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('filt'))S.app.fo=e.target.open},true);
+M.addEventListener('submit',e=>{if(e.target.id==='findform'){e.preventDefault();applySearch($('#fq').value,$('#farea').value,$('#fwhen').value);render();const r=document.getElementById('reshead');if(r)r.scrollIntoView({block:'start',behavior:'smooth'});return}if(e.target.id==='aiform'){e.preventDefault();const v=$('#aiq').value.trim();if(v&&S.AI&&!S.AI.busy){S.AI.focus=true;aiAsk(TN[S.O.tid],v)}return}if(e.target.id==='bossform'){e.preventDefault();const i=$('#bossin');const v=i.value.trim();if(v&&S.B&&!S.B.typing){S.B.focus=true;bossInput(v)}return}if(e.target.id==='waform'){e.preventDefault();const i=$('#wain');const v=i.value.trim();if(v&&S.W&&!S.W.typing){S.W.focus=true;waInput(v)}}});
+M.addEventListener('change',e=>{if(e.target.id==='fsort'){S.app.sort=e.target.value;return render()}if(e.target.id==='posstaff'){S.POS.staff=+e.target.value;return}if(e.target.dataset.svcpct!==undefined){const tn=TN[S.O.tid];tn.staff[+e.target.dataset.svcpct].svc=Math.max(0,Math.min(60,+e.target.value||0));return render()}if(e.target.id==='pcup'||e.target.id==='pcdn'){const tn=TN[S.O.tid];tn.pc[e.target.id==='pcup'?'up':'down']=+e.target.value;return render()}if(e.target.id==='disc'){S.disc=+e.target.value;render()}if(e.target.id==='odate'){S.O.ddate=e.target.value;render()}if(e.target.id==='fwaiver'&&S.F){S.F.waiver=e.target.checked;render()}});
+M.addEventListener('keydown',e=>{if(e.key==='Escape'&&e.target.id==='fq'){const sg=$('#sug');if(sg)sg.classList.remove('on')}if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('.apt.has')){e.preventDefault();e.target.closest('.apt.has').dispatchEvent(new MouseEvent('click',{bubbles:true}))}if(e.key==='Enter'&&e.target.id==='code')document.getElementById('checkin').click();if(e.key==='Enter'&&e.target.id==='pw')document.getElementById('signin').click()});
 
 // open mid-use: customer is choosing a laser tag session
 newFlow('nova');
