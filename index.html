@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BookItLah Booking Demo</title>
-<meta name="claude:search" content="A clickable demo of BookItLah, a booking system for Malaysian businesses such as activity venues, salons and futsal courts. Customers book in a web app or inside a WhatsApp-style chat and pay by DuitNow or FPX. Made for sports venues, barbershops, gaming centres and salons. Owners get an AI assistant with a daily overview, point of sale, staff commission and payroll, stock, reports with exports, Google Calendar sync, a WhatsApp assistant, schedule, smart pricing heatmap, security and access log, revenue recovered, a slot filler for quiet hours, smart tools and plans. Similar to a SaaS booking platform or appointment scheduler.">
+<meta name="claude:search" content="A clickable demo of BookItLah, a booking system for Malaysian businesses such as activity venues, salons and futsal courts. Customers search by what, where and when, get a ranked best match with free times, and book in a web app or inside a WhatsApp-style chat and pay by DuitNow or FPX. Made for sports venues, barbershops, gaming centres and salons. Owners get an AI assistant with a daily overview, point of sale, staff commission and payroll, stock, reports with exports, Google Calendar sync, a WhatsApp assistant, schedule, smart pricing heatmap, security and access log, revenue recovered, a slot filler for quiet hours, smart tools and plans. Similar to a SaaS booking platform or appointment scheduler.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -413,6 +413,41 @@ body{background:#fff}
 .guar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between;padding:16px 18px;border:1.5px solid var(--ok);background:var(--ok-soft);border-radius:16px;margin-bottom:16px}
 .guar b{font-family:Urbanist,Inter,system-ui,sans-serif;font-size:18px}
 @media (max-width:600px){.kpi b{font-size:24px}}
+.hero2{background:linear-gradient(135deg,#2F5BEA 0%,#16297A 100%);color:#fff;border-radius:22px;padding:clamp(22px,4vw,40px);margin-bottom:16px}
+.hero2 h1{font-size:clamp(26px,3.6vw,42px);max-width:760px;text-wrap:balance}
+.hero2 p{margin:8px 0 18px;color:#DCE6FF;font-size:16px}
+.findrow{display:grid;grid-template-columns:minmax(0,1fr) 170px 150px auto;gap:8px;background:#fff;border-radius:16px;padding:8px}
+.findrow input,.findrow select{border:0;background:#F2F4F9;min-height:48px}
+.findrow .btn{min-width:96px}
+.pops{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pops button{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600;min-height:36px}
+.cats4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:8px}
+.cat4{text-align:left;padding:16px;display:grid;gap:4px;color:var(--ink);border:1px solid var(--line)}
+.cat4 svg{color:var(--blue);margin-bottom:4px}
+.cat4 b{font-family:Urbanist,Inter,system-ui,sans-serif;font-size:19px}
+.cat4 small{color:var(--muted);font-size:13px}
+.cat4 span{font-size:12.5px;color:var(--blue);font-weight:700}
+.cat4.on{border:2px solid var(--blue);background:var(--blue-soft)}
+.reshead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 12px;scroll-margin-top:12px}
+.reshead h2{font-size:22px}
+.resgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
+.restack{display:grid;gap:14px}
+.dir3{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.rc{padding:16px;position:relative}
+.rc.best{border:2px solid var(--blue);box-shadow:0 8px 24px rgba(47,91,234,.12)}
+.bestlbl{position:absolute;top:-11px;left:16px;background:var(--blue);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
+.rchead{display:flex;gap:12px;align-items:center}
+.rchead h3{font-size:18px}.rchead small{color:var(--muted);font-size:13px}
+.rc.best .rchead h3{font-size:22px}
+.from{text-align:right;font-size:13px;white-space:nowrap}.from b{color:var(--blue)}.from small{color:var(--muted)}
+.whys{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.whys span{font-size:12.5px;font-weight:600;background:var(--blue-soft);color:var(--blue);border-radius:999px;padding:3px 9px}
+.tslots{display:flex;gap:8px;flex-wrap:wrap}
+.tslot{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:6px 10px;text-align:center;min-height:48px;min-width:78px}
+.tslot b{display:block;font-size:14px;font-variant-numeric:tabular-nums}.tslot small{font-size:11px;color:var(--muted)}
+.tslot:hover{border-color:var(--blue)}
+@media (max-width:960px){.cats4{grid-template-columns:repeat(2,minmax(0,1fr))}.resgrid{grid-template-columns:1fr}}
+@media (max-width:600px){.findrow{grid-template-columns:1fr 1fr}.findrow input{grid-column:1/-1}.findrow .btn{grid-column:1/-1}}
 .aibox{display:flex;flex-direction:column;overflow:hidden;padding:0}
 .aichat{max-height:min(620px,70vh);min-height:380px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--full)}
 .bb.ai{background:#fff;align-self:flex-start;border-top-left-radius:2px;max-width:92%;white-space:normal}
@@ -470,9 +505,9 @@ let toastT;function toast(t){const el=$('#toast');el.textContent=t;el.classList.
 
 /* ---------------- language (customer app) ---------------- */
 const TX={
- en:{find:'Find a place to book',search:'Search businesses or areas',all:'All',sport:'Sports',barber:'Barbershops',gaming:'Gaming',salon:'Salons',from:'from',book:'Book',my:'My bookings',choose:'Choose',dt:'Date & time',det:'Your details',pay:'Payment',done:'Confirmed',cont:'Continue',back:'Back',paynow:'Pay now',players:'Number of players',avail:'Live availability',full:'Full · join waitlist',wl:'Join waitlist',left:'spots left',name:'Full name',mobile:'Mobile (WhatsApp)',total:'Total',back2:'All businesses',upcoming:'Upcoming',cancel:'Cancel booking',stamps:'Loyalty stamps',nobk:'No bookings yet. Find a place to book.'},
- bm:{find:'Cari tempat untuk ditempah',search:'Cari perniagaan atau kawasan',all:'Semua',sport:'Sukan',barber:'Kedai gunting',gaming:'Permainan',salon:'Salun',from:'dari',book:'Tempah',my:'Tempahan saya',choose:'Pilih',dt:'Tarikh & masa',det:'Butiran anda',pay:'Bayaran',done:'Disahkan',cont:'Teruskan',back:'Kembali',paynow:'Bayar sekarang',players:'Bilangan pemain',avail:'Kekosongan semasa',full:'Penuh · senarai menunggu',wl:'Sertai senarai menunggu',left:'tempat lagi',name:'Nama penuh',mobile:'Telefon (WhatsApp)',total:'Jumlah',back2:'Semua perniagaan',upcoming:'Akan datang',cancel:'Batal tempahan',stamps:'Setem kesetiaan',nobk:'Tiada tempahan lagi. Cari tempat untuk ditempah.'},
- zh:{find:'查找预约场所',search:'搜索商家或地区',all:'全部',sport:'运动',barber:'理发店',gaming:'游戏',salon:'美发沙龙',from:'起',book:'预约',my:'我的预约',choose:'选择',dt:'日期和时间',det:'您的资料',pay:'付款',done:'已确认',cont:'继续',back:'返回',paynow:'立即付款',players:'玩家人数',avail:'实时空位',full:'已满 · 加入候补',wl:'加入候补名单',left:'个空位',name:'全名',mobile:'手机 (WhatsApp)',total:'总计',back2:'所有商家',upcoming:'即将到来',cancel:'取消预约',stamps:'积分印章',nobk:'还没有预约。找个地方预约吧。'}
+ en:{find:'Find a place to book',search:'Search businesses or areas',all:'All',sport:'Sports',barber:'Barbershops',gaming:'Gaming',salon:'Salons',from:'from',book:'Book',my:'My bookings',choose:'Choose',dt:'Date & time',det:'Your details',pay:'Payment',done:'Confirmed',cont:'Continue',back:'Back',paynow:'Pay now',players:'Number of players',avail:'Live availability',full:'Full · join waitlist',wl:'Join waitlist',left:'spots left',name:'Full name',mobile:'Mobile (WhatsApp)',total:'Total',back2:'All businesses',upcoming:'Upcoming',cancel:'Cancel booking',stamps:'Loyalty stamps',nobk:'No bookings yet. Find a place to book.',heroH:'Book futsal, a fade, a PS5 room or your salon in seconds',heroP:'Tell us what you want. We find the best place with a free slot.',heroPh:'Try “futsal tonight Cheras” or “skin fade Subang”',where:'Where',when:'When',anywhere:'Anywhere',anytime:'Any time',today:'Today',tonight:'Tonight',tomorrow:'Tomorrow',weekend:'This weekend',findBtn:'Find',places:'places',matches:'matches for',clear:'Clear',best:'Best match',more:'More good options',alsoTry:'You might also like',nextFree:'Next free',allTimes:'See all times',noFree:'No free slot in that time. Try another time.',noMatch:'Nothing matches yet. Try another search or area.',in:'In',freeSoon:'Free soon',freeW:'Free',popular:'Popular',groups:'Great for groups',secTonight:'Free tonight',secDeals:'Off-peak deals',secPop:'Popular this week',bookedWeek:'booked last week'},
+ bm:{find:'Cari tempat untuk ditempah',search:'Cari perniagaan atau kawasan',all:'Semua',sport:'Sukan',barber:'Kedai gunting',gaming:'Permainan',salon:'Salun',from:'dari',book:'Tempah',my:'Tempahan saya',choose:'Pilih',dt:'Tarikh & masa',det:'Butiran anda',pay:'Bayaran',done:'Disahkan',cont:'Teruskan',back:'Kembali',paynow:'Bayar sekarang',players:'Bilangan pemain',avail:'Kekosongan semasa',full:'Penuh · senarai menunggu',wl:'Sertai senarai menunggu',left:'tempat lagi',name:'Nama penuh',mobile:'Telefon (WhatsApp)',total:'Jumlah',back2:'Semua perniagaan',upcoming:'Akan datang',cancel:'Batal tempahan',stamps:'Setem kesetiaan',nobk:'Tiada tempahan lagi. Cari tempat untuk ditempah.',heroH:'Tempah futsal, gunting rambut, bilik PS5 atau salun dalam beberapa saat',heroP:'Beritahu apa yang anda mahu. Kami cari tempat terbaik yang masih kosong.',heroPh:'Cuba “futsal malam ini Cheras” atau “fade Subang”',where:'Di mana',when:'Bila',anywhere:'Mana-mana',anytime:'Bila-bila masa',today:'Hari ini',tonight:'Malam ini',tomorrow:'Esok',weekend:'Hujung minggu ini',findBtn:'Cari',places:'tempat',matches:'padanan untuk',clear:'Kosongkan',best:'Padanan terbaik',more:'Pilihan lain',alsoTry:'Anda mungkin suka',nextFree:'Kosong seterusnya',allTimes:'Lihat semua masa',noFree:'Tiada slot kosong pada masa itu. Cuba masa lain.',noMatch:'Tiada padanan. Cuba carian atau kawasan lain.',in:'Di',freeSoon:'Kosong tidak lama lagi',freeW:'Kosong',popular:'Popular',groups:'Sesuai untuk kumpulan',secTonight:'Kosong malam ini',secDeals:'Tawaran waktu lapang',secPop:'Popular minggu ini',bookedWeek:'tempahan minggu lepas'},
+ zh:{find:'查找预约场所',search:'搜索商家或地区',all:'全部',sport:'运动',barber:'理发店',gaming:'游戏',salon:'美发沙龙',from:'起',book:'预约',my:'我的预约',choose:'选择',dt:'日期和时间',det:'您的资料',pay:'付款',done:'已确认',cont:'继续',back:'返回',paynow:'立即付款',players:'玩家人数',avail:'实时空位',full:'已满 · 加入候补',wl:'加入候补名单',left:'个空位',name:'全名',mobile:'手机 (WhatsApp)',total:'总计',back2:'所有商家',upcoming:'即将到来',cancel:'取消预约',stamps:'积分印章',nobk:'还没有预约。找个地方预约吧。',heroH:'几秒钟预约足球场、理发、PS5 包厢或美发沙龙',heroP:'告诉我们您想要什么，我们帮您找到有空位的最佳地点。',heroPh:'试试“今晚 futsal Cheras”或“fade Subang”',where:'地点',when:'时间',anywhere:'任何地点',anytime:'任何时间',today:'今天',tonight:'今晚',tomorrow:'明天',weekend:'本周末',findBtn:'搜索',places:'家',matches:'个结果：',clear:'清除',best:'最佳推荐',more:'更多好选择',alsoTry:'您可能也喜欢',nextFree:'最近空位',allTimes:'查看所有时间',noFree:'该时段没有空位，请换个时间。',noMatch:'暂无结果，请换个搜索或地区。',in:'位于',freeSoon:'即将有空位',freeW:'有空位',popular:'热门',groups:'适合团体',secTonight:'今晚有空位',secDeals:'非高峰优惠',secPop:'本周热门',bookedWeek:'上周预约'}
 };
 let LANG='en';const t=k=>TX[LANG][k]||TX.en[k];
 
@@ -522,6 +557,30 @@ const TN={
    products:[{id:'p1',name:'Repair hair mask',price:68,cost:28,qty:9,re:4},{id:'p2',name:'Argan oil serum',price:55,cost:21,qty:3,re:4},{id:'p3',name:'Colour-safe shampoo',price:48,cost:19,qty:14,re:5},{id:'p4',name:'Heat protect spray',price:42,cost:16,qty:7,re:4}],
    on:Object.assign({},ALLON)}
 };
+/* more businesses listed on BookItLah, so customers have real choices */
+(function(){
+ const mk=(id,name,area,ind,sub,color,lanes,items,kw,o)=>{const T=JSON.parse(JSON.stringify(IND[ind]));const ini=name.replace(/[^A-Za-z ]/g,'').split(/\s+/).filter(Boolean).map(s=>s[0]).join('').slice(0,2).toUpperCase();
+  TN[id]=Object.assign(T,{id,slug:id,name,area,sub,kw,ini,color,plan:'Growth',owner:'owner@'+id+'.my',listed:true,lanes,items,addons:[],pc:{up:15,down:15},
+   staff:T.model==='staff'?lanes.map(n=>({name:n,role:T.staff[0].role,base:1700,svc:30,prod:10})):T.staff,on:Object.assign({},ALLON,{pricing:1})},o||{})};
+ const H=(p,d)=>[{id:'1',name:'1 hour',desc:d||'Per court',price:p,dur:60},{id:'2',name:'2 hours',desc:d||'Per court',price:p*2,dur:120}];
+ mk('smash','Smash Arena Badminton','Petaling Jaya','sport','badminton','#0E7490',['Court 1','Court 2','Court 3','Court 4'],H(25),'badminton court shuttle',{tag:'Badminton courts',peakAdd:5,open:420});
+ mk('shuttlehub','Shuttle Hub Cheras','Cheras','sport','badminton','#0369A1',['Court 1','Court 2','Court 3'],H(22),'badminton court shuttle',{tag:'Badminton courts',peakAdd:5});
+ mk('picklepoint','Pickle Point Bangsar','Bangsar','sport','pickleball','#15803D',['Court 1','Court 2','Court 3'],H(60),'pickleball paddle court',{tag:'Pickleball courts',peakAdd:15});
+ mk('goalzone','Goal Zone Futsal','Puchong','sport','futsal','#B91C1C',['Court A','Court B','Court C','Court D'],H(65),'futsal court bola soccer football',{tag:'Futsal courts',peakAdd:25});
+ mk('arena5','Arena 5 Futsal','Subang Jaya','sport','futsal','#C2410C',['Pitch 1','Pitch 2'],H(80,'Premium turf'),'futsal court bola soccer football',{tag:'Futsal, premium turf',peakAdd:30});
+ mk('faderoom','The Fade Room','Bangsar','barber','barber','#111827',['Amir','Ken'],[{id:'f',name:'Skin fade',desc:'30 min',price:45,dur:30},{id:'b',name:'Haircut + beard',desc:'60 min',price:65,dur:60}],'barber haircut fade shave beard gunting',{tag:'Barbershop'});
+ mk('unclelim','Uncle Lim Barber','Cheras','barber','barber','#475569',['Lim','Ah Seng'],[{id:'h',name:'Haircut',desc:'30 min',price:18,dur:30},{id:'s',name:'Shave',desc:'30 min',price:15,dur:30}],'barber haircut shave gunting classic',{tag:'Classic barber'});
+ mk('gentden',"Gentleman's Den",'Petaling Jaya','barber','barber','#1E3A8A',['Rizal','Dev','Marcus'],[{id:'h',name:'Haircut',desc:'30 min',price:40,dur:30},{id:'b',name:'Cut + hot towel shave',desc:'60 min',price:75,dur:60}],'barber haircut fade shave beard gunting',{tag:'Barbershop'});
+ mk('levelup','Level Up PS5 Lounge','Cheras','gaming','ps5','#6D28D9',['PS5 Room 1','PS5 Room 2','PS5 Room 3'],H(25,'Per room, up to 4 players'),'ps5 playstation console fifa game gaming',{tag:'PS5 rooms',peakAdd:5});
+ mk('vrtual','VRtual Zone','Bangsar','gaming','vr','#9333EA',['VR Bay 1','VR Bay 2'],H(45,'Per bay'),'vr virtual reality game gaming',{tag:'VR arcade',peakAdd:10});
+ mk('pixelpods','Pixel Pods PC Cafe','Subang Jaya','gaming','pc','#4338CA',['Pod A (5 PCs)','Pod B (5 PCs)','Pod C (5 PCs)'],H(35,'Per pod of 5 PCs'),'pc computer esports valorant dota game gaming',{tag:'PC gaming pods',peakAdd:5});
+ mk('luna','Luna Hair & Colour','Petaling Jaya','salon','salon','#BE185D',['Sara','Hui Min'],[{id:'c',name:'Cut & style',desc:'60 min',price:80,dur:60},{id:'k',name:'Full colour',desc:'2 hours',price:260,dur:120}],'salon hair colour cut rambut',{tag:'Hair salon',deposit:0.3});
+ mk('nailedit','Nailed It Studio','Subang Jaya','salon','nails','#DB2777',['Tina','Ain'],[{id:'g',name:'Gel manicure',desc:'60 min',price:60,dur:60},{id:'p',name:'Pedicure',desc:'60 min',price:70,dur:60}],'nails nail manicure pedicure kuku gel salon',{tag:'Nail salon'});
+ mk('kasih','Kasih Beauty Salon','Cheras','salon','salon','#A21CAF',['Kak Ros','Nurul'],[{id:'c',name:'Haircut',desc:'30 min',price:35,dur:30},{id:'t',name:'Hair treatment',desc:'60 min',price:90,dur:60}],'salon hair cut treatment rambut',{tag:'Hair salon'});
+ Object.assign(TN.kick,{sub:'futsal',kw:'futsal court bola soccer football'});Object.assign(TN.kapten,{sub:'barber',kw:'barber haircut fade shave beard gunting'});
+ Object.assign(TN.respawn,{sub:'ps5',kw:'ps5 pc vr playstation console game gaming'});Object.assign(TN.nova,{sub:'laser',kw:'laser tag party team birthday game gaming'});Object.assign(TN.bloom,{sub:'salon',kw:'salon hair colour cut treatment rambut'});
+})();
+
 const ON=(tn,f)=>has(tn,f)&&!!tn.on[f];
 
 let READY=false;
@@ -541,8 +600,9 @@ function basePrice(tn,item,start,pax,ds){
  if(tn.model==='resource'){let tot=0;for(let m=start;m<start+item.dur;m+=60)tot+=item.price/(item.dur/60)+(fx&&m>=1080?tn.peakAdd:0);return tot}
  return item.price;
 }
-function laneFree(tid,ds,lane,s,d){return !BK.some(x=>x.t===tid&&x.date===ds&&x.lane===lane&&live(x)&&overlap(x,s,d))}
-function paxUsed(tid,ds,s,d){let max=0;for(let m=s;m<s+d;m+=30){let u=0;for(const x of BK)if(x.t===tid&&x.date===ds&&live(x)&&overlap(x,m,30))u+=x.pax;max=Math.max(max,u)}return max}
+const BKI=new Map();let BKN=0;function bkDay(tid,ds){while(BKN<BK.length){const x=BK[BKN++];const k=x.t+'|'+x.date;let a=BKI.get(k);if(!a)BKI.set(k,a=[]);a.push(x)}return BKI.get(tid+'|'+ds)||[]}
+function laneFree(tid,ds,lane,s,d){return !bkDay(tid,ds).some(x=>x.lane===lane&&live(x)&&overlap(x,s,d))}
+function paxUsed(tid,ds,s,d){let max=0;const D=bkDay(tid,ds);for(let m=s;m<s+d;m+=30){let u=0;for(const x of D)if(live(x)&&overlap(x,m,30))u+=x.pax;max=Math.max(max,u)}return max}
 function seedTenant(tn){
  for(let di=-20;di<7;di++){
   const d=new Date(today);d.setDate(d.getDate()+di);const ds=iso(d);
@@ -607,7 +667,7 @@ const pTag=p=>p>0?'Peak +'+p+'%':p<0?'Off-peak −'+(-p)+'%':'';
 const ADD=tn=>tn.addons&&tn.on.addons?tn.addons:[];
 
 /* ---------------- state ---------------- */
-const S={view:'app',app:{screen:'home',q:'',cat:'all',tid:null},F:null,O:{tid:null,tab:'overview',ddate:TODAY},yearly:false,wiz:null,W:null,FILL:{},QS:{},disc:15};
+const S={view:'app',app:{screen:'home',q:'',cat:'all',tid:null,area:'any',when:'any'},F:null,O:{tid:null,tab:'overview',ddate:TODAY},yearly:false,wiz:null,W:null,FILL:{},QS:{},disc:15};
 function newFlow(tid){const tn=TN[tid];const first=nowMin()>tn.close-90?iso(dayList[1]):TODAY;S.F={tid,step:0,item:tn.items[Math.min(1,tn.items.length-1)],date:first,start:null,lane:-1,pax:tn.model==='group'?4:1,name:ME.name,phone:ME.phone,waiver:false,method:'FPX',split:false,splitN:4,wl:null,last:null,ao:[]}}
 
 /* ---------------- customer app ---------------- */
@@ -616,17 +676,88 @@ function bizCard(tn){
  return `<button class="biz" data-open="${tn.id}"><div class="top2"><div class="logo" style="background:${tn.color}">${esc(tn.ini)}</div><div><h3>${esc(tn.name)} ${tn.fresh?'<span class="newtag">New</span>':''}</h3><small>${esc(tn.tag)} · ${esc(tn.area)}</small></div></div>
  <div class="meta"><span>${t('from')} <b>${rm(minp)}</b> ${esc(tn.unit)}</span><span class="badge">${t('book')}</span></div></button>`;
 }
+/* ---------------- customer front screen: discover and get recommendations ---------------- */
+const SUBS=[['futsal','Futsal','sport',['futsal','bola','soccer','football']],['badminton','Badminton','sport',['badminton','shuttle','badmin']],['pickleball','Pickleball','sport',['pickleball','pickle']],
+ ['barber','Barber','barber',['barber','fade','haircut','gunting','shave','beard','cukur','trim','理发']],['ps5','PS5','gaming',['ps5','playstation','console','fifa']],['pc','PC gaming','gaming',['pc','computer','esports','valorant','dota']],['vr','VR','gaming',['vr','virtual']],['laser','Laser tag','gaming',['laser','paintball']],
+ ['salon','Hair salon','salon',['salon','hair','rambut','colour','color','rebonding','treatment','美发']],['nails','Nails','salon',['nail','manicure','pedicure','kuku','gel','美甲']]];
+const CATW=[['sport',['sport','sukan','court','gelanggang','运动']],['gaming',['gaming','game','permainan','游戏']],['barber',['barbershop']],['salon',['beauty','kecantikan']]].map(([c,w])=>[c,Array.isArray(w)?w:[w]]);
+const AREAS=()=>[...new Set(Object.values(TN).map(x=>x.area))].sort();
+const AREA_ALIAS={pj:'Petaling Jaya',subang:'Subang Jaya',ss15:'Subang Jaya'};
+function parseQ(raw){const l=' '+raw.toLowerCase()+' ';const r={sub:null,cat:null,area:null,when:null,pax:null,words:[]};
+ for(const [k,,c,w] of SUBS)if(w.some(x=>l.includes(x))){r.sub=k;r.cat=c;break}
+ if(!r.cat)for(const [c,w] of CATW)if(w.some(x=>l.includes(x))){r.cat=c;break}
+ for(const a of AREAS())if(l.includes(a.toLowerCase())||l.includes(a.toLowerCase().split(' ')[0]+' ')){r.area=a;break}
+ if(!r.area)for(const [k,a] of Object.entries(AREA_ALIAS))if(l.includes(' '+k+' ')||l.includes(' '+k)){r.area=a;break}
+ if(/tonight|malam ini|malam|今晚/.test(l))r.when='tonight';else if(/tomorrow|esok|明天/.test(l))r.when='tomorrow';else if(/weekend|hujung minggu|周末|saturday|sunday|sabtu|ahad/.test(l))r.when='weekend';else if(/today|now|hari ini|sekarang|今天/.test(l))r.when='today';
+ const px=l.match(/(\d{1,2})\s*(pax|people|orang|players|pemain|person|人|kawan|friends)/);if(px)r.pax=+px[1];
+ r.words=raw.toLowerCase().split(/\s+/).filter(w=>w.length>2);return r}
+function winOf(w){const t0=TODAY,t1=iso(dayList[1]);
+ if(w==='today')return[[t0,0,1440]];if(w==='tonight')return[[t0,1080,1440]];if(w==='tomorrow')return[[t1,0,1440]];
+ if(w==='weekend'){const o=dayList.filter(d=>d.getDay()===6||d.getDay()===0).slice(0,2).map(d=>[iso(d),0,1440]);return o}
+ return[[t0,0,1440],[t1,0,1440],[iso(dayList[2]),0,1440]]}
+function nextSlots(tn,w,pax,n){const out=[];const item=tn.items[0];
+ for(const [ds,a,b] of winOf(w)){const F={item,date:ds,pax:tn.model==='group'?Math.max(2,Math.min(20,pax||4)):1,lane:-1};
+  for(let m=Math.max(tn.open,a);m<Math.min(tn.close,b)&&out.length<(n||3);m+=tn.step){const i=slotInfo(F,tn,m);if(i.ok)out.push({ds,m,p:i.p||0})}
+  if(out.length>=(n||3))break}
+ return out}
+const WHEN_L=()=>({any:t('anytime'),today:t('today'),tonight:t('tonight'),tomorrow:t('tomorrow'),weekend:t('weekend')});
+const wk=(()=>{const d=new Date(today);d.setDate(d.getDate()-7);return iso(d)})();
+const popular=tn=>BK.filter(x=>x.t===tn.id&&x.date>=wk&&x.date<TODAY&&live(x)).length;
+function recommend(A){const q=parseQ(A.q);const area=A.area!=='any'?A.area:q.area;const when=A.when!=='any'?A.when:(q.when||'any');
+ const L=Object.values(TN).map(tn=>{let s=0;const why=[];
+  if(q.sub){if(tn.sub===q.sub){s+=60;why.push((SUBS.find(x=>x[0]===q.sub)||[])[1])}else if(tn.cat===q.cat)s+=15;else s-=100}
+  else if(q.cat||A.cat!=='all'){const c=q.cat||A.cat;if(tn.cat===c){s+=40;why.push(t(c))}else s-=100}
+  else if(A.q.trim()){const hay=(tn.name+' '+tn.tag+' '+tn.area+' '+(tn.kw||'')).toLowerCase();const hit=q.words.filter(w=>hay.includes(w)).length;if(hit){s+=20*hit}else s-=100}
+  if(area){if(tn.area===area){s+=30;why.push(t('in')+' '+area)}else s-=10}
+  const sl=nextSlots(tn,when,q.pax);if(sl.length){s+=20;why.push(when==='any'?t('freeSoon'):t('freeW')+' '+WHEN_L()[when].toLowerCase())}else s-=25;
+  const deal=sl.find(x=>x.p<0);if(deal){s+=6;why.push(pTag(deal.p))}
+  const pop=popular(tn);s+=Math.min(10,pop/15);if(pop>=60)why.push(t('popular'));
+  if(tn.model==='group'&&q.pax&&q.pax>=6){s+=8;why.push(t('groups'))}
+  return{tn,s,why,sl,pop}}).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
+ return{q,area,when,L}}
+const ICON={sport:'<circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 9l5 3.6-2 6h-6l-2-6z" fill="currentColor"/>',
+ barber:'<circle cx="9" cy="22" r="4" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="23" cy="22" r="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 19L24 5M20 19L8 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+ gaming:'<rect x="3" y="10" width="26" height="14" rx="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10 14v6M7 17h6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="21" cy="15.5" r="1.8" fill="currentColor"/><circle cx="24.5" cy="19" r="1.8" fill="currentColor"/>',
+ salon:'<circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M18 9.5h9v5h-9M10 19l-1.5 9h5L15 19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>'};
+const CATDESC={sport:'Futsal · Badminton · Pickleball',barber:'Fades · Beard · Shaves',gaming:'PS5 · PC · VR · Laser tag',salon:'Hair · Colour · Nails'};
+function slotBtns(tn,sl){return sl.length?sl.map(x=>`<button class="tslot" data-pick="${tn.id}|${x.ds}|${x.m}"><b>${hm(x.m)}</b><small>${x.ds===TODAY?t('today'):dayLabel(x.ds)}${x.p<0?' · '+pTag(x.p).replace('Off-peak ',''):''}</small></button>`).join(''):`<span class="foot" style="margin:0">${t('noFree')}</span>`}
+function recCard(r,best){const tn=r.tn,minp=Math.min(...tn.items.map(i=>i.price));
+ return `<div class="card rc ${best?'best':''}">${best?`<span class="bestlbl">${t('best')}</span>`:''}<div class="rchead"><div class="logo" style="background:${tn.color}">${esc(tn.ini)}</div><div style="flex:1"><h3>${esc(tn.name)}</h3><small>${esc(tn.tag)} · ${esc(tn.area)}</small></div><span class="from">${t('from')} <b>${rm(minp)}</b><br><small>${esc(tn.unit)}</small></span></div>
+ ${r.why.length?`<div class="whys">${r.why.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}
+ <div class="lbl" style="margin:10px 0 6px">${t('nextFree')}</div><div class="tslots">${slotBtns(tn,r.sl)}</div>
+ <button class="btn ghost" data-open="${tn.id}" style="margin-top:12px;width:100%">${t('allTimes')}</button></div>`}
+function renderHome(A){
+ const hasQ=A.q.trim()||A.area!=='any'||A.when!=='any'||A.cat!=='all';
+ const pops=['futsal tonight Cheras','skin fade Subang','PS5 room for 4 people','hair colour Bangsar','badminton tomorrow','pickleball this weekend','laser tag 12 players'];
+ const hero=`<section class="hero2"><h1>${t('heroH')}</h1><p>${t('heroP')}</p>
+ <form id="findform" class="findrow"><input id="fq" value="${esc(A.q)}" placeholder="${t('heroPh')}" aria-label="${t('heroPh')}" autocomplete="off">
+ <select id="farea" aria-label="${t('where')}"><option value="any">${t('anywhere')}</option>${AREAS().map(a=>`<option ${A.area===a?'selected':''}>${esc(a)}</option>`).join('')}</select>
+ <select id="fwhen" aria-label="${t('when')}">${Object.entries(WHEN_L()).map(([k,v])=>`<option value="${k}" ${A.when===k?'selected':''}>${v}</option>`).join('')}</select>
+ <button class="btn">${t('findBtn')}</button></form>
+ <div class="pops">${pops.map(p=>`<button data-pop="${esc(p)}">${esc(p)}</button>`).join('')}</div></section>`;
+ const tiles=`<div class="cats4">${['sport','barber','gaming','salon'].map(c=>`<button class="card cat4 ${A.cat===c?'on':''}" data-cat="${A.cat===c?'all':c}"><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true">${ICON[c]}</svg><b>${t(c)}</b><small>${CATDESC[c]}</small><span>${Object.values(TN).filter(x=>x.cat===c).length} ${t('places')}</span></button>`).join('')}</div>`;
+ if(hasQ){const R=recommend(A);const lbl=[A.q.trim()&&'“'+A.q.trim()+'”',R.area,R.when!=='any'&&WHEN_L()[R.when].toLowerCase(),A.cat!=='all'&&!A.q.trim()&&t(A.cat)].filter(Boolean).join(' · ');
+  const top=R.L[0],rest=R.L.slice(1,7);const also=top?Object.values(TN).filter(x=>x.cat===top.tn.cat&&x.sub!==top.tn.sub&&!R.L.slice(0,7).some(r=>r.tn===x)).slice(0,3):[];
+  return hero+tiles+`<div class="reshead"><h2>${R.L.length} ${t('matches')} ${esc(lbl)}</h2><button class="mini" data-clear>${t('clear')}</button></div>
+  ${top?`<div class="resgrid">${recCard(top,1)}<div class="restack">${rest.slice(0,2).map(r=>recCard(r)).join('')}</div></div>${rest.length>2?`<h2 class="sec">${t('more')}</h2><div class="dir3">${rest.slice(2).map(r=>recCard(r)).join('')}</div>`:''}
+  ${also.length?`<h2 class="sec">${t('alsoTry')}</h2><div class="dir3">${also.map(x=>recCard({tn:x,why:[x.tag],sl:nextSlots(x,'any',R.q.pax)})).join('')}</div>`:''}`:`<div class="card empty">${t('noMatch')}</div>`}`}
+ const all=Object.values(TN);
+ const tonight=all.map(tn=>({tn,sl:nextSlots(tn,'tonight',null,2)})).filter(x=>x.sl.length).sort((a,b)=>popular(b.tn)-popular(a.tn)).slice(0,6);
+ const deals=all.filter(tn=>ON(tn,'pricing')).map(tn=>{const sl=nextSlots(tn,'any',null,8).filter(x=>x.p<0).slice(0,2);return{tn,sl}}).filter(x=>x.sl.length).slice(0,6);
+ const pop=all.slice().sort((a,b)=>popular(b)-popular(a)).slice(0,6);
+ const row=(title,items)=>items.length?`<h2 class="sec">${title}</h2><div class="dir3">${items.join('')}</div>`:'';
+ return hero+tiles+row(t('secTonight'),tonight.map(x=>recCard({tn:x.tn,why:[t('freeW')+' '+t('tonight').toLowerCase()],sl:x.sl})))
+  +row(t('secDeals'),deals.map(x=>recCard({tn:x.tn,why:[pTag(x.sl[0].p)],sl:x.sl})))
+  +row(t('secPop'),pop.map(tn=>recCard({tn,why:[popular(tn)+' '+t('bookedWeek')],sl:nextSlots(tn,'any',null,3)})))
+  +`<p class="foot">Sample businesses for the demo. Each business owner only sees their own dashboard.</p>`;
+}
+
 function renderApp(){
  const A=S.app;
  const tabs=`<div class="chips" style="margin-bottom:16px"><button class="chip" data-ascreen="home" aria-pressed="${A.screen!=='mine'}">${t('find')}</button><button class="chip" data-ascreen="mine" aria-pressed="${A.screen==='mine'}">${t('my')} · ${ME.name}</button></div>`;
  if(A.screen==='mine')return tabs+renderMine();
  if(A.screen==='biz')return renderFlow();
- const cats=[['all',t('all')],['sport',t('sport')],['barber',t('barber')],['gaming',t('gaming')],['salon',t('salon')]];
- const q=A.q.toLowerCase();
- const list=Object.values(TN).filter(tn=>(A.cat==='all'||tn.cat===A.cat)&&(!q||(tn.name+' '+tn.area+' '+tn.tag).toLowerCase().includes(q)));
- return tabs+`<div class="search"><input id="q" placeholder="${t('search')}" value="${esc(A.q)}" aria-label="${t('search')}"><div class="chips">${cats.map(c=>`<button class="chip" data-cat="${c[0]}" aria-pressed="${A.cat===c[0]}">${c[1]}</button>`).join('')}</div></div>
- <div class="dir">${list.map(bizCard).join('')||`<div class="card empty">No businesses match “${esc(A.q)}”.</div>`}</div>
- <p class="foot">Customers see every business on BookItLah. Each business owner only sees their own.</p>`;
+ return tabs+renderHome(A);
 }
 function slotInfo(F,tn,m){
  const d=F.item.dur;
@@ -747,7 +878,7 @@ function waHandle(v){const W=S.W,tn=TN[W.tid],c=W.ctx,st=W.stage,l=v.toLowerCase
  if(/^(hi|hello|hai|helo|hey|menu|你好|start)\b/.test(l)){W.stage='menu';return waSay('Hi again! What would you like to do?',MENU)}
  waSay('Sorry, I did not catch that. Tap an option below, or type BOOK to start.',W.prev&&W.prev.length?W.prev:MENU)}
 function renderWA(){
- const list=Object.values(TN).filter(WA_OK);
+ const list=Object.values(TN).filter(x=>WA_OK(x)&&!x.listed);
  if(!list.length)return `<div class="card empty">No business has WhatsApp booking switched on.</div>`;
  if(!S.W||!TN[S.W.tid]||!WA_OK(TN[S.W.tid]))waReset(list[0].id);
  const W=S.W,tn=TN[W.tid];
@@ -900,7 +1031,7 @@ function renderHQ(){
 
 /* ---------------- pitch notes for the salesperson ---------------- */
 const PITCH={
- app:['Open on a real booking: pick Double Combat, a time and pay. Under a minute.','Point at the live availability and the off-peak badges: prices follow demand.','Switch the language to BM or 中文 in one tap.'],
+ app:['Type what the prospect\'s own customers would search, e.g. "futsal tonight Cheras". Their kind of business comes up as Best match with free times.','Tap a time to jump straight into booking.','Open on a real booking: pick Double Combat, a time and pay. Under a minute.','Point at the live availability and the off-peak badges: prices follow demand.','Switch the language to BM or 中文 in one tap.'],
  whatsapp:['"Your customers already WhatsApp you. Now that chat takes the booking and the deposit for you."','Type "nak book" to show it understands Malay.','After paying, open the owner dashboard: the booking is already there.'],
  'business:overview':['Lead with the blue banner: money BookItLah brought back this month.','"Name another booking system that tells you how much it earned you."'],
  'business:recovered':['Every ringgit here was a cancellation, quiet hour or lapsed regular turned into a paid booking.','The estimate is kept separate, so the headline is honest. Owners trust that.'],
@@ -1100,7 +1231,7 @@ function renderSignin(){
  return `<div class="card signin"><h1>Business sign in</h1><p>Each owner account opens one business. Nothing from other businesses is visible.</p>
  <div class="form" style="grid-template-columns:1fr"><label>Email<input id="em" placeholder="you@business.my" autocomplete="username"></label><label>Password<input id="pw" type="password" placeholder="Demo: any password" autocomplete="current-password"></label></div>
  <button class="btn" id="signin" style="width:100%;margin-top:14px">Sign in</button><div class="err" id="serr"></div>
- <div class="lbl">Demo owner accounts</div><div class="demoacc">${Object.values(TN).map(tn=>`<button data-as="${tn.id}"><span><b>${esc(tn.name)}</b><br><small>${esc(tn.owner)}</small></span><span class="badge">${tn.plan}</span></button>`).join('')}</div>
+ <div class="lbl">Demo owner accounts</div><div class="demoacc">${Object.values(TN).filter(x=>!x.listed).map(tn=>`<button data-as="${tn.id}"><span><b>${esc(tn.name)}</b><br><small>${esc(tn.owner)}</small></span><span class="badge">${tn.plan}</span></button>`).join('')}</div>
  <p class="foot">New business? <a href="#plans" style="color:var(--blue);font-weight:700">Choose a plan and start a free trial</a>.</p></div>`;
 }
 function renderOwner(){
@@ -1289,6 +1420,9 @@ M.addEventListener('click',e=>{
  // customer app
  if(d.ascreen){S.app.screen=d.ascreen;return render()}
  if(d.cat){S.app.cat=d.cat;return render()}
+ if(d.pop){S.app.q=d.pop;S.app.area='any';S.app.when='any';S.app.cat='all';render();const r=document.querySelector('.reshead');if(r)r.scrollIntoView({block:'start',behavior:'smooth'});return}
+ if('clear' in d){Object.assign(S.app,{q:'',area:'any',when:'any',cat:'all'});return render()}
+ if(d.pick){const [tid,ds,m]=d.pick.split('|');S.app.screen='biz';newFlow(tid);const F=S.F;const q=parseQ(S.app.q);if(TN[tid].model==='group'&&q.pax)F.pax=Math.max(2,Math.min(20,q.pax));F.item=TN[tid].items[0];F.date=ds;F.start=+m;F.step=1;render();window.scrollTo(0,0);return}
  if(d.open){S.app.screen='biz';newFlow(d.open);return render()}
  if('home' in d){S.app.screen='home';return render()}
  if('again' in d){newFlow(F.tid);return render()}
@@ -1376,12 +1510,12 @@ M.addEventListener('input',e=>{
  const F=S.F;if(F){if(id==='fname')F.name=e.target.value;if(id==='fphone')F.phone=e.target.value;if(id==='fwaiver')F.waiver=e.target.checked;const n=document.querySelector('[data-next]');if(n)n.disabled=!canNext(F);mbar();const er=$('#ferr');if(er&&canNext(F))er.textContent=''}
  if(e.target.dataset.price!==undefined){const tn=TN[S.O.tid];const v=+e.target.value;if(v>0){tn.items[+e.target.dataset.price].price=v;tn.edited=true}}
 });
-M.addEventListener('submit',e=>{if(e.target.id==='aiform'){e.preventDefault();const v=$('#aiq').value.trim();if(v&&S.AI&&!S.AI.busy){S.AI.focus=true;aiAsk(TN[S.O.tid],v)}return}if(e.target.id==='bossform'){e.preventDefault();const i=$('#bossin');const v=i.value.trim();if(v&&S.B&&!S.B.typing){S.B.focus=true;bossInput(v)}return}if(e.target.id==='waform'){e.preventDefault();const i=$('#wain');const v=i.value.trim();if(v&&S.W&&!S.W.typing){S.W.focus=true;waInput(v)}}});
+M.addEventListener('submit',e=>{if(e.target.id==='findform'){e.preventDefault();S.app.q=$('#fq').value;S.app.area=$('#farea').value;S.app.when=$('#fwhen').value;render();const r=document.querySelector('.reshead');if(r)r.scrollIntoView({block:'start',behavior:'smooth'});return}if(e.target.id==='aiform'){e.preventDefault();const v=$('#aiq').value.trim();if(v&&S.AI&&!S.AI.busy){S.AI.focus=true;aiAsk(TN[S.O.tid],v)}return}if(e.target.id==='bossform'){e.preventDefault();const i=$('#bossin');const v=i.value.trim();if(v&&S.B&&!S.B.typing){S.B.focus=true;bossInput(v)}return}if(e.target.id==='waform'){e.preventDefault();const i=$('#wain');const v=i.value.trim();if(v&&S.W&&!S.W.typing){S.W.focus=true;waInput(v)}}});
 M.addEventListener('change',e=>{if(e.target.id==='posstaff'){S.POS.staff=+e.target.value;return}if(e.target.dataset.svcpct!==undefined){const tn=TN[S.O.tid];tn.staff[+e.target.dataset.svcpct].svc=Math.max(0,Math.min(60,+e.target.value||0));return render()}if(e.target.id==='pcup'||e.target.id==='pcdn'){const tn=TN[S.O.tid];tn.pc[e.target.id==='pcup'?'up':'down']=+e.target.value;return render()}if(e.target.id==='disc'){S.disc=+e.target.value;render()}if(e.target.id==='odate'){S.O.ddate=e.target.value;render()}if(e.target.id==='fwaiver'&&S.F){S.F.waiver=e.target.checked;render()}});
 M.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='code')document.getElementById('checkin').click();if(e.key==='Enter'&&e.target.id==='pw')document.getElementById('signin').click()});
 
 // open mid-use: customer is choosing a laser tag session
-S.app.screen='biz';newFlow('nova');
+newFlow('nova');
 route();
 }
 

@@ -5,6 +5,7 @@ Bookings, counter and staff for sports venues, barbershops, gaming centres and s
 Clickable demo: customer app, WhatsApp booking, business portal and plans. All data is sample data; no payments are taken.
 
 What sets it apart:
+- Customer front screen: search like "futsal tonight Cheras" (English, Malay, Chinese) for a ranked best match with free times; browse by sports, barbershops, gaming and salons
 - AI assistant: yesterday's overview at login and answers to any question from the business's own data (uses Claude inside claude.ai; offline answers elsewhere)
 - Point of sale, staff commission and payroll, stock with low-stock alerts, reports with CSV export, Google Calendar sync
 - Boss on WhatsApp: owners run the business by chat (morning brief, fill, block, revenue)
