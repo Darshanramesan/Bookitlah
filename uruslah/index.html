@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UrusLah mock-up</title>
+<meta name="claude:search" content="Clickable product mock-up of UrusLah by Zylax, a front desk service for salons and small businesses. Play a phone call, a WhatsApp enquiry, a quiet lead or a complaint and watch the booking land in the diary. Also has staff on/off controls and a monthly results page with a missed-call calculator.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#100d2b);--ink:light-dark(#17133d,#f1efff);--soft:light-dark(#5a567c,#b4afd8);--line:light-dark(#dcd8f3,#35305f);--tint:light-dark(#eeebff,#1e1945);--deep:#1d1656;--violet:#5a3df0;--blue:#2f6bff;--pink:#ff5c8a;--link:light-dark(#4a2fd6,#b3a5ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Urbanist,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:24px;line-height:1.15;font-weight:800}h3{font-size:18px;font-weight:700}
+button{font:inherit;font-weight:700;color:inherit;cursor:pointer;min-height:44px;border:0;background:none}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;padding-inline:clamp(16px,3vw,32px)}.soft{color:var(--soft)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--deep);color:#fff}header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding-block:10px}
+.logo{font-size:23px;font-weight:800;letter-spacing:-.02em}.logo small{font-size:14px;font-weight:600;color:#c4bcff;letter-spacing:0;margin-left:6px}
+nav{display:flex;gap:4px;margin-left:auto}nav button{padding:0 14px;border-radius:8px;color:#d9d4ff}nav button[aria-current=page]{background:#fff;color:var(--deep)}
+@media(max-width:560px){nav{margin:0 0 0 -14px}}
+</style>
+<header><div class="wrap"><div class="logo">UrusLah<small>by Zylax</small></div>
+<nav aria-label="Main"><button data-go="today">Today</button><button data-go="staff">Staff</button><button data-go="results">Results</button></nav></div></header>
+
+<main id="today">
+<style>
+.hero{background:var(--violet);color:#fff}.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px 48px;padding-block:clamp(28px,4vw,48px)}
+.hero p{color:#e6e1ff;max-width:46ch;margin-top:12px;font-size:17px}
+.picks{display:grid;gap:8px;margin-top:24px}.picks button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:12px 16px;border-radius:10px;background:#4a2fd6;color:#fff;line-height:1.25}
+.picks button span{font-weight:500;font-size:14px;color:#dcd6ff;text-align:right}.picks button[aria-pressed=true]{background:#fff;color:var(--deep)}.picks button[aria-pressed=true] span{color:#5a567c}
+.talk{background:var(--deep);border-radius:22px;padding:20px;display:flex;flex-direction:column;height:500px}
+.who{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:12px;border-bottom:1px solid #41379a}.who b{font-size:19px}.who span{font-size:14px;color:#c4bcff;text-align:right}
+#lines{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding:14px 2px}
+.b{max-width:84%;padding:9px 13px;border-radius:14px;line-height:1.4;animation:in .25s}.b.c{background:#372c8c;align-self:flex-start;border-bottom-left-radius:3px}.b.u{background:#fff;color:#17133d;align-self:flex-end;border-bottom-right-radius:3px}
+.end{align-self:stretch;text-align:center;font-weight:700;padding:10px;border-radius:10px;background:var(--blue)}.end.miss{background:var(--pink);color:#2a0615}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.ctl{display:flex;gap:8px}.ctl button{flex:1;border-radius:10px;background:#fff;color:var(--deep)}.ctl button+button{background:#372c8c;color:#fff}
+@media(max-width:800px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.talk{height:460px}}
+</style>
+<section class="hero"><div class="wrap">
+<div><h1>Never miss a customer</h1><p>Seri Salon is closed for the night. Pick who gets in touch and see how it is handled.</p><div class="picks" id="picks"></div></div>
+<div class="talk"><div class="who"><b id="name"></b><span id="via"></span></div><div id="lines" aria-live="polite" tabindex="0" aria-label="Conversation"></div><div class="ctl"><button id="play">Play again</button><button id="skip">Skip to end</button></div></div>
+</div></section>
+<style>
+.after{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;padding-block:36px 48px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;margin-bottom:14px}
+.top button{color:var(--link);padding:0}
+.diary{display:grid;grid-template-columns:46px repeat(3,minmax(0,1fr));column-gap:6px}.diary h3{padding-bottom:6px;font-size:16px}
+.hrs,.col{position:relative;height:468px}.hrs span{position:absolute;font-size:13px;color:var(--soft);transform:translateY(-3px)}
+.col{background:repeating-linear-gradient(var(--line) 0 1px,transparent 1px 52px)}
+.ap{position:absolute;inset-inline:0;background:var(--tint);border-radius:7px;padding:5px 8px;font-size:13px;line-height:1.25;overflow:hidden}.ap b{display:block;font-size:14px}
+.ap.new{background:var(--blue);color:#fff;animation:in .4s}
+.phone{background:var(--tint);border-radius:18px;padding:18px;display:grid;gap:10px;align-content:start}.msg{background:var(--bg);border-radius:4px 14px 14px;padding:11px 14px}.msg time{display:block;font-size:13px;color:var(--soft);margin-top:3px}
+@media(max-width:800px){.after{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="wrap after">
+<section><div class="top"><h2>Tuesday’s diary</h2><button id="reset">Clear new bookings</button></div><div class="diary" id="diary"></div><p class="soft" style="font-size:14px;margin-top:10px">Bookings shown in blue came in while the salon was closed. Sample data.</p></section>
+<section><div class="top"><h2>What the owner gets on WhatsApp</h2></div><div class="phone" id="owner" aria-live="polite"></div></section>
+</div>
+</main>
+
+<main id="staff" hidden>
+<style>
+.pad{padding-block:36px 56px}.pad>p{max-width:60ch;margin-top:10px}
+.role{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:8px 32px;align-items:center;padding:22px 0;border-top:1px solid var(--line)}.roles{margin-top:28px;border-bottom:1px solid var(--line)}
+.sw{display:flex;align-items:center;gap:10px;min-width:92px}.sw i{width:50px;height:28px;border-radius:14px;background:var(--soft);position:relative;transition:background .2s}.sw i::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .2s}
+.sw[aria-checked=true] i{background:var(--violet)}.sw[aria-checked=true] i::after{left:25px}
+.rules{margin-top:36px;background:var(--tint);border-radius:18px;padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px 32px}.rules p{color:var(--soft);margin-top:4px}
+@media(max-width:700px){.role{grid-template-columns:minmax(0,1fr) auto}.role p{grid-row:2;grid-column:1/-1}}
+</style>
+<div class="wrap pad"><h1>Your front desk staff</h1><p class="soft">Switch someone off, then go back to Today and play their customer. You will see what the salon loses.</p>
+<div class="roles" id="roles"></div>
+<div class="rules"><div><h3>Says it is an assistant</h3><p>Every call and chat opens by telling the customer they are speaking to the salon’s AI assistant.</p></div><div><h3>Speaks how customers speak</h3><p>Bahasa Malaysia, English, or both in one sentence.</p></div><div><h3>Knows when to stop</h3><p>Complaints, refunds and anything it is unsure about go straight to the owner.</p></div></div></div>
+</main>
+
+<main id="results" hidden>
+<style>
+.bars{display:flex;align-items:flex-end;gap:clamp(2px,.8vw,10px);height:250px;margin-top:28px}.bars div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:13px}.bars i{background:var(--line);border-radius:4px 4px 0 0;margin-top:3px}.bars .out i{background:var(--violet)}.bars .out b{color:var(--link)}.bars span{padding-top:6px;color:var(--soft)}
+.calc{background:var(--deep);color:#fff}.calc .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px 56px;padding-block:40px;align-items:center}
+.calc label{display:grid;grid-template-columns:1fr auto;margin-top:18px;font-weight:600}.calc output{font-weight:800}.calc input{grid-column:1/-1;width:100%;height:44px;margin:0;accent-color:#a897ff}
+.big{font-size:clamp(46px,7vw,84px);font-weight:800;line-height:1;letter-spacing:-.03em}.calc p{color:#d2ccff;margin-top:10px;max-width:44ch}
+@media(max-width:800px){.calc .wrap{grid-template-columns:minmax(0,1fr)}.bars div:nth-child(even) span{visibility:hidden}}
+</style>
+<div class="wrap pad"><h1 id="find"></h1><p class="soft">Customers who called or messaged Seri Salon in December, by hour. Purple is outside opening hours, 10am to 7pm. Sample data.</p><div class="bars" id="bars"></div></div>
+<section class="calc"><div class="wrap"><div><h2>What are missed calls costing you?</h2>
+<label for="calls">Missed calls a week<output id="o1"></output><input type="range" id="calls" min="1" max="60" value="12"></label>
+<label for="rate">Would have booked, out of 10<output id="o2"></output><input type="range" id="rate" min="1" max="10" value="3"></label>
+<label for="spend">Average spend<output id="o3"></output><input type="range" id="spend" min="20" max="500" step="10" value="90"></label></div>
+<div><div class="big" id="lost"></div><p>in bookings lost each month, using your own numbers. This is an estimate, not a promise.</p></div></div></section>
+</main>
+
+<script>{
+const $=i=>document.getElementById(i),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const roles=[
+{id:'phone',n:'Receptionist',d:'Answers every call, checks the diary and books the slot.'},
+{id:'chat',n:'WhatsApp front desk',d:'Replies to messages about prices, times and services, then books.'},
+{id:'chase',n:'Follow-up',d:'Goes back to people who asked but never booked.'}];
+const base=[{s:0,h:10,l:1,n:'Farah',w:'Wash and blow'},{s:0,h:15,l:1,n:'Siti',w:'Haircut'},{s:1,h:12,l:2,n:'Mrs Lim',w:'Perm'},{s:2,h:10,l:2,n:'Devi',w:'Colour'},{s:2,h:17,l:1,n:'Hana',w:'Haircut'}];
+const acts=[
+{r:'phone',n:'Nurul',t:'Calls after closing',via:'Phone call, 9.42pm',at:'9.44pm',x:[
+['u','Hi, Seri Salon. I’m the salon’s AI assistant. Nak book ke, or ada soalan?'],['c','Hi, nak buat haircut and colour. Tuesday 3pm boleh?'],['u','Aina is taken at 3pm Tuesday. 4pm dia free. Okay tak?'],['c','Okay 4 boleh. Berapa ya?'],['u','RM180 for both, about two hours. Nama siapa?'],['c','Nurul.'],['u','Done, Nurul. Tuesday 4pm with Aina. I’ll WhatsApp you a reminder on Monday.']],
+b:{s:0,h:16,l:2,n:'Nurul',w:'Cut and colour',p:180},o:'Nurul called at 9.42pm. Booked cut and colour, Tuesday 4pm with Aina. RM180.'},
+{r:'chat',n:'Jason',t:'Asks the price',via:'WhatsApp, 10.15pm',at:'10.17pm',x:[
+['c','Bro men haircut how much ah'],['u','Hi, this is Seri Salon’s AI assistant. Men’s haircut is RM45, wash included. Want me to book you in?'],['c','Tues morning can?'],['u','Can. Mei is free at 10am or 11am.'],['c','11 la'],['u','Booked. Tuesday 11am with Mei. What name should I put?'],['c','Jason']],
+b:{s:1,h:11,l:1,n:'Jason',w:'Haircut',p:45},o:'Jason messaged at 10.15pm. Booked a haircut, Tuesday 11am with Mei. RM45.'},
+{r:'chase',n:'Priya',t:'Went quiet last week',via:'WhatsApp follow-up, 8.05pm',at:'8.20pm',x:[
+['u','Hi Priya, Seri Salon’s AI assistant here. You asked about rebonding last week. Still keen? Kavi has a slot on Tuesday at 1pm.'],['c','Oh yes! I totally forgot. How long does it take?'],['u','About three hours, so you’d be done by 4pm. It’s RM280 for shoulder length.'],['c','Ok book me please'],['u','You’re in. Tuesday 1pm with Kavi. Come with dry, unwashed hair.']],
+b:{s:2,h:13,l:3,n:'Priya',w:'Rebonding',p:280},o:'Priya asked about rebonding last week and went quiet. Now booked, Tuesday 1pm with Kavi. RM280.'},
+{r:'phone',n:'Mr Tan',t:'Has a complaint',via:'Phone call, 8.31pm',at:'8.32pm',x:[
+['u','Hi, Seri Salon. I’m the salon’s AI assistant. How can I help?'],['c','My wife’s colour came out wrong. I want a refund.'],['u','I’m sorry to hear that. The owner should handle this personally, so I’m passing it to her now.'],['c','When will she call?'],['u','I’ve marked it urgent and given her your number and what happened.']],
+o:'Urgent: Mr Tan called at 8.31pm. His wife’s colour came out wrong and he wants a refund. I promised nothing. Please call him.'}];
+const S=claude_data()||{on:{phone:1,chat:1,chase:1},done:[],i:0};
+function claude_data(){try{return self.claude?.hot?.data?.on?self.claude.hot.data:null}catch{return null}}
+try{self.claude?.hot?.snapshot(()=>({...S,v:['calls','rate','spend'].map(i=>$(i).value)}))}catch{}
+let timer;
+const clock=h=>(h>12?h-12:h)+(h<12?'am':'pm');
+function diary(){
+ const all=[...base,...S.done.filter(i=>acts[i].b).map(i=>({...acts[i].b,k:1}))];
+ $('diary').innerHTML='<span></span>'+['Aina','Mei','Kavi'].map(n=>`<h3>${n}</h3>`).join('')+'<div class="hrs">'+[...Array(9)].map((_,i)=>`<span style="top:${i*52}px">${clock(i+10)}</span>`).join('')+'</div>'+[0,1,2].map(s=>'<div class="col">'+all.filter(a=>a.s===s).map(a=>`<div class="ap${a.k?' new':''}" style="top:${(a.h-10)*52+2}px;height:${a.l*52-4}px"><b>${a.n}</b>${a.w}</div>`).join('')+'</div>').join('');
+ const sum=S.done.reduce((t,i)=>t+(acts[i].b?.p||0),0);
+ $('owner').innerHTML=(S.done.length?S.done.map(i=>`<div class="msg">${acts[i].o}<time>${acts[i].at}</time></div>`).join(''):'<p class="soft">Nothing yet. A message lands here as each customer is handled.</p>')+(sum?`<p><b>RM${sum} booked while closed</b></p>`:'');
+}
+function picks(){$('picks').innerHTML=acts.map((a,i)=>`<button data-i="${i}" aria-pressed="${i===S.i}">${a.n}<span>${a.t}</span></button>`).join('')}
+function add(c,t){const d=document.createElement('div');d.className=c;d.textContent=t;$('lines').append(d);$('lines').scrollTop=1e6}
+function finish(a){
+ if(!S.done.includes(S.i))S.done.push(S.i);
+ add('end',a.b?`Booked. RM${a.b.p} added to Tuesday`:'Passed to the owner');$('skip').disabled=true;diary();
+}
+function play(fast){
+ clearTimeout(timer);const a=acts[S.i];$('name').textContent=a.n;$('via').textContent=a.via;$('lines').textContent='';$('skip').disabled=false;picks();
+ if(!S.on[a.r]){
+  S.done=S.done.filter(i=>i!==S.i);diary();
+  if(a.r==='chase')add('end miss','No one followed up. Priya never came back');
+  else{if(a.r==='chat')add('b c',a.x[0][1]);add('end miss',a.r==='phone'?'No answer. The caller hung up':'No reply until morning')}
+  $('skip').disabled=true;return}
+ let k=0;const step=()=>{if(k<a.x.length){const[w,t]=a.x[k++];add('b '+w,t);if(fast)step();else timer=setTimeout(step,1300)}else finish(a)};step();
+}
+function staff(){$('roles').innerHTML=roles.map(r=>`<div class="role"><h2>${r.n}</h2><p class="soft">${r.d}</p><button class="sw" role="switch" id="sw-${r.id}" aria-label="${r.n}" aria-checked="${!!S.on[r.id]}" data-r="${r.id}"><i></i>${S.on[r.id]?'On':'Off'}</button></div>`).join('')}
+const hrs=[4,7,14,18,22,25,19,16,17,20,21,29,34,31,18,8],out=i=>i<2||i>10,tot=hrs.reduce((a,b)=>a+b),late=hrs.reduce((t,v,i)=>t+(out(i)?v:0),0);
+$('find').textContent=`${late} of ${tot} customers got in touch while you were closed`;
+$('bars').innerHTML=hrs.map((v,i)=>`<div class="${out(i)?'out':''}"><b>${v}</b><i style="height:${v/34*80}%"></i><span>${clock(i+8)}</span></div>`).join('');
+function calc(){const c=+$('calls').value,r=+$('rate').value,s=+$('spend').value;$('o1').textContent=c;$('o2').textContent=r;$('o3').textContent='RM'+s;$('lost').textContent='RM'+Math.round(c*52/12*r/10*s).toLocaleString('en-MY')}
+if(S.v)['calls','rate','spend'].forEach((i,k)=>$(i).value=S.v[k]);
+function route(){const p=['today','staff','results'].includes(location.hash.slice(1))?location.hash.slice(1):'today';for(const m of document.querySelectorAll('main'))m.hidden=m.id!==p;for(const b of document.querySelectorAll('[data-go]'))b.dataset.go===p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.go){location.hash=b.dataset.go;route()}
+ else if(b.dataset.i){S.i=+b.dataset.i;play(reduce);$('picks').children[S.i].focus({preventScroll:true})}
+ else if(b.dataset.r){const r=b.dataset.r;S.on[r]=S.on[r]?0:1;staff();$('sw-'+r).focus();if(acts[S.i].r===r)play(true)}
+ else if(b.id==='play')play(reduce);else if(b.id==='skip')play(true);
+ else if(b.id==='reset'){clearTimeout(timer);S.done=[];diary()}});
+addEventListener('hashchange',route);for(const i of['calls','rate','spend'])$(i).addEventListener('input',calc);
+staff();calc();diary();route();play(reduce);
+}</script>
+</body>
+</html>
