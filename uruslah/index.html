@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UrusLah mock-up</title>
-<meta name="claude:search" content="Clickable product mock-up of UrusLah by Zylax, a front desk service for salons and small businesses. Play a phone call, a WhatsApp enquiry, a quiet lead or a complaint and watch the booking land in the diary. Also has staff on/off controls and a monthly results page with a missed-call calculator.">
+<meta name="claude:search" content="Clickable product mock-up of UrusLah by Zylax, a front desk service for salons and small businesses. Pick a salon, sports court or workshop, edit its prices, ask questions and see where each answer comes from. Play a phone call, a WhatsApp enquiry, a quiet lead or a complaint and watch the booking land in the diary. Also has staff on/off controls and a monthly results page with a missed-call calculator.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#100d2b);--ink:light-dark(#17133d,#f1efff);--soft:light-dark(#5a567c,#b4afd8);--line:light-dark(#dcd8f3,#35305f);--tint:light-dark(#eeebff,#1e1945);--deep:#1d1656;--violet:#5a3df0;--blue:#2f6bff;--pink:#ff5c8a;--link:light-dark(#4a2fd6,#b3a5ff)}
@@ -24,12 +24,37 @@ button{font:inherit;font-weight:700;color:inherit;cursor:pointer;min-height:44px
 header{background:var(--deep);color:#fff}header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding-block:10px}
 .logo{font-size:23px;font-weight:800;letter-spacing:-.02em}.logo small{font-size:14px;font-weight:600;color:#c4bcff;letter-spacing:0;margin-left:6px}
 nav{display:flex;gap:4px;margin-left:auto}nav button{padding:0 14px;border-radius:8px;color:#d9d4ff}nav button[aria-current=page]{background:#fff;color:var(--deep)}
-@media(max-width:560px){nav{margin:0 0 0 -14px}}
+@media(max-width:560px){nav{margin:0 0 0 -10px}nav button{padding:0 10px}}
 </style>
 <header><div class="wrap"><div class="logo">UrusLah<small>by Zylax</small></div>
-<nav aria-label="Main"><button data-go="today">Today</button><button data-go="staff">Staff</button><button data-go="results">Results</button></nav></div></header>
+<nav aria-label="Main"><button data-go="how">How it works</button><button data-go="today">Today</button><button data-go="staff">Staff</button><button data-go="results">Results</button></nav></div></header>
 
-<main id="today">
+<main id="how">
+<style>
+.intro{background:var(--violet);color:#fff}.intro .wrap{padding-block:28px 24px}.intro p{color:#e6e1ff;max-width:62ch;margin-top:10px;font-size:17px}
+.shops{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.shops button{padding:0 18px;border-radius:10px;background:#4a2fd6;color:#fff}.shops button[aria-pressed=true]{background:#fff;color:#1d1656}
+.steps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:32px;padding-block:28px 48px;align-items:start}.steps h2{font-size:20px;margin-bottom:12px}
+.f{padding:9px 10px;margin-inline:-10px;border-radius:9px;transition:background .3s}.f.used{background:var(--pink);color:#2a0615}.f.used .soft{color:inherit}
+.f label,.f .row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600;line-height:1.25}.f small{font-size:14px;font-weight:500;display:block}
+.f input{font:inherit;font-weight:700;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:7px;height:44px;padding:0 9px}.f input[type=number]{width:84px;flex:none}.f .long{flex-direction:column;align-items:stretch;gap:4px}
+.info h3{margin-top:16px}.slots{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.slots span{font-size:14px;padding:5px 10px;border-radius:6px;background:var(--tint);color:var(--ink)}.slots .t{background:var(--blue);color:#fff}
+.chat{background:var(--deep);color:#fff;border-radius:22px;padding:18px;display:flex;flex-direction:column;height:590px}#log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding:14px 2px}
+#log .c{align-self:flex-end;border-radius:14px 14px 3px 14px}#log .u{align-self:flex-start;border-radius:14px 14px 14px 3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.chips button{padding:4px 13px;border-radius:9px;background:#372c8c;color:#fff;font-size:15px;line-height:1.2;text-align:left}.chips .go{background:var(--blue)}
+.ask{display:flex;gap:8px}.ask input{flex:1;font:inherit;height:46px;border:0;border-radius:10px;padding:0 13px;background:#fff;color:#17133d}.ask button{border-radius:10px;background:#fff;color:#1d1656;padding:0 16px}
+.why{display:grid;gap:14px}.why div{padding-left:14px;border-left:3px solid var(--violet)}.why b{display:block}
+.own{background:var(--tint);border-radius:16px;padding:16px;margin-top:22px;display:grid;gap:10px}.own .ask input{border:1px solid var(--soft);background:var(--bg);color:var(--ink)}.own .ask button{background:var(--violet);color:#fff}
+@media(max-width:980px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.brain{grid-column:1/-1}}@media(max-width:680px){.steps{grid-template-columns:minmax(0,1fr)}.chat{height:540px}}
+</style>
+<section class="intro"><div class="wrap"><h1>See how it knows what to say</h1><p>Every shop runs on the same system. Only the shop’s own details change. Pick a business, change a price, then ask about it.</p><div class="shops" id="shops"></div></div></section>
+<div class="wrap steps">
+<section class="info"><h2>1. The shop fills this in once</h2><div id="info"></div></section>
+<section><h2>2. A customer asks</h2><div class="chat"><div class="who"><b id="sname"></b><span>WhatsApp</span></div><div id="log" aria-live="polite" tabindex="0" aria-label="Customer chat"></div><div class="chips" id="chips"></div><form class="ask" id="askf"><input id="q" aria-label="Ask as a customer" placeholder="Type any question" autocomplete="off" maxlength="160"><button>Send</button></form></div></section>
+<section class="brain"><h2>3. What it does with the question</h2><div class="why" id="why" aria-live="polite"></div><div id="own"></div><p class="soft" style="font-size:14px;margin-top:18px">Sample shops. This mock-up spots keywords, so oddly worded questions may go to the owner. The real product would use AI to understand them.</p></section>
+</div>
+</main>
+
+<main id="today" hidden>
 <style>
 .hero{background:var(--violet);color:#fff}.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px 48px;padding-block:clamp(28px,4vw,48px)}
 .hero p{color:#e6e1ff;max-width:46ch;margin-top:12px;font-size:17px}
@@ -119,7 +144,7 @@ o:'Urgent: Mr Tan called at 8.31pm. His wife’s colour came out wrong and he wa
 const S=claude_data()||{on:{phone:1,chat:1,chase:1},done:[],i:0};
 function claude_data(){try{return self.claude?.hot?.data?.on?self.claude.hot.data:null}catch{return null}}
 try{self.claude?.hot?.snapshot(()=>({...S,v:['calls','rate','spend'].map(i=>$(i).value)}))}catch{}
-let timer;
+let timer,started=0;
 const clock=h=>(h>12?h-12:h)+(h<12?'am':'pm');
 function diary(){
  const all=[...base,...S.done.filter(i=>acts[i].b).map(i=>({...acts[i].b,k:1}))];
@@ -148,7 +173,7 @@ $('find').textContent=`${late} of ${tot} customers got in touch while you were c
 $('bars').innerHTML=hrs.map((v,i)=>`<div class="${out(i)?'out':''}"><b>${v}</b><i style="height:${v/34*80}%"></i><span>${clock(i+8)}</span></div>`).join('');
 function calc(){const c=+$('calls').value,r=+$('rate').value,s=+$('spend').value;$('o1').textContent=c;$('o2').textContent=r;$('o3').textContent='RM'+s;$('lost').textContent='RM'+Math.round(c*52/12*r/10*s).toLocaleString('en-MY')}
 if(S.v)['calls','rate','spend'].forEach((i,k)=>$(i).value=S.v[k]);
-function route(){const p=['today','staff','results'].includes(location.hash.slice(1))?location.hash.slice(1):'today';for(const m of document.querySelectorAll('main'))m.hidden=m.id!==p;for(const b of document.querySelectorAll('[data-go]'))b.dataset.go===p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');scrollTo(0,0)}
+function route(){const p=['how','today','staff','results'].includes(location.hash.slice(1))?location.hash.slice(1):'how';if(p==='today'&&!started){started=1;play(reduce)}for(const m of document.querySelectorAll('main'))m.hidden=m.id!==p;for(const b of document.querySelectorAll('[data-go]'))b.dataset.go===p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');scrollTo(0,0)}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.go){location.hash=b.dataset.go;route()}
  else if(b.dataset.i){S.i=+b.dataset.i;play(reduce);$('picks').children[S.i].focus({preventScroll:true})}
@@ -156,7 +181,58 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(b.id==='play')play(reduce);else if(b.id==='skip')play(true);
  else if(b.id==='reset'){clearTimeout(timer);S.done=[];diary()}});
 addEventListener('hashchange',route);for(const i of['calls','rate','spend'])$(i).addEventListener('input',calc);
-staff();calc();diary();route();play(reduce);
+
+// How it works: every answer is built from the shop's own details below
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const shops=[
+{t:'Salon',n:'Seri Salon',sv:[['Haircut',45,'45 min',/hair ?cut|cut|gunting|potong/i,0],['Colour',160,'2 hours',/colou?r|dye|warna/i,1],['Rebonding',240,'3 hours',/rebond|straight/i,1]],hours:'10am to 7pm, closed Monday',loc:'Jalan Telawi, Bangsar. Parking behind the shop.',ask:'How long is your hair?',op:[['Short',1,0],['Long',1,40]],sl:['Tue 11am, Mei','Tue 4pm, Aina','Wed 1pm, Kavi'],qs:['Berapa harga rebonding?','Nak book haircut','Sunday buka tak?','Can I bring my baby?'],own:'Yes, no problem. We have a quiet corner for prams.'},
+{t:'Sports court',n:'Smash Arena',sv:[['Badminton court',25,'per hour',/badminton|court|gelanggang/i,1],['Pickleball court',40,'per hour',/pickle/i,1],['Racket rental',10,'each',/racket|raket|rent|sewa/i,0]],hours:'8am to 12 midnight, every day',loc:'Seksyen 13, Shah Alam. Free parking.',ask:'How many hours do you want to play?',op:[['1 hour',1,0],['2 hours',2,0]],sl:['Tue 6pm, Court 2','Tue 8pm, Court 5','Wed 9pm, Court 1'],qs:['Badminton court how much?','Nak book pickleball','What time you close?','Can we hold a company tournament?'],own:'Yes. We can block 6 courts on a Sunday. I will call you with a price.'},
+{t:'Car workshop',n:'Maju Auto',sv:[['Oil service',180,'1 hour',/oil|service|servis|minyak/i,1],['Brake pads',220,'2 hours',/brake|brek/i,1],['Aircond check',60,'45 min',/air ?-?con|aircond|cold|sejuk/i,1]],hours:'9am to 6pm, closed Sunday',loc:'Jalan Ipoh, KL. Drop your car at the front gate.',ask:'What car do you drive?',op:[['Small car, like a Myvi',1,0],['SUV or pickup',1,80]],sl:['Tue 9am drop-off','Tue 2pm drop-off','Wed 9am drop-off'],qs:['Oil service berapa?','My brakes are noisy, can book?','Where is your workshop?','Do you repair hybrid batteries?'],own:'Not yet. We only do normal servicing for hybrids.'}];
+const fresh=o=>({pr:o.sv.map(v=>v[1]),hours:o.hours,loc:o.loc,learn:[],booked:[],log:[['u',`Hi, this is ${o.n}’s AI assistant. How can I help?`]],why:null,used:'',step:'',sel:-1,add:0,opt:0,wait:''});
+S.how=S.how||{i:0,d:shops.map(fresh)};
+const O=()=>shops[S.how.i],D=()=>S.how.d[S.how.i];
+const words=t=>t.toLowerCase().match(/[a-z]{3,}/g)?.filter(w=>!/^(the|can|you|your|are|have|for|and|what|how|does|boleh|ada|nak|bring|with)$/.test(w))||[];
+const free=()=>O().sl.filter(x=>!D().booked.some(b=>b[0]===x));
+function info(){const o=O(),d=D(),u=k=>d.used===k?' used':'';
+ $('info').innerHTML='<h3>Services and prices</h3>'+o.sv.map((v,i)=>`<div class="f${u('p'+i)||u('all')}"><label for="p${i}"><span>${v[0]}<small class="soft">${v[2]}</small></span><span>RM <input type="number" id="p${i}" min="0" max="99999" value="${esc(d.pr[i])}"></span></label></div>`).join('')+
+ `<h3>Shop details</h3><div class="f${u('hours')}"><label class="long" for="hours">Opening hours<input id="hours" value="${esc(d.hours)}"></label></div><div class="f${u('loc')}"><label class="long" for="loc">Location and parking<input id="loc" value="${esc(d.loc)}"></label></div>`+
+ `<h3>What this industry must ask</h3><div class="f${u('ask')}">${o.ask}<small class="soft">${o.op.map(x=>x[0]+(x[2]?` (+RM${x[2]})`:'')).join(' / ')}</small></div>`+
+ `<h3>Diary</h3><div class="f${u('diary')}"><div class="slots">${o.sl.map(x=>d.booked.some(b=>b[0]===x)?`<span class="t">${x}: booked</span>`:`<span>${x}: free</span>`).join('')}</div></div>`+
+ (d.learn.length?`<h3>Learned from the owner</h3>${d.learn.map((l,i)=>`<div class="f${u('l'+i)}">${esc(l[0])}<small class="soft">${esc(l[1])}</small></div>`).join('')}`:'');}
+function draw(){const o=O(),d=D();$('shops').innerHTML=shops.map((x,i)=>`<button data-shop="${i}" aria-pressed="${i===S.how.i}">${x.t}</button>`).join('');$('sname').textContent=o.n;info();
+ $('log').innerHTML=d.log.map(l=>`<div class="b ${l[0]}">${esc(l[1])}</div>`).join('');$('log').scrollTop=1e6;
+ const c=d.step==='offer'?['Book it']:d.step==='opt'?o.op.map(x=>x[0]):d.step==='slot'?free():[];
+ $('chips').innerHTML=c.map(x=>`<button class="go" data-q="${esc(x)}">${x}</button>`).join('')+(d.step==='opt'||d.step==='slot'?'':o.qs.map(x=>`<button data-q="${esc(x)}">${x}</button>`).join(''));
+ $('why').innerHTML=(d.why||[['Waiting for a question','Tap one of the questions in the chat, or type your own.']]).map(w=>`<div><b>${esc(w[0])}</b><span class="soft">${esc(w[1])}</span></div>`).join('');
+ $('own').innerHTML=d.wait?`<form class="own" id="ownf"><h3>The owner’s WhatsApp</h3><p>A customer asked: “${esc(d.wait)}” What should I say?</p><div class="ask"><input id="ans" aria-label="Owner’s reply" maxlength="200" placeholder="Reply as the owner" value="${d.wait===o.qs[3]?esc(o.own):''}"><button>Reply</button></div></form>`:'';}
+function say(t,used,why){const d=D();d.log.push(['u',t]);d.used=used;d.why=why}
+function pick(i){const o=O(),d=D();d.sel=i;d.opt=0;
+ if(!free().length)return d.step='',say('We’re fully booked for those days. I’ll ask the owner about other times.','diary',[['Checked the diary','No free slots left, so it does not promise one.']]);
+ if(o.sv[i][4]){d.step='opt';say(`Sure, ${o.sv[i][0].toLowerCase()}. ${o.ask}`,'ask',[['Understood','The customer wants to book: '+o.sv[i][0]],['Asked first',`A ${o.t.toLowerCase()} needs to know this before giving a time and final price.`]])}
+ else slot('Understood','The customer wants to book: '+o.sv[i][0])}
+const total=()=>{const d=D(),x=O().op[d.opt];return O().sv[d.sel][4]?d.pr[d.sel]*x[1]+x[2]:+d.pr[d.sel]};
+function slot(a,b){D().step='slot';say(`That’s RM${total()}. These times are free. Which one suits you?`,'diary',[[a,b],['Worked out the price','RM'+total()+', from the shop’s price list'],['Checked the diary','Only offers times that are really free.']])}
+function reply(t){const o=O(),d=D(),lo=t.toLowerCase();d.log.push(['c',t]);d.wait='';
+ if(d.step==='opt'){const k=o.op.findIndex(x=>x[0].toLowerCase()===lo||lo.includes(x[0].toLowerCase().split(/[ ,]/)[0]));if(k>=0){d.opt=k;return slot('Noted the answer',o.op[k][0])}}
+ if(d.step==='slot'){const x=free().find(x=>x.toLowerCase()===lo);if(x){d.booked.push([x]);d.step='';return say(`Booked. ${o.sv[d.sel][0]}, ${x}, RM${total()}. I’ll send you a reminder the day before.`,'diary',[['Booked the slot',x+' is now taken in the diary'],['Told the owner',`New booking: ${o.sv[d.sel][0]}, ${x}, RM${total()}`]])}}
+ const book=/\b(book|booking|tempah|reserve|appointment)/i.test(t),price=/how much|price|harga|berapa|cost|rm\b/i.test(t),i=[...o.sv.keys()].reverse().find(k=>o.sv[k][3].test(t))??-1;
+ if(/^book it$/i.test(t)&&d.sel>=0)return pick(d.sel);
+ const w=words(t),l=d.learn.findIndex(x=>{const y=words(x[0]);return w.length&&w.filter(z=>y.includes(z)).length>=Math.max(1,Math.ceil(Math.max(w.length,y.length)/2))});
+ if(l>=0){d.step='';return say(d.learn[l][1],'l'+l,[['Recognised the question','The owner answered this before.'],['Used the saved answer','No need to disturb the owner again.']])}
+ if(book&&i>=0)return pick(i);
+ d.step='';
+ if(price&&i>=0||i>=0&&w.length<3&&!/repair|where|open|close/i.test(t)){d.sel=i;d.step='offer';const v=o.sv[i],m=v[4]&&o.op.some(x=>x[2]);return say(`${v[0]} is ${m?'from ':''}RM${d.pr[i]}, ${v[2]}. Want me to book you in?`,'p'+i,[['Understood','The customer is asking the price of: '+v[0]],['Looked it up','Price list, RM'+d.pr[i]],['Moved it forward','Offers to book, so the enquiry does not go cold.']])}
+ if(price||book)return say(`${book?'Sure, which one would you like?':'Here are our prices:'} ${o.sv.map((v,k)=>`${v[0]} RM${d.pr[k]}`).join(', ')}.`,'all',[['Understood',book?'Wants to book, but has not said what.':'A general price question'],['Looked it up','The whole price list']]);
+ if(/where|address|location|mana|parking|park\b/i.test(t))return say(d.loc,'loc',[['Understood','The customer is asking where the shop is'],['Looked it up','Location and parking']]);
+ if(/open|clos|buka|tutup|hour|what time|pukul|sunday|monday|ahad|isnin/i.test(t))return say(`We’re open ${d.hours}.`,'hours',[['Understood','The customer is asking about opening hours'],['Looked it up','Opening hours']]);
+ if(/^(hi|hello|hey|salam|bro|thanks|thank you|ok|okay)\b/i.test(t)&&w.length<3)return say('Hi! You can ask me about prices, opening hours or a booking.','',[['Understood','Just a greeting. Nothing to look up.']]);
+ d.wait=t;say('Good question. Let me check with the owner and get back to you.','',[['Could not find the answer','It is not in the shop’s details, so it does not guess.'],['Asked the owner','The question goes to the owner’s WhatsApp. Reply below as the owner.']]);}
+document.addEventListener('submit',e=>{e.preventDefault();
+ if(e.target.id==='askf'){const t=$('q').value.trim();if(!t)return;$('q').value='';reply(t);draw()}
+ if(e.target.id==='ownf'){const t=$('ans').value.trim(),d=D();if(!t)return;d.learn.push([d.wait,t]);d.wait='';say(t,'l'+(d.learn.length-1),[['Passed on the owner’s answer','The customer gets it straight away.'],['Saved it','Ask the same thing again and it answers by itself.']]);draw();$('q').focus({preventScroll:true})}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-shop],[data-q]');if(!b)return;if(b.dataset.shop){S.how.i=+b.dataset.shop;draw();$('shops').children[S.how.i].focus({preventScroll:true})}else{reply(b.dataset.q);draw();$('log').focus({preventScroll:true})}});
+$('info').addEventListener('input',e=>{const d=D(),k=e.target.id;if(k[0]==='p')d.pr[k[1]]=Math.max(0,+e.target.value||0);else d[k]=e.target.value});
+staff();calc();diary();draw();route();
 }</script>
 </body>
 </html>
